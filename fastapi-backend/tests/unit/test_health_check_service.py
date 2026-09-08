@@ -1,8 +1,11 @@
 from __future__ import annotations
 
-from unittest.mock import MagicMock
+from unittest.mock import MagicMock, AsyncMock, patch, PropertyMock
 
-from src.services.health_check_service import check_pool_stats, check_scheduler
+import httpx
+import pytest
+
+from src.services.health_check_service import check_pool_stats, check_scheduler, check_cognito, _timed_check
 
 
 def test_check_pool_stats_returns_ok_with_raw_stats():
@@ -53,5 +56,47 @@ def test_check_scheduler_returns_down_when_not_running():
 
 def test_check_scheduler_returns_down_when_none():
     result = check_scheduler(None)
+
+    assert result["status"] == "down"
+
+
+@pytest.mark.asyncio
+async def test_check_cognito_ok_when_jwks_reachable():
+    mock_response = MagicMock()
+    mock_response.raise_for_status = MagicMock()
+    mock_response.json.return_value = {"keys": [{"kid": "abc"}]}
+
+    mock_client = AsyncMock()
+    mock_client.get = AsyncMock(return_value=mock_response)
+    mock_client.__aenter__ = AsyncMock(return_value=mock_client)
+    mock_client.__aexit__ = AsyncMock(return_value=None)
+
+    with patch("src.services.health_check_service.settings.COGNITO_USER_POOL_ID", "us-east-1_abc123"):
+        with patch("src.services.health_check_service.httpx.AsyncClient", return_value=mock_client):
+            result = await check_cognito()
+
+    assert result["status"] == "ok"
+    assert "1 key" in result["message"] or "keys" in result["message"]
+
+
+@pytest.mark.asyncio
+async def test_check_cognito_degraded_when_not_configured():
+    with patch("src.services.health_check_service.settings.COGNITO_USER_POOL_ID", ""):
+        result = await check_cognito()
+
+    assert result["status"] == "degraded"
+    assert "not configured" in result["message"]
+
+
+@pytest.mark.asyncio
+async def test_check_cognito_down_on_http_error():
+    mock_client = AsyncMock()
+    mock_client.get = AsyncMock(side_effect=httpx.ConnectError("refused"))
+    mock_client.__aenter__ = AsyncMock(return_value=mock_client)
+    mock_client.__aexit__ = AsyncMock(return_value=None)
+
+    with patch("src.services.health_check_service.settings.COGNITO_USER_POOL_ID", "us-east-1_abc123"):
+        with patch("src.services.health_check_service.httpx.AsyncClient", return_value=mock_client):
+            result = await _timed_check(check_cognito)
 
     assert result["status"] == "down"

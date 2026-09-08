@@ -7,6 +7,7 @@ from datetime import datetime, timezone
 from typing import Any, Awaitable, Callable
 from urllib.parse import urlparse
 
+import httpx
 import redis.asyncio as aioredis
 
 from ..settings import settings
@@ -80,6 +81,18 @@ async def check_redis() -> CheckResult:
     return {"status": "ok", "message": "redis reachable"}
 
 
+async def check_cognito() -> CheckResult:
+    """Live check: fetches Cognito's JWKS endpoint to confirm the pool/region are real and reachable —
+    stronger than a config-presence check since a wrong pool id or region will fail here."""
+    if not settings.COGNITO_USER_POOL_ID:
+        return {"status": "degraded", "message": "Cognito not configured"}
+    async with httpx.AsyncClient(timeout=CONNECT_TIMEOUT_SECONDS) as client:
+        response = await client.get(settings.cognito_jwks_url)
+        response.raise_for_status()
+        keys = response.json().get("keys", [])
+    return {"status": "ok", "message": f"Cognito JWKS reachable ({len(keys)} keys)"}
+
+
 async def readiness_report() -> dict[str, Any]:
     checks = {
         "database": await _timed_check(check_database),
@@ -98,6 +111,7 @@ async def deep_health_report() -> dict[str, Any]:
         "database": await _timed_check(check_database),
         "redis": await _timed_check(check_redis),
         "jwt_secret": _configured("JWT_SECRET", settings.JWT_SECRET, missing_status="down"),
+        "cognito": await _timed_check(check_cognito),
         "s3": _check_s3_config(),
         "google_calendar": _check_google_calendar_config(),
         "openai": _configured("OPENAI_API_KEY", settings.OPENAI_API_KEY),
