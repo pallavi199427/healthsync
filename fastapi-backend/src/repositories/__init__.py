@@ -17,6 +17,7 @@ from .clinical_repo import ClinicalRepository
 from .audit_log_repo import AuditLogRepository
 from .app_settings_repo import AppSettingsRepository
 from .google_credentials_repo import GoogleCredentialsRepository
+from .cron_run_history_repo import CronRunHistoryRepository
 
 __all__ = [
     "StaffRepository",
@@ -38,4 +39,5 @@ __all__ = [
     "AuditLogRepository",
     "AppSettingsRepository",
     "GoogleCredentialsRepository",
+    "CronRunHistoryRepository",
 ]

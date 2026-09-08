@@ -21,9 +21,13 @@ logger = logging.getLogger(__name__)
 
 async def run_nightly_phase_evaluation() -> None:
     """Evaluate all enrolled patients. Called by scheduler at 02:00 UTC."""
+    from datetime import datetime, timezone
     from ..db import get_pool  # lazy import to avoid circular dependency
+    from ..repositories.cron_run_history_repo import CronRunHistoryRepository
+
     pool = get_pool()
     engine = PhaseEngineService()
+    started_at = datetime.now(timezone.utc)
 
     async with pool.connection() as conn:
         user_ids = await PhaseRepository.get_all_active_patients(conn)
@@ -51,6 +55,17 @@ async def run_nightly_phase_evaluation() -> None:
         "Phase evaluator complete — success=%d failed=%d total=%d",
         success, failed, len(user_ids),
     )
+
+    finished_at = datetime.now(timezone.utc)
+    try:
+        async with pool.connection() as conn:
+            await CronRunHistoryRepository(conn).record_run(
+                "nightly_phase_evaluation", started_at, finished_at,
+                status="failed" if failed > 0 and success == 0 else "success",
+                details={"success": success, "failed": failed, "total": len(user_ids)},
+            )
+    except Exception:
+        logger.exception("Failed to record cron run history for nightly_phase_evaluation")
 
 
 def create_phase_scheduler() -> AsyncIOScheduler:
