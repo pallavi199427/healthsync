@@ -199,7 +199,7 @@ function PatientSelection({ patients, config, onLogout }: PatientSelectionProps)
   const [expandedCategories, setExpandedCategories] = useState<Set<string>>(
     new Set(['urgent', 'appointments', 'needs_review', 'medication_review', 'reversal_program', 'stable'])
   );
-  const [activeNav, setActiveNav] = useState(() => (config.role === 'technical_admin' ? 'app-settings' : 'home'));
+  const [activeNav, setActiveNav] = useState('home');
   // activeCategoryFilter: used when a stat card is clicked to jump to a specific category
   const [activeCategoryFilter, setActiveCategoryFilter] = useState<string | null>(null);
   const [gearOpen, setGearOpen] = useState(false);
@@ -380,6 +380,14 @@ function PatientSelection({ patients, config, onLogout }: PatientSelectionProps)
       ),
     }] : []),
     ...(config.role === 'technical_admin' ? [{
+      id: 'home', label: 'Status',
+      icon: (
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M3 3v18h18" />
+          <path d="m19 9-5 5-4-4-3 3" />
+        </svg>
+      ),
+    }, {
       id: 'app-settings', label: 'Settings',
       icon: (
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
