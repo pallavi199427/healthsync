@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { listSettings, updateSetting, SettingItem } from '../services/settingsAdminService';
 import { ApiCallError } from '../services/apiClient';
 import GoogleCredentialCard from './GoogleCredentialCard';
+import AuditLogViewer from './AuditLogViewer';
 import './SettingsManagement.css';
 
 // Mirrors the section grouping in the backend's EDITABLE_SETTINGS_METADATA —
@@ -111,6 +112,7 @@ function SettingsManagement() {
       {error && <div className="sm-error">{error}</div>}
 
       <GoogleCredentialCard />
+      <AuditLogViewer />
 
       {loading ? (
         <div className="sm-loading">Loading settings…</div>

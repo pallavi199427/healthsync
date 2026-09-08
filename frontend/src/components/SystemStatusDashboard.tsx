@@ -8,9 +8,14 @@ const CHECK_LABELS: Record<string, string> = {
   redis: 'Redis',
   connection_pool: 'Connection Pool',
   scheduler: 'Background Scheduler',
+  cron_phase_evaluation: 'Nightly Phase Evaluation',
+  cron_erasure_finalization: 'Nightly Erasure Finalization',
   jwt_secret: 'JWT Secret',
+  cognito: 'Cognito (Patient Auth)',
   s3: 'S3 Storage',
   google_calendar: 'Google Calendar',
+  turn_server: 'TURN Server (Video Calls)',
+  food_worker: 'Food Worker (OpenAI/Gemini)',
   openai: 'OpenAI',
   gemini: 'Gemini',
   razorpay: 'Razorpay',
@@ -19,8 +24,10 @@ const CHECK_LABELS: Record<string, string> = {
 };
 
 const CHECK_ORDER = [
-  'database', 'redis', 'connection_pool', 'scheduler', 'jwt_secret',
-  'google_calendar', 's3', 'smtp', 'razorpay', 'openai', 'gemini', 'revival_api',
+  'database', 'redis', 'connection_pool', 'scheduler',
+  'cron_phase_evaluation', 'cron_erasure_finalization',
+  'jwt_secret', 'cognito', 'google_calendar', 'turn_server', 'food_worker',
+  's3', 'smtp', 'razorpay', 'openai', 'gemini', 'revival_api',
 ];
 
 const STATUS_TONE: Record<CheckStatus, 'success' | 'warning' | 'critical'> = {
