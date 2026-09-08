@@ -1,11 +1,13 @@
 from __future__ import annotations
 
+from datetime import datetime, timedelta, timezone
 from unittest.mock import MagicMock, AsyncMock, patch, PropertyMock
 
 import httpx
 import pytest
 
 from src.services.health_check_service import check_pool_stats, check_scheduler, check_cognito, _timed_check
+from src.services.health_check_service import check_cron_job, check_food_worker_config, check_turn_config
 
 
 def test_check_pool_stats_returns_ok_with_raw_stats():
@@ -100,3 +102,42 @@ async def test_check_cognito_down_on_http_error():
             result = await _timed_check(check_cognito)
 
     assert result["status"] == "down"
+
+
+def test_check_cron_job_ok_when_recent_success():
+    now = datetime.now(timezone.utc)
+    latest = {
+        "status": "success", "started_at": now - timedelta(hours=6),
+        "finished_at": now - timedelta(hours=6) + timedelta(minutes=5),
+        "details": {"success": 10, "failed": 0, "total": 10},
+    }
+    result = check_cron_job(latest, max_age_hours=30)
+    assert result["status"] == "ok"
+
+
+def test_check_cron_job_down_when_last_run_failed():
+    now = datetime.now(timezone.utc)
+    latest = {
+        "status": "failed", "started_at": now - timedelta(hours=6),
+        "finished_at": now - timedelta(hours=6) + timedelta(minutes=1),
+        "details": {"success": 0, "failed": 10, "total": 10},
+    }
+    result = check_cron_job(latest, max_age_hours=30)
+    assert result["status"] == "down"
+
+
+def test_check_cron_job_degraded_when_stale():
+    now = datetime.now(timezone.utc)
+    latest = {
+        "status": "success", "started_at": now - timedelta(hours=48),
+        "finished_at": now - timedelta(hours=48) + timedelta(minutes=5),
+        "details": {},
+    }
+    result = check_cron_job(latest, max_age_hours=30)
+    assert result["status"] == "degraded"
+
+
+def test_check_cron_job_degraded_when_never_run():
+    result = check_cron_job(None, max_age_hours=30)
+    assert result["status"] == "degraded"
+    assert "never" in result["message"].lower()

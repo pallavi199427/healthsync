@@ -1,9 +1,11 @@
 from __future__ import annotations
 
 import asyncio
+import os
 import socket
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
 from typing import Any, Awaitable, Callable
 from urllib.parse import urlparse
 
@@ -195,6 +197,80 @@ def check_scheduler(scheduler: Any) -> CheckResult:
         for job in scheduler.get_jobs()
     ]
     return {"status": "ok", "message": "scheduler running", "details": {"jobs": jobs}}
+
+
+def check_cron_job(latest_run: dict | None, max_age_hours: int = 30) -> CheckResult:
+    """Evaluates a cron job's health from its most recent recorded run (see
+    CronRunHistoryRepository.get_latest). max_age_hours=30 gives the 02:00/03:00 UTC
+    daily jobs a 6-hour grace window past their expected 24h cadence before flagging staleness."""
+    if latest_run is None:
+        return {"status": "degraded", "message": "job has never run"}
+    if latest_run["status"] != "success":
+        return {
+            "status": "down",
+            "message": f"last run failed at {latest_run['started_at'].isoformat()}",
+            "details": latest_run.get("details") or {},
+        }
+    age = datetime.now(timezone.utc) - latest_run["finished_at"]
+    if age > timedelta(hours=max_age_hours):
+        return {
+            "status": "degraded",
+            "message": f"last successful run was {age.days}d {age.seconds // 3600}h ago (expected within {max_age_hours}h)",
+            "details": latest_run.get("details") or {},
+        }
+    return {
+        "status": "ok",
+        "message": f"last run succeeded at {latest_run['finished_at'].isoformat()}",
+        "details": latest_run.get("details") or {},
+    }
+
+
+def _read_env_file(path: Path) -> dict[str, str]:
+    """Minimal .env parser for read-only presence checks — does not use python-dotenv's
+    process-wide load_dotenv() since we must not mutate this process's os.environ with
+    another service's variables. Returns {} if the file doesn't exist."""
+    if not path.exists():
+        return {}
+    values: dict[str, str] = {}
+    for line in path.read_text().splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, _, value = line.partition("=")
+        values[key.strip()] = value.strip()
+    return values
+
+
+def check_food_worker_config() -> CheckResult:
+    """food_worker (/opt/healthsync/food_worker) is a separate service with its own .env —
+    not part of fastapi-backend's Settings. This is presence-only, matching the existing
+    OpenAI/Gemini/Razorpay checks above, since food_worker's keys aren't wired into this
+    process's config (see Phase 2 for making them admin-editable)."""
+    env_path = Path(__file__).resolve().parents[3] / "food_worker" / ".env"
+    values = _read_env_file(env_path)
+    missing = [k for k in ("OPENAI_API_KEY", "GEMINI_API_KEY") if not values.get(k)]
+    if not env_path.exists():
+        return {"status": "degraded", "message": "food_worker/.env not found"}
+    if missing:
+        return {"status": "degraded", "message": f"food_worker missing: {', '.join(missing)}"}
+    return {"status": "ok", "message": "food_worker OpenAI/Gemini keys configured"}
+
+
+def check_turn_config() -> CheckResult:
+    """TURN server credentials are Vite build-time env vars in frontend/.env, not part of
+    fastapi-backend's Settings — presence-only check (see Phase 2 for making this a
+    runtime-fetched, admin-editable value instead of a baked-in build value)."""
+    env_path = Path(__file__).resolve().parents[3] / "frontend" / ".env"
+    values = _read_env_file(env_path)
+    missing = [k for k in ("VITE_TURN_SERVER_URL", "VITE_TURN_USERNAME", "VITE_TURN_CREDENTIAL") if not values.get(k)]
+    if not env_path.exists():
+        return {"status": "degraded", "message": "frontend/.env not found"}
+    if missing:
+        return {
+            "status": "degraded",
+            "message": f"TURN config missing: {', '.join(missing)} (falls back to public relay)",
+        }
+    return {"status": "ok", "message": "TURN server configured"}
 
 
 def overall_status(checks: dict[str, CheckResult], required: tuple[str, ...]) -> str:
