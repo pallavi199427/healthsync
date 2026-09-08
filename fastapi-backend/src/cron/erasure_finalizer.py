@@ -97,38 +97,51 @@ async def run_nightly_erasure_finalization() -> None:
     pool = get_pool()
     started_at = datetime.now(timezone.utc)
 
-    async with pool.connection() as conn:
-        async with conn.cursor() as cur:
-            await cur.execute(
-                """
-                SELECT id FROM users
-                WHERE pending_erasure_at IS NOT NULL
-                AND pending_erasure_at <= NOW() - (%s || ' days')::interval
-                """,
-                (ERASURE_GRACE_PERIOD_DAYS,),
-            )
-            user_ids = [row["id"] for row in await cur.fetchall()]
-
-    success, failed = 0, 0
-    if not user_ids:
-        logger.info("Erasure finalizer: no accounts past grace period")
-    else:
-        logger.info("Erasure finalizer starting — %d account(s) past grace period", len(user_ids))
-        for uid in user_ids:
-            try:
-                await finalize_erasure_for_user(uid)
-                success += 1
-            except Exception:
-                failed += 1
-                logger.exception("Erasure finalization failed for user=%s", uid)
-
-    finished_at = datetime.now(timezone.utc)
     try:
         async with pool.connection() as conn:
-            await CronRunHistoryRepository(conn).record_run(
-                "nightly_erasure_finalization", started_at, finished_at,
-                status="failed" if failed > 0 and success == 0 else "success",
-                details={"success": success, "failed": failed, "total": len(user_ids)},
-            )
-    except Exception:
-        logger.exception("Failed to record cron run history for nightly_erasure_finalization")
+            async with conn.cursor() as cur:
+                await cur.execute(
+                    """
+                    SELECT id FROM users
+                    WHERE pending_erasure_at IS NOT NULL
+                    AND pending_erasure_at <= NOW() - (%s || ' days')::interval
+                    """,
+                    (ERASURE_GRACE_PERIOD_DAYS,),
+                )
+                user_ids = [row["id"] for row in await cur.fetchall()]
+
+        success, failed = 0, 0
+        if not user_ids:
+            logger.info("Erasure finalizer: no accounts past grace period")
+        else:
+            logger.info("Erasure finalizer starting — %d account(s) past grace period", len(user_ids))
+            for uid in user_ids:
+                try:
+                    await finalize_erasure_for_user(uid)
+                    success += 1
+                except Exception:
+                    failed += 1
+                    logger.exception("Erasure finalization failed for user=%s", uid)
+
+        finished_at = datetime.now(timezone.utc)
+        try:
+            async with pool.connection() as conn:
+                await CronRunHistoryRepository(conn).record_run(
+                    "nightly_erasure_finalization", started_at, finished_at,
+                    status="failed" if failed > 0 and success == 0 else "success",
+                    details={"success": success, "failed": failed, "total": len(user_ids)},
+                )
+        except Exception:
+            logger.exception("Failed to record cron run history for nightly_erasure_finalization")
+    except Exception as exc:
+        finished_at = datetime.now(timezone.utc)
+        try:
+            async with pool.connection() as conn:
+                await CronRunHistoryRepository(conn).record_run(
+                    "nightly_erasure_finalization", started_at, finished_at,
+                    status="failed",
+                    details={"error": str(exc)},
+                )
+        except Exception:
+            logger.exception("Failed to record cron run history for nightly_erasure_finalization")
+        raise

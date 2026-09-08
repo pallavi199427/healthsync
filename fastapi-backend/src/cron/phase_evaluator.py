@@ -29,43 +29,56 @@ async def run_nightly_phase_evaluation() -> None:
     engine = PhaseEngineService()
     started_at = datetime.now(timezone.utc)
 
-    async with pool.connection() as conn:
-        user_ids = await PhaseRepository.get_all_active_patients(conn)
-
-    logger.info("Phase evaluator starting — %d patients to evaluate", len(user_ids))
-
-    success, failed = 0, 0
-    for uid in user_ids:
-        try:
-            # Each patient gets its own connection+transaction so failures are isolated
-            async with pool.connection() as conn:
-                async with conn.transaction():
-                    result = await engine.evaluate_patient(conn, uid)
-            if result:
-                logger.debug(
-                    "user=%s phase=%s status=%s score=%s",
-                    uid, result.get("phase"), result.get("status"), result.get("score"),
-                )
-            success += 1
-        except Exception:
-            failed += 1
-            logger.exception("Phase eval failed for user=%s", uid)
-
-    logger.info(
-        "Phase evaluator complete — success=%d failed=%d total=%d",
-        success, failed, len(user_ids),
-    )
-
-    finished_at = datetime.now(timezone.utc)
     try:
         async with pool.connection() as conn:
-            await CronRunHistoryRepository(conn).record_run(
-                "nightly_phase_evaluation", started_at, finished_at,
-                status="failed" if failed > 0 and success == 0 else "success",
-                details={"success": success, "failed": failed, "total": len(user_ids)},
-            )
-    except Exception:
-        logger.exception("Failed to record cron run history for nightly_phase_evaluation")
+            user_ids = await PhaseRepository.get_all_active_patients(conn)
+
+        logger.info("Phase evaluator starting — %d patients to evaluate", len(user_ids))
+
+        success, failed = 0, 0
+        for uid in user_ids:
+            try:
+                # Each patient gets its own connection+transaction so failures are isolated
+                async with pool.connection() as conn:
+                    async with conn.transaction():
+                        result = await engine.evaluate_patient(conn, uid)
+                if result:
+                    logger.debug(
+                        "user=%s phase=%s status=%s score=%s",
+                        uid, result.get("phase"), result.get("status"), result.get("score"),
+                    )
+                success += 1
+            except Exception:
+                failed += 1
+                logger.exception("Phase eval failed for user=%s", uid)
+
+        logger.info(
+            "Phase evaluator complete — success=%d failed=%d total=%d",
+            success, failed, len(user_ids),
+        )
+
+        finished_at = datetime.now(timezone.utc)
+        try:
+            async with pool.connection() as conn:
+                await CronRunHistoryRepository(conn).record_run(
+                    "nightly_phase_evaluation", started_at, finished_at,
+                    status="failed" if failed > 0 and success == 0 else "success",
+                    details={"success": success, "failed": failed, "total": len(user_ids)},
+                )
+        except Exception:
+            logger.exception("Failed to record cron run history for nightly_phase_evaluation")
+    except Exception as exc:
+        finished_at = datetime.now(timezone.utc)
+        try:
+            async with pool.connection() as conn:
+                await CronRunHistoryRepository(conn).record_run(
+                    "nightly_phase_evaluation", started_at, finished_at,
+                    status="failed",
+                    details={"error": str(exc)},
+                )
+        except Exception:
+            logger.exception("Failed to record cron run history for nightly_phase_evaluation")
+        raise
 
 
 def create_phase_scheduler() -> AsyncIOScheduler:
