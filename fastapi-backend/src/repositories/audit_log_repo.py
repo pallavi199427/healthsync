@@ -54,3 +54,33 @@ class AuditLogRepository:
                         )
         except Exception:
             logger.exception("Failed to write audit log entry: actor=%s action=%s", actor, action)
+
+    async def list_recent(
+        self, conn, limit: int = 50, offset: int = 0, action: Optional[str] = None,
+    ) -> list[dict]:
+        import psycopg.rows
+
+        where = "WHERE action = %s" if action else ""
+        params = (action, limit, offset) if action else (limit, offset)
+        async with conn.cursor(row_factory=psycopg.rows.dict_row) as cur:
+            await cur.execute(
+                f"""
+                SELECT id, occurred_at, actor, action, resource_type, resource_id, metadata, ip_address
+                FROM audit_log
+                {where}
+                ORDER BY occurred_at DESC
+                LIMIT %s OFFSET %s
+                """,
+                params,
+            )
+            return await cur.fetchall()
+
+    async def count(self, conn, action: Optional[str] = None) -> int:
+        import psycopg.rows
+
+        where = "WHERE action = %s" if action else ""
+        params = (action,) if action else ()
+        async with conn.cursor(row_factory=psycopg.rows.dict_row) as cur:
+            await cur.execute(f"SELECT count(*) AS count FROM audit_log {where}", params)
+            row = await cur.fetchone()
+            return row["count"]

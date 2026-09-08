@@ -21,6 +21,7 @@ from .staff_admin import router as staff_admin_router
 from .settings_admin import router as settings_admin_router
 from .google_credentials_admin import router as google_credentials_admin_router
 from .system_status_admin import router as system_status_admin_router
+from .audit_log_admin import router as audit_log_admin_router
 from .patient_support import router as patient_support_router, queue_router as support_queue_router
 from .bootstrap import router as bootstrap_router
 from .data_export import router as data_export_router
@@ -63,6 +64,7 @@ api_router.include_router(staff_admin_router)
 api_router.include_router(settings_admin_router)
 api_router.include_router(google_credentials_admin_router)
 api_router.include_router(system_status_admin_router)
+api_router.include_router(audit_log_admin_router)
 api_router.include_router(patient_support_router)
 api_router.include_router(support_queue_router)
 api_router.include_router(bootstrap_router)
