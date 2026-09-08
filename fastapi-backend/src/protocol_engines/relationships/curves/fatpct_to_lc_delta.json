@@ -1,0 +1,14 @@
+[
+  {
+    "delta_bodyfat_pct": -2,
+    "delta_lc_z": -0.1
+  },
+  {
+    "delta_bodyfat_pct": -5,
+    "delta_lc_z": -0.3
+  },
+  {
+    "delta_bodyfat_pct": -10,
+    "delta_lc_z": -0.6
+  }
+]

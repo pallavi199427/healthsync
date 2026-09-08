@@ -1,0 +1,290 @@
+/* Patient List Styles */
+
+:root {
+  --primary-color: #2563eb;
+  --primary-hover: #1d4ed8;
+  --success-color: #10b981;
+  --success-hover: #059669;
+  --ios-color: #007aff;
+  --ios-hover: #0056b3;
+  --android-color: #34a853;
+  --android-hover: #2d8f47;
+  --light-gray: #f8fafc;
+  --medium-gray: #e2e8f0;
+  --text-primary: #1e293b;
+  --text-secondary: #64748b;
+  --white: #ffffff;
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --radius-sm: 6px;
+  --radius-md: 8px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+  background: var(--white);
+  color: var(--text-primary);
+  line-height: 1.6;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.patient-list-container {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.list-header {
+  background: linear-gradient(135deg, var(--light-gray) 0%, var(--medium-gray) 100%);
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--medium-gray);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.list-header i {
+  color: var(--primary-color);
+}
+
+.refresh-indicator {
+  margin-left: auto;
+  opacity: 0.6;
+}
+
+.refresh-indicator i {
+  animation: spin 2s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.patient-list {
+  flex: 1;
+  padding: 0.75rem;
+  overflow-y: auto;
+}
+
+.loading-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 2rem;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+
+.loading-state i {
+  color: var(--primary-color);
+  font-size: 1.25rem;
+}
+
+/* Platform-specific patient buttons */
+.patient-button {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  margin-bottom: 0.75rem;
+  padding: 1rem;
+  border: 2px solid;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+  color: var(--white);
+}
+
+/* iOS styling */
+.patient-button.ios {
+  background: linear-gradient(135deg, var(--ios-color) 0%, #0051d0 100%);
+  border-color: var(--ios-color);
+}
+
+.patient-button.ios:hover:not(:disabled) {
+  background: linear-gradient(135deg, var(--ios-hover) 0%, #004bb8 100%);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Android styling */
+.patient-button.android {
+  background: linear-gradient(135deg, var(--android-color) 0%, #2d7a3e 100%);
+  border-color: var(--android-color);
+}
+
+.patient-button.android:hover:not(:disabled) {
+  background: linear-gradient(135deg, var(--android-hover) 0%, #256b35 100%);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Default styling for unknown platforms */
+.patient-button.default {
+  background: linear-gradient(135deg, var(--success-color) 0%, #0d9488 100%);
+  border-color: var(--success-color);
+}
+
+.patient-button.default:hover:not(:disabled) {
+  background: linear-gradient(135deg, var(--success-hover) 0%, #0f766e 100%);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.patient-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.patient-button:disabled {
+  background: linear-gradient(135deg, var(--medium-gray) 0%, #cbd5e1 100%) !important;
+  border-color: var(--medium-gray) !important;
+  color: var(--text-secondary) !important;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.patient-button:disabled:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+/* Platform icons */
+.platform-icon {
+  width: 1.2em;
+  height: 1.2em;
+  flex-shrink: 0;
+}
+
+.patient-name {
+  flex: 1;
+  text-align: left;
+}
+
+.call-status {
+  font-size: 0.75rem;
+  opacity: 0.9;
+}
+
+.patient-button:last-child {
+  margin-bottom: 0;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 2rem 1rem;
+  color: var(--text-secondary);
+}
+
+.empty-state i {
+  font-size: 2rem;
+  color: var(--medium-gray);
+  margin-bottom: 0.75rem;
+  display: block;
+}
+
+.error-state {
+  text-align: center;
+  padding: 2rem 1rem;
+  color: #ef4444;
+}
+
+.error-state i {
+  font-size: 2rem;
+  margin-bottom: 0.75rem;
+  display: block;
+}
+
+/* Animation for button state changes */
+.patient-button.calling {
+  animation: pulse-calling 1.5s infinite;
+}
+
+@keyframes pulse-calling {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+.patient-button.calling.ios {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  border-color: #f59e0b;
+}
+
+.patient-button.calling.android {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  border-color: #f59e0b;
+}
+
+.patient-button.calling.default {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  border-color: #f59e0b;
+}
+
+.patient-button.connected {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-hover) 100%) !important;
+  border-color: var(--primary-color) !important;
+}
+
+/* Scrollbar styling */
+.patient-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.patient-list::-webkit-scrollbar-track {
+  background: var(--light-gray);
+}
+
+.patient-list::-webkit-scrollbar-thumb {
+  background: var(--medium-gray);
+  border-radius: 2px;
+}
+
+.patient-list::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
+
+/* Responsive adjustments */
+@media (max-width: 400px) {
+  .patient-button {
+    padding: 0.75rem;
+    font-size: 0.8rem;
+  }
+  
+  .list-header {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.8rem;
+  }
+  
+  .patient-list {
+    padding: 0.5rem;
+  }
+  
+  .platform-icon {
+    width: 1em;
+    height: 1em;
+  }
+}
+
+/* Focus states for accessibility */
+.patient-button:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: 2px;
+}

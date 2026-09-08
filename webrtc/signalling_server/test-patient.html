@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patient App Simulator</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .panel {
+      background: white;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+      color: #f5576c;
+      margin-bottom: 20px;
+      font-size: 24px;
+    }
+
+    h2 {
+      color: #333;
+      margin-bottom: 15px;
+      font-size: 18px;
+      border-bottom: 2px solid #f5576c;
+      padding-bottom: 10px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+      color: #555;
+      font-weight: 500;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    button {
+      background: #f5576c;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      margin-right: 10px;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background: #e14658;
+    }
+
+    button:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+    }
+
+    button.success {
+      background: #10b981;
+    }
+
+    button.success:hover {
+      background: #059669;
+    }
+
+    button.danger {
+      background: #ef4444;
+    }
+
+    button.danger:hover {
+      background: #dc2626;
+    }
+
+    .status {
+      padding: 12px;
+      border-radius: 6px;
+      margin-bottom: 15px;
+      font-weight: 500;
+    }
+
+    .status.idle {
+      background: #f3f4f6;
+      color: #6b7280;
+    }
+
+    .status.incoming {
+      background: #fef3c7;
+      color: #92400e;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.7; }
+    }
+
+    .status.connecting {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .status.connected {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .status.ended {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .push-notification {
+      background: #1f2937;
+      color: white;
+      padding: 20px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      display: none;
+    }
+
+    .push-notification.show {
+      display: block;
+      animation: slideDown 0.3s ease;
+    }
+
+    @keyframes slideDown {
+      from { transform: translateY(-20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .push-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .push-icon {
+      font-size: 32px;
+      margin-right: 12px;
+    }
+
+    .push-title {
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .push-body {
+      color: #d1d5db;
+      margin-bottom: 15px;
+    }
+
+    .push-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .video-container {
+      margin-top: 20px;
+    }
+
+    video {
+      width: 100%;
+      background: #000;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .logs {
+      background: #1f2937;
+      color: #10b981;
+      padding: 15px;
+      border-radius: 6px;
+      font-family: 'Courier New', monospace;
+      font-size: 12px;
+      max-height: 400px;
+      overflow-y: auto;
+      margin-top: 15px;
+    }
+
+    .log-entry {
+      margin-bottom: 5px;
+      word-wrap: break-word;
+    }
+
+    .log-entry.send {
+      color: #60a5fa;
+    }
+
+    .log-entry.receive {
+      color: #34d399;
+    }
+
+    .log-entry.error {
+      color: #f87171;
+    }
+
+    .log-entry.info {
+      color: #fbbf24;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .stat-item {
+      background: #f9fafb;
+      padding: 10px;
+      border-radius: 6px;
+      border-left: 3px solid #f5576c;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: #6b7280;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .stat-value {
+      font-size: 20px;
+      font-weight: 700;
+      color: #111827;
+      margin-top: 5px;
+    }
+
+    .debug-console {
+      background: #0f172a;
+      border-radius: 8px;
+      padding: 20px;
+      margin-top: 20px;
+      border: 2px solid #1e293b;
+    }
+
+    .debug-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #1e293b;
+    }
+
+    .debug-title {
+      color: #38bdf8;
+      font-size: 16px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .debug-toggle {
+      background: #1e293b;
+      color: #94a3b8;
+      border: 1px solid #334155;
+      padding: 6px 12px;
+      border-radius: 4px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .debug-toggle:hover {
+      background: #334155;
+      color: #e2e8f0;
+    }
+
+    .sequence-tracker {
+      background: #1e293b;
+      border-radius: 6px;
+      padding: 15px;
+      margin-bottom: 15px;
+    }
+
+    .sequence-step {
+      display: flex;
+      align-items: center;
+      padding: 8px 12px;
+      margin-bottom: 8px;
+      border-radius: 4px;
+      background: #0f172a;
+      border-left: 4px solid #475569;
+      transition: all 0.3s ease;
+    }
+
+    .sequence-step.pending {
+      border-left-color: #475569;
+      opacity: 0.5;
+    }
+
+    .sequence-step.active {
+      border-left-color: #fbbf24;
+      background: #1e293b;
+      opacity: 1;
+      animation: pulse-glow 1.5s infinite;
+    }
+
+    .sequence-step.completed {
+      border-left-color: #10b981;
+      opacity: 1;
+    }
+
+    .sequence-step.error {
+      border-left-color: #ef4444;
+      opacity: 1;
+    }
+
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 0 rgba(251, 191, 36, 0); }
+      50% { box-shadow: 0 0 20px rgba(251, 191, 36, 0.3); }
+    }
+
+    .sequence-number {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      margin-right: 12px;
+      background: #334155;
+      color: #94a3b8;
+    }
+
+    .sequence-step.active .sequence-number {
+      background: #fbbf24;
+      color: #0f172a;
+    }
+
+    .sequence-step.completed .sequence-number {
+      background: #10b981;
+      color: white;
+    }
+
+    .sequence-step.error .sequence-number {
+      background: #ef4444;
+      color: white;
+    }
+
+    .sequence-content {
+      flex: 1;
+    }
+
+    .sequence-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #e2e8f0;
+      margin-bottom: 2px;
+    }
+
+    .sequence-detail {
+      font-size: 11px;
+      color: #94a3b8;
+      font-family: 'Courier New', monospace;
+    }
+
+    .sequence-timestamp {
+      font-size: 10px;
+      color: #64748b;
+      margin-left: auto;
+      padding-left: 10px;
+    }
+
+    .current-phase {
+      background: linear-gradient(90deg, #1e293b 0%, #0f172a 100%);
+      padding: 12px;
+      border-radius: 6px;
+      margin-bottom: 15px;
+      border: 1px solid #334155;
+    }
+
+    .current-phase-label {
+      font-size: 11px;
+      color: #94a3b8;
+      text-transform: uppercase;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .current-phase-value {
+      font-size: 16px;
+      color: #38bdf8;
+      font-weight: 700;
+    }
+
+    .native-layer {
+      background: #f9fafb;
+      border: 2px dashed #9ca3af;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+
+    .native-layer h3 {
+      color: #6b7280;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Left Panel: Controls -->
+    <div class="panel">
+      <h1>📱 Patient App Simulator (Mock Native + WebView)</h1>
+
+      <div id="status" class="status idle">
+        Status: Waiting for call...
+      </div>
+
+      <!-- Mock Native Layer -->
+      <div class="native-layer">
+        <h3>🔔 Mock Native Layer (iOS/Android)</h3>
+        <div id="pushNotification" class="push-notification">
+          <div class="push-header">
+            <div class="push-icon">📞</div>
+            <div>
+              <div class="push-title" id="pushTitle">Incoming Call</div>
+            </div>
+          </div>
+          <div class="push-body" id="pushBody">Tap to join your consultation</div>
+          <div class="push-actions">
+            <button class="success" onclick="acceptCall()">✅ Accept</button>
+            <button class="danger" onclick="declineCall()">❌ Decline</button>
+          </div>
+        </div>
+      </div>
+
+      <h2>WebView Configuration</h2>
+      <div class="form-group">
+        <label>WebSocket URL</label>
+        <input type="text" id="wsUrl" value="ws://localhost:8081">
+      </div>
+
+      <div class="form-group">
+        <label>Patient ID</label>
+        <input type="text" id="patientId" value="pat_123">
+      </div>
+
+      <div>
+        <button onclick="simulatePushNotification()">🔔 Simulate Push Notification</button>
+        <button id="leaveCallBtn" onclick="leaveCall()" disabled class="danger">Leave Call</button>
+      </div>
+
+      <h2>Statistics</h2>
+      <div class="stats">
+        <div class="stat-item">
+          <div class="stat-label">Call Duration</div>
+          <div class="stat-value" id="duration">0s</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label">ICE Candidates</div>
+          <div class="stat-value" id="iceCandidates">0</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label">Connection State</div>
+          <div class="stat-value" id="connState">new</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label">Call ID</div>
+          <div class="stat-value" id="callIdDisplay" style="font-size: 11px;">-</div>
+        </div>
+      </div>
+
+      <h2>Video</h2>
+      <div class="video-container">
+        <video id="localVideo" autoplay muted playsinline></video>
+        <label>Local Video (Patient)</label>
+        <video id="remoteVideo" autoplay playsinline></video>
+        <label>Remote Video (Doctor)</label>
+      </div>
+    </div>
+
+    <!-- Right Panel: Debug Console & Logs -->
+    <div class="panel">
+      <div class="debug-console">
+        <div class="debug-header">
+          <div class="debug-title">
+            <span>🔍</span>
+            <span>DEBUG SEQUENCE TRACKER</span>
+          </div>
+          <button class="debug-toggle" onclick="toggleDebugConsole()">
+            <span id="debugToggleText">Hide</span>
+          </button>
+        </div>
+
+        <div id="debugContent">
+          <div class="current-phase">
+            <div class="current-phase-label">Current Phase</div>
+            <div class="current-phase-value" id="currentPhase">IDLE - Waiting for call</div>
+          </div>
+
+          <div class="sequence-tracker" id="sequenceTracker">
+            <!-- Sequence steps will be dynamically populated -->
+          </div>
+        </div>
+      </div>
+
+      <h2>Message Logs</h2>
+      <div class="logs" id="logs"></div>
+      <button onclick="clearLogs()">Clear Logs</button>
+    </div>
+  </div>
+
+  <script>
+    // State
+    let ws = null;
+    let pc = null;
+    let localStream = null;
+    let callId = null;
+    let doctorId = null;
+    let callStartTime = null;
+    let durationInterval = null;
+    let iceCount = 0;
+    let debugEnabled = true;
+
+    // Elements
+    const statusEl = document.getElementById('status');
+    const logsEl = document.getElementById('logs');
+    const pushNotificationEl = document.getElementById('pushNotification');
+    const leaveCallBtn = document.getElementById('leaveCallBtn');
+
+    // ========================================================================
+    // DEBUG SEQUENCE TRACKER
+    // ========================================================================
+    const SEQUENCE_STEPS = [
+      { id: 'push', label: 'Push Notification Received', detail: 'Native layer receives incoming call' },
+      { id: 'accept', label: 'User Accepts Call', detail: 'Tap "Accept" button in notification' },
+      { id: 'media', label: 'Request Camera/Mic', detail: 'getUserMedia() for local stream' },
+      { id: 'ws_connect', label: 'WebSocket Connection', detail: 'Connect to ws://localhost:8081' },
+      { id: 'register', label: 'Register with Server', detail: 'Send { type: "register" }' },
+      { id: 'registered', label: 'Registration Confirmed', detail: 'Receive { type: "registered" }' },
+      { id: 'peer_conn', label: 'Create Peer Connection', detail: 'RTCPeerConnection with STUN servers' },
+      { id: 'create_offer', label: 'Create WebRTC Offer', detail: 'createOffer() and setLocalDescription()' },
+      { id: 'send_offer', label: 'Send Offer to Server', detail: 'Forward offer to doctor via WebSocket' },
+      { id: 'ice_gathering', label: 'ICE Candidates Gathering', detail: 'Collecting network candidates' },
+      { id: 'wait_answer', label: 'Wait for Doctor Answer', detail: 'Doctor processes offer and responds' },
+      { id: 'recv_answer', label: 'Receive Answer', detail: 'Get { type: "answer" } from server' },
+      { id: 'set_answer', label: 'Set Remote Description', detail: 'setRemoteDescription(answer)' },
+      { id: 'ice_exchange', label: 'ICE Candidate Exchange', detail: 'Bidirectional ICE candidates' },
+      { id: 'connecting', label: 'WebRTC Connecting', detail: 'connectionState: connecting' },
+      { id: 'connected', label: 'Connected ✅', detail: 'connectionState: connected' },
+      { id: 'streaming', label: 'Media Streaming', detail: 'Audio/Video flowing' }
+    ];
+
+    let currentStepIndex = 0;
+    let sequenceState = {};
+
+    function initSequenceTracker() {
+      const tracker = document.getElementById('sequenceTracker');
+      tracker.innerHTML = '';
+
+      SEQUENCE_STEPS.forEach((step, index) => {
+        sequenceState[step.id] = 'pending';
+
+        const stepEl = document.createElement('div');
+        stepEl.className = 'sequence-step pending';
+        stepEl.id = `step-${step.id}`;
+        stepEl.innerHTML = `
+          <div class="sequence-number">${index + 1}</div>
+          <div class="sequence-content">
+            <div class="sequence-label">${step.label}</div>
+            <div class="sequence-detail">${step.detail}</div>
+          </div>
+          <div class="sequence-timestamp" id="timestamp-${step.id}"></div>
+        `;
+        tracker.appendChild(stepEl);
+      });
+    }
+
+    function updateSequenceStep(stepId, status) {
+      if (!debugEnabled) return;
+
+      const stepEl = document.getElementById(`step-${stepId}`);
+      const timestampEl = document.getElementById(`timestamp-${stepId}`);
+
+      if (!stepEl) return;
+
+      // Remove old status classes
+      stepEl.classList.remove('pending', 'active', 'completed', 'error');
+
+      // Add new status
+      stepEl.classList.add(status);
+      sequenceState[stepId] = status;
+
+      // Add timestamp
+      if (status === 'active' || status === 'completed') {
+        const now = new Date();
+        timestampEl.textContent = now.toLocaleTimeString();
+      }
+
+      // Update current phase
+      const step = SEQUENCE_STEPS.find(s => s.id === stepId);
+      if (step && status === 'active') {
+        document.getElementById('currentPhase').textContent =
+          `PHASE ${SEQUENCE_STEPS.indexOf(step) + 1}: ${step.label}`;
+      }
+    }
+
+    function completeSequenceStep(stepId) {
+      updateSequenceStep(stepId, 'completed');
+    }
+
+    function activateSequenceStep(stepId) {
+      updateSequenceStep(stepId, 'active');
+    }
+
+    function errorSequenceStep(stepId) {
+      updateSequenceStep(stepId, 'error');
+    }
+
+    function toggleDebugConsole() {
+      const content = document.getElementById('debugContent');
+      const toggleText = document.getElementById('debugToggleText');
+
+      debugEnabled = !debugEnabled;
+
+      if (debugEnabled) {
+        content.style.display = 'block';
+        toggleText.textContent = 'Hide';
+      } else {
+        content.style.display = 'none';
+        toggleText.textContent = 'Show';
+      }
+    }
+
+    function resetSequenceTracker() {
+      currentStepIndex = 0;
+      initSequenceTracker();
+      document.getElementById('currentPhase').textContent = 'IDLE - Waiting for call';
+    }
+
+    // ========================================================================
+    // LOGGING
+    // ========================================================================
+    function log(message, type = 'info') {
+      const entry = document.createElement('div');
+      entry.className = `log-entry ${type}`;
+      const timestamp = new Date().toLocaleTimeString();
+      entry.textContent = `[${timestamp}] ${message}`;
+      logsEl.appendChild(entry);
+      logsEl.scrollTop = logsEl.scrollHeight;
+      console.log(`[${type.toUpperCase()}] ${message}`);
+    }
+
+    function clearLogs() {
+      logsEl.innerHTML = '';
+    }
+
+    function updateStatus(status, className) {
+      statusEl.textContent = `Status: ${status}`;
+      statusEl.className = `status ${className}`;
+    }
+
+    function updateStat(id, value) {
+      document.getElementById(id).textContent = value;
+    }
+
+    // ========================================================================
+    // SIMULATE PUSH NOTIFICATION (Mock Native Layer)
+    // ========================================================================
+    function simulatePushNotification() {
+      // Reset sequence tracker
+      resetSequenceTracker();
+
+      // Simulate receiving a push notification with call data
+      callId = 'call_' + Math.random().toString(36).substr(2, 9);
+      doctorId = 'doc_456';
+      const doctorName = 'Dr. Smith';
+
+      log('📲 Push notification received (simulated)', 'info');
+      log(`Payload: { callId: "${callId}", doctorId: "${doctorId}", doctorName: "${doctorName}" }`, 'info');
+
+      // DEBUG: Track push notification
+      activateSequenceStep('push');
+      setTimeout(() => completeSequenceStep('push'), 300);
+
+      // Show native-style push notification
+      document.getElementById('pushTitle').textContent = `Video Call from ${doctorName}`;
+      pushNotificationEl.classList.add('show');
+      updateStatus('Incoming Call 📞', 'incoming');
+      updateStat('callIdDisplay', callId.substring(0, 20));
+    }
+
+    // ========================================================================
+    // ACCEPT CALL (Mock Native → WebView Handoff)
+    // ========================================================================
+    async function acceptCall() {
+      log('✅ User tapped Accept (native layer)', 'info');
+      pushNotificationEl.classList.remove('show');
+      updateStatus('Connecting to call...', 'connecting');
+
+      // DEBUG: Track accept
+      activateSequenceStep('accept');
+      completeSequenceStep('accept');
+
+      // This simulates native app launching WebView with URL params
+      log(`📱 Native launching WebView with: callId=${callId}, doctorId=${doctorId}`, 'info');
+
+      // WebView initialization
+      await setupLocalVideo();
+      connectWebSocket();
+    }
+
+    // ========================================================================
+    // DECLINE CALL
+    // ========================================================================
+    function declineCall() {
+      log('❌ User tapped Decline (native layer)', 'info');
+      pushNotificationEl.classList.remove('show');
+      updateStatus('Call Declined', 'ended');
+
+      // In real app, would notify server that patient declined
+      // For now, just reset
+      setTimeout(() => {
+        updateStatus('Waiting for call...', 'idle');
+        updateStat('callIdDisplay', '-');
+      }, 2000);
+    }
+
+    // ========================================================================
+    // SETUP LOCAL VIDEO
+    // ========================================================================
+    async function setupLocalVideo() {
+      try {
+        // DEBUG: Track media request
+        activateSequenceStep('media');
+
+        log('🎥 Requesting camera and microphone access...', 'info');
+        localStream = await navigator.mediaDevices.getUserMedia({
+          video: true,
+          audio: true
+        });
+
+        document.getElementById('localVideo').srcObject = localStream;
+        log('✅ Local video stream active', 'info');
+
+        // DEBUG: Complete media
+        completeSequenceStep('media');
+
+        // Create peer connection
+        setupPeerConnection();
+      } catch (error) {
+        log(`❌ Failed to get media: ${error.message}`, 'error');
+        errorSequenceStep('media');
+      }
+    }
+
+    // ========================================================================
+    // CONNECT TO WEBSOCKET
+    // ========================================================================
+    function connectWebSocket() {
+      const wsUrl = document.getElementById('wsUrl').value;
+      const patientId = document.getElementById('patientId').value;
+
+      // DEBUG: Track WebSocket connection
+      activateSequenceStep('ws_connect');
+
+      log(`Connecting to WebSocket: ${wsUrl}`, 'info');
+      ws = new WebSocket(wsUrl);
+
+      ws.onopen = () => {
+        log('✅ WebSocket connected', 'info');
+        completeSequenceStep('ws_connect');
+
+        // DEBUG: Track registration
+        activateSequenceStep('register');
+
+        // Send register message
+        const registerMsg = {
+          type: 'register',
+          userId: patientId,
+          callId: callId
+        };
+        ws.send(JSON.stringify(registerMsg));
+        log(`SEND: ${JSON.stringify(registerMsg)}`, 'send');
+        completeSequenceStep('register');
+      };
+
+      ws.onmessage = (event) => {
+        const message = JSON.parse(event.data);
+        log(`RECV: ${JSON.stringify(message)}`, 'receive');
+        handleWebSocketMessage(message);
+      };
+
+      ws.onerror = (error) => {
+        log(`❌ WebSocket error: ${error}`, 'error');
+        errorSequenceStep('ws_connect');
+      };
+
+      ws.onclose = () => {
+        log('WebSocket closed', 'info');
+      };
+    }
+
+    // ========================================================================
+    // HANDLE WEBSOCKET MESSAGES
+    // ========================================================================
+    async function handleWebSocketMessage(message) {
+      switch (message.type) {
+        case 'registered':
+          log('✅ Registered with server', 'info');
+          updateStatus('Creating offer...', 'connecting');
+
+          // DEBUG: Track registration confirmation
+          activateSequenceStep('registered');
+          completeSequenceStep('registered');
+
+          // Patient creates offer immediately after registering
+          await createAndSendOffer();
+          break;
+
+        case 'answer':
+          log('📥 Received answer from doctor', 'info');
+
+          // DEBUG: Track answer reception
+          activateSequenceStep('recv_answer');
+          completeSequenceStep('recv_answer');
+
+          await handleAnswer(message.answer);
+          break;
+
+        case 'ice-candidate':
+          log('📥 Received ICE candidate from doctor', 'info');
+
+          // DEBUG: Track ICE exchange (mark as active if not already)
+          if (sequenceState['ice_exchange'] !== 'completed') {
+            activateSequenceStep('ice_exchange');
+          }
+
+          await handleIceCandidate(message.candidate);
+          break;
+
+        case 'call-ended':
+          log(`📞 Call ended: ${message.reason}`, 'info');
+          updateStatus('Call Ended', 'ended');
+          cleanup();
+          break;
+
+        case 'error':
+          log(`❌ Server error: ${message.error}`, 'error');
+          break;
+
+        default:
+          log(`⚠️ Unknown message type: ${message.type}`, 'info');
+      }
+    }
+
+    // ========================================================================
+    // SETUP PEER CONNECTION
+    // ========================================================================
+    function setupPeerConnection() {
+      // DEBUG: Track peer connection creation
+      activateSequenceStep('peer_conn');
+
+      const config = {
+        iceServers: [
+          { urls: 'stun:stun.l.google.com:19302' },
+          { urls: 'stun:stun1.l.google.com:19302' },
+          { urls: 'stun:stun2.l.google.com:19302' },
+          // TURN server for NAT traversal (UDP)
+          {
+            urls: 'turn:turn.revival365ai.com:3478',
+            username: 'turnuser',
+            credential: 'Revival@123'
+          },
+          // TURN server for NAT traversal (TCP fallback)
+          {
+            urls: 'turn:turn.revival365ai.com:3478?transport=tcp',
+            username: 'turnuser',
+            credential: 'Revival@123'
+          }
+        ]
+      };
+
+      pc = new RTCPeerConnection(config);
+      log('✅ RTCPeerConnection created', 'info');
+      completeSequenceStep('peer_conn');
+
+      // Add local tracks
+      localStream.getTracks().forEach(track => {
+        pc.addTrack(track, localStream);
+        log(`Added ${track.kind} track to peer connection`, 'info');
+      });
+
+      // Handle remote stream
+      pc.ontrack = (event) => {
+        log('📥 Received remote track', 'info');
+        document.getElementById('remoteVideo').srcObject = event.streams[0];
+
+        // DEBUG: Track media streaming
+        activateSequenceStep('streaming');
+        completeSequenceStep('streaming');
+      };
+
+      // Handle ICE candidates
+      pc.onicecandidate = (event) => {
+        if (event.candidate) {
+          iceCount++;
+          updateStat('iceCandidates', iceCount);
+
+          const msg = {
+            type: 'ice-candidate',
+            candidate: event.candidate
+          };
+          ws.send(JSON.stringify(msg));
+          log(`SEND ICE: ${event.candidate.candidate.substring(0, 50)}...`, 'send');
+        }
+      };
+
+      // Handle ICE gathering state
+      pc.onicegatheringstatechange = () => {
+        log(`ICE gathering state: ${pc.iceGatheringState}`, 'info');
+
+        if (pc.iceGatheringState === 'gathering') {
+          activateSequenceStep('ice_gathering');
+        } else if (pc.iceGatheringState === 'complete') {
+          completeSequenceStep('ice_gathering');
+        }
+      };
+
+      // Handle connection state
+      pc.onconnectionstatechange = () => {
+        updateStat('connState', pc.connectionState);
+        log(`Connection state: ${pc.connectionState}`, 'info');
+
+        // DEBUG: Track connection states
+        if (pc.connectionState === 'connecting') {
+          activateSequenceStep('connecting');
+        } else if (pc.connectionState === 'connected') {
+          completeSequenceStep('connecting');
+          activateSequenceStep('connected');
+          completeSequenceStep('connected');
+
+          updateStatus('Connected ✅', 'connected');
+          leaveCallBtn.disabled = false;
+          startDurationTimer();
+        }
+      };
+    }
+
+    // ========================================================================
+    // CREATE AND SEND OFFER
+    // ========================================================================
+    async function createAndSendOffer() {
+      try {
+        // DEBUG: Track offer creation
+        activateSequenceStep('create_offer');
+
+        const offer = await pc.createOffer();
+        await pc.setLocalDescription(offer);
+        log('✅ Created offer', 'info');
+        completeSequenceStep('create_offer');
+
+        // DEBUG: Track sending offer
+        activateSequenceStep('send_offer');
+
+        const msg = {
+          type: 'offer',
+          offer: offer
+        };
+        ws.send(JSON.stringify(msg));
+        log('SEND: Offer', 'send');
+        completeSequenceStep('send_offer');
+
+        // DEBUG: Now waiting for answer
+        activateSequenceStep('wait_answer');
+
+      } catch (error) {
+        log(`❌ Error creating offer: ${error.message}`, 'error');
+        errorSequenceStep('create_offer');
+      }
+    }
+
+    // ========================================================================
+    // HANDLE ANSWER FROM DOCTOR
+    // ========================================================================
+    async function handleAnswer(answer) {
+      try {
+        // DEBUG: Complete waiting, start setting answer
+        completeSequenceStep('wait_answer');
+        activateSequenceStep('set_answer');
+
+        await pc.setRemoteDescription(new RTCSessionDescription(answer));
+        log('✅ Set remote description (answer)', 'info');
+        completeSequenceStep('set_answer');
+
+      } catch (error) {
+        log(`❌ Error handling answer: ${error.message}`, 'error');
+        errorSequenceStep('set_answer');
+      }
+    }
+
+    // ========================================================================
+    // HANDLE ICE CANDIDATE
+    // ========================================================================
+    async function handleIceCandidate(candidate) {
+      try {
+        await pc.addIceCandidate(new RTCIceCandidate(candidate));
+        log('✅ Added ICE candidate', 'info');
+      } catch (error) {
+        log(`❌ Error adding ICE candidate: ${error.message}`, 'error');
+      }
+    }
+
+    // ========================================================================
+    // LEAVE CALL
+    // ========================================================================
+    function leaveCall() {
+      log('Leaving call...', 'info');
+
+      // Send leave-call message
+      if (ws && ws.readyState === WebSocket.OPEN) {
+        const msg = {
+          type: 'leave-call',
+          reason: 'patient_ended'
+        };
+        ws.send(JSON.stringify(msg));
+        log('SEND: leave-call', 'send');
+      }
+
+      cleanup();
+      updateStatus('Call Ended', 'ended');
+
+      setTimeout(() => {
+        updateStatus('Waiting for call...', 'idle');
+        updateStat('callIdDisplay', '-');
+      }, 2000);
+    }
+
+    // ========================================================================
+    // CLEANUP
+    // ========================================================================
+    function cleanup() {
+      if (durationInterval) {
+        clearInterval(durationInterval);
+        durationInterval = null;
+      }
+
+      if (localStream) {
+        localStream.getTracks().forEach(track => track.stop());
+        localStream = null;
+      }
+
+      if (pc) {
+        pc.close();
+        pc = null;
+      }
+
+      if (ws) {
+        ws.close();
+        ws = null;
+      }
+
+      leaveCallBtn.disabled = true;
+      updateStat('duration', '0s');
+      updateStat('iceCandidates', '0');
+      updateStat('connState', 'closed');
+      iceCount = 0;
+    }
+
+    // ========================================================================
+    // DURATION TIMER
+    // ========================================================================
+    function startDurationTimer() {
+      callStartTime = Date.now();
+      durationInterval = setInterval(() => {
+        const elapsed = Math.floor((Date.now() - callStartTime) / 1000);
+        updateStat('duration', `${elapsed}s`);
+      }, 1000);
+    }
+
+    // ========================================================================
+    // INITIALIZATION
+    // ========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      initSequenceTracker();
+      log('Patient App Simulator Ready', 'info');
+      log('Click "Simulate Push Notification" to receive a mock call', 'info');
+    });
+  </script>
+</body>
+</html>

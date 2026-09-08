@@ -1,0 +1,280 @@
+{
+  "activityPlan": {
+    "dailySchedule": [
+      {
+        "exampleRoutines": [
+          {
+            "description": "Gentle stretching and joint mobility",
+            "details": {
+              "calories": 120,
+              "duration": "15 minutes"
+            },
+            "emoji": "🧘",
+            "name": "Morning Mobility Flow"
+          },
+          {
+            "description": "Basic yoga poses and breathing exercises",
+            "details": {
+              "calories": 140,
+              "duration": "20 minutes"
+            },
+            "emoji": "🌅",
+            "name": "Sunrise Yoga"
+          }
+        ],
+        "status": "completed",
+        "targets": {
+          "caloriesBurn": "100-150",
+          "duration": "15-20 minutes",
+          "intensity": "Light"
+        },
+        "timeSlot": "morning",
+        "timeWindow": "7:00 AM - 9:00 AM"
+      },
+      {
+        "exampleRoutines": [
+          {
+            "description": "Bodyweight exercises in circuit format",
+            "details": {
+              "calories": 250,
+              "duration": "40 minutes"
+            },
+            "emoji": "💪",
+            "name": "Full Body Strength Circuit"
+          },
+          {
+            "description": "Mixed pace walking routine",
+            "details": {
+              "calories": 200,
+              "duration": "30 minutes"
+            },
+            "emoji": "🚶",
+            "name": "Brisk Walking Intervals"
+          },
+          {
+            "description": "Moderate pace swimming for endurance",
+            "details": {
+              "calories": 280,
+              "duration": "35 minutes"
+            },
+            "emoji": "🏊",
+            "name": "Swimming Laps"
+          }
+        ],
+        "status": "current",
+        "targets": {
+          "caloriesBurn": "200-300",
+          "duration": "30-45 minutes",
+          "intensity": "Moderate"
+        },
+        "timeSlot": "midday",
+        "timeWindow": "12:00 PM - 3:00 PM"
+      }
+    ]
+  },
+  "macroTargets": {
+    "carb_g": 50,
+    "carb_pct": 16.9,
+    "deficit_kcal": -900,
+    "fat_g": 53.5,
+    "fat_pct": 40.8,
+    "insulin_resistance_level": "high",
+    "program_intensity": "intensive",
+    "protein_g": 124.8,
+    "protein_pct": 42.3,
+    "tdee": 2081,
+    "total_calories": 1181,
+    "validation": {
+      "deficit_safe": true,
+      "min_fat_applied": false,
+      "total_check": 1181
+    }
+  },
+  "mealPlan": {
+    "dailySchedule": [
+      {
+        "exampleMeals": [
+          {
+            "culturalName": "Breakfast",
+            "description": "Grilled salmon with steamed broccoli, mixed green salad with olive oil",
+            "emoji": "🥩",
+            "name": "Zero-Carb Meal",
+            "nutritionalContent": {
+              "calories": 256,
+              "carbs": 0,
+              "fat": 9.9,
+              "protein": 41.6
+            }
+          }
+        ],
+        "mealType": "breakfast",
+        "meal_metadata": {
+          "is_primary_carb_meal": false,
+          "is_zero_carb": true
+        },
+        "nutritionalTargets": {
+          "calories": "206-306",
+          "carbs": "0-5g",
+          "fat": "4.9-14.9g",
+          "protein": "36.6-46.6g"
+        },
+        "status": "completed",
+        "timeWindow": "8:00 AM - 9:00 AM"
+      },
+      {
+        "exampleMeals": [
+          {
+            "culturalName": "Lunch",
+            "description": "41.6g protein + Sweet potato (50g carbs) + vegetables",
+            "emoji": "🍖",
+            "name": "Chicken breast",
+            "nutritionalContent": {
+              "calories": 669,
+              "carbs": 50,
+              "fat": 33.6,
+              "protein": 41.6
+            }
+          }
+        ],
+        "mealType": "lunch",
+        "meal_metadata": {
+          "is_primary_carb_meal": true,
+          "is_zero_carb": false
+        },
+        "nutritionalTargets": {
+          "calories": "619-719",
+          "carbs": "45-55g",
+          "fat": "28.6-38.6g",
+          "protein": "36.6-46.6g"
+        },
+        "status": "completed",
+        "timeWindow": "1:00 PM - 2:00 PM"
+      },
+      {
+        "exampleMeals": [
+          {
+            "culturalName": "Dinner",
+            "description": "Grilled salmon with steamed broccoli, mixed green salad with olive oil",
+            "emoji": "🥩",
+            "name": "Zero-Carb Meal",
+            "nutritionalContent": {
+              "calories": 256,
+              "carbs": 0,
+              "fat": 9.9,
+              "protein": 41.6
+            }
+          }
+        ],
+        "mealType": "dinner",
+        "meal_metadata": {
+          "is_primary_carb_meal": false,
+          "is_zero_carb": true
+        },
+        "nutritionalTargets": {
+          "calories": "206-306",
+          "carbs": "0-5g",
+          "fat": "4.9-14.9g",
+          "protein": "36.6-46.6g"
+        },
+        "status": "completed",
+        "timeWindow": "7:00 PM - 8:00 PM"
+      }
+    ],
+    "meal_planning_strategy": {
+      "carb_strategy": "aggressive",
+      "eating_window_hours": 12,
+      "fasting_hours": 12,
+      "meal_count": 3,
+      "strategy_description": "ALL daily carbs concentrated in ONE selected meal only"
+    }
+  },
+  "medicationSchedule": {
+    "dailySchedule": [
+      {
+        "medications": [
+          {
+            "dose": "1000 mcg",
+            "emoji": "🟡",
+            "instructions": "Take with breakfast",
+            "name": "User Vitamin B12",
+            "reason": "Health optimization",
+            "type": "supplement"
+          },
+          {
+            "dose": "5000 IU D3 + 100 mcg K2 (MK-7)",
+            "emoji": "🟡",
+            "instructions": "Take with breakfast",
+            "name": "Vitd Deficiency",
+            "reason": "Health optimization",
+            "type": "supplement"
+          },
+          {
+            "dose": "2000 mg EPA+DHA combined",
+            "emoji": "🟡",
+            "instructions": "Take after breakfast",
+            "name": "Omega3 Triglycerides",
+            "reason": "Health optimization",
+            "type": "supplement"
+          }
+        ],
+        "note": "Adjusted from optimal timing due to schedule constraints",
+        "status": "upcoming",
+        "timeDisplay": "07:15",
+        "timeSlot": "with_breakfast"
+      }
+    ]
+  },
+  "patient": {
+    "age": 52,
+    "currentPhase": "Phase 1: Visceral Fat Clearance",
+    "currentWeek": 1,
+    "name": "Priya Sharma",
+    "phaseGoal": "Intensive phase focused on rapid fat loss from liver and pancreas",
+    "progressPercentage": 25,
+    "weeklyTarget": "Liver/Visceral Clearance (≈12–14 weeks): Primary goal: reduce liver/visceral fat to normalize hepatic insulin sensitivity and suppress excess hepatic glucose output"
+  },
+  "protocolOverview": {
+    "currentStage": {
+      "description": "Intensive phase focused on rapid fat loss from liver and pancreas",
+      "duration": "14 weeks",
+      "expectedOutcome": "Restore pancreatic function and improve insulin sensitivity",
+      "name": "Phase 1: Visceral Fat Clearance"
+    },
+    "primaryObjective": "Achieve Type 2 Diabetes remission by significantly reducing liver and visceral fat, restoring natural blood sugar management",
+    "remissionDefinition": "HbA1c below 6.5% for at least 3 months after stopping all glucose-lowering medications",
+    "upcomingStages": [
+      {
+        "description": "Gradual calorie increase while pancreas heals and adapts",
+        "name": "Stage 2: Pancreatic Reset & Transition"
+      },
+      {
+        "description": "Sustainable lifestyle to ensure lifelong remission",
+        "name": "Stage 3: Long-Term Maintenance"
+      }
+    ]
+  },
+  "safetyProtocol": {
+    "cautionSymptoms": [
+      "Unusual fatigue or weakness",
+      "Persistent nausea",
+      "Dizziness when standing",
+      "Severe headaches"
+    ],
+    "contraindications": [
+      "History of gallstones or pancreatitis",
+      "Severe cardiovascular disease"
+    ],
+    "emergencyContact": "+91-XXX-XXXX",
+    "emergencySymptoms": [
+      "Severe abdominal pain lasting >2 hours",
+      "Jaundice (yellow skin or eyes)",
+      "Pain radiating to back or shoulder",
+      "Persistent vomiting"
+    ],
+    "protocolLimits": {
+      "maxFastingPeriod": "16 hours",
+      "minCalories": "1063/day",
+      "minProtein": "62g/day"
+    }
+  }
+}

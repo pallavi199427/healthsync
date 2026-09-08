@@ -1,0 +1,48 @@
+{
+  "emergency_contact": {
+    "default": "+91-XXX-XXXX",
+    "description": "Emergency contact number for medical support"
+  },
+  "safety_limits": {
+    "min_protein_g_per_kg": 0.8,
+    "absolute_min_calories": 800,
+    "max_fasting_hours": 16,
+    "rationale": "Conservative safety limits to prevent malnutrition and metabolic damage"
+  },
+  "kidney_function_thresholds": {
+    "egfr_caution": 60,
+    "creatinine_caution": 1.4,
+    "rationale": "Kidney function thresholds requiring medical supervision"
+  },
+  "base_caution_symptoms": [
+    "Unusual fatigue or weakness",
+    "Persistent nausea",
+    "Dizziness when standing",
+    "Severe headaches"
+  ],
+  "base_emergency_symptoms": [
+    "Severe abdominal pain lasting >2 hours",
+    "Jaundice (yellow skin or eyes)",
+    "Pain radiating to back or shoulder",
+    "Persistent vomiting"
+  ],
+  "medication_specific_symptoms": {
+    "metformin": [
+      "Persistent metallic taste",
+      "Unusual muscle pain"
+    ],
+    "sglt2_inhibitors": [
+      "Genital itching or discharge",
+      "Increased urination"
+    ],
+    "sulfonylureas": [
+      "Frequent hypoglycemia",
+      "Unexplained weight gain"
+    ]
+  },
+  "clinical_notes": {
+    "purpose": "Safety protocols ensure patient safety during intensive metabolic interventions",
+    "monitoring": "Regular monitoring and medical supervision required for all patients",
+    "emergency_protocol": "Patients should contact healthcare provider immediately if emergency symptoms occur"
+  }
+}

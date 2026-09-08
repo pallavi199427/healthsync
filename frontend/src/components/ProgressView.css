@@ -1,0 +1,830 @@
+/* ═══════════════════════════════════════
+   PROGRESS VIEW — Clinical Dashboard
+   ═══════════════════════════════════════ */
+
+.pv-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  background: var(--r365-bg-app);
+  font-family: var(--r365-font-sans);
+}
+
+/* ── Top bar ── */
+.pv-topbar {
+  height: 44px;
+  flex-shrink: 0;
+  background: var(--r365-bg-surface);
+  border-bottom: 1px solid var(--r365-border);
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  gap: 10px;
+}
+
+.pv-back-btn {
+  width: 28px; height: 28px;
+  border-radius: 6px;
+  border: 1px solid var(--r365-border);
+  background: var(--r365-bg-subtle);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  color: var(--r365-fg-3);
+  flex-shrink: 0;
+}
+.pv-back-btn:hover { background: var(--r365-border); color: var(--r365-fg-1); }
+
+.pv-topbar-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--r365-fg-1);
+}
+
+.pv-phase-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 20px;
+  background: var(--r365-info-soft);
+  border: 1px solid var(--r365-brand-soft);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--r365-info-deep);
+  letter-spacing: 0.2px;
+}
+
+.pv-phase-dot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--r365-info);
+  animation: pv-pulse 2s ease-in-out infinite;
+}
+@keyframes pv-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+.pv-day-badge {
+  font-size: 11px;
+  color: var(--r365-fg-3);
+  font-weight: 500;
+}
+
+.pv-historical-badge {
+  margin-left: auto;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--r365-info-deep);
+  background: var(--r365-info-soft);
+  border: 1px solid var(--r365-brand-soft);
+  border-radius: 4px;
+  padding: 2px 8px;
+}
+
+/* ── Scroll shell ── */
+.pv-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+}
+
+/* ── Two-column body ── */
+.pv-body {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 10px;
+  align-items: start;
+}
+
+/* ── Panels ── */
+.pv-panel {
+  background: var(--r365-bg-surface);
+  border: 1px solid var(--r365-border);
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.pv-panel-title {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--r365-fg-3);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  padding: 7px 12px;
+  background: var(--r365-bg-subtle);
+  border-bottom: 1px solid var(--r365-border);
+}
+
+/* ── Reversal Score card ── */
+.pv-score-card {
+  background: var(--r365-bg-inverse);
+  border-radius: 8px;
+  padding: 12px 14px 12px 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.pv-score-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.pv-score-band {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: -0.2px;
+}
+
+.pv-score-label {
+  font-size: 10px;
+  color: rgba(255,255,255,0.4);
+  font-weight: 500;
+  margin-top: 2px;
+}
+
+.pv-score-subs {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px 8px;
+  min-width: 0;
+  overflow: hidden;
+  padding-right: 22px; /* space for info button */
+}
+
+.pv-score-sub-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 3px;
+}
+
+.pv-score-sub-label {
+  font-size: 9px;
+  font-weight: 700;
+  color: rgba(255,255,255,0.5);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.pv-score-sub-pts {
+  font-size: 11px;
+  font-weight: 800;
+  color: rgba(255,255,255,0.9);
+}
+
+.pv-score-sub-max {
+  font-size: 9px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.3);
+}
+
+.pv-score-sub-track {
+  height: 3px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.pv-score-sub-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.4s ease;
+}
+
+.pv-score-info-btn {
+  position: absolute;
+  top: 6px; right: 6px;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 50%;
+  width: 18px; height: 18px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  color: rgba(255,255,255,0.5);
+  font-size: 11px;
+  padding: 0;
+  line-height: 1;
+}
+.pv-score-info-btn:hover { background: rgba(255,255,255,0.2); }
+
+/* ── Evidence panel ── */
+.pv-evidence-panel {
+  background: var(--r365-bg-surface);
+  border: 1px solid var(--r365-border);
+  border-radius: 8px;
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+
+.pv-evidence-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 12px;
+  background: var(--r365-bg-subtle);
+  border-bottom: 1px solid var(--r365-border);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--r365-fg-2);
+}
+
+.pv-evidence-header button {
+  background: none; border: none; cursor: pointer;
+  color: var(--r365-fg-4); font-size: 12px; padding: 0;
+}
+
+.pv-evidence-row {
+  display: grid;
+  grid-template-columns: 70px 1fr;
+  grid-template-rows: auto auto;
+  gap: 1px 8px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--r365-bg-app);
+}
+.pv-evidence-row:last-child { border-bottom: none; }
+
+.pv-ev-domain {
+  font-size: 9px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--r365-fg-4);
+  grid-row: 1;
+}
+
+.pv-ev-authors {
+  font-size: 10px;
+  color: var(--r365-fg-3);
+  font-style: italic;
+  grid-row: 1;
+}
+
+.pv-ev-finding {
+  font-size: 11px;
+  color: var(--r365-fg-2);
+  line-height: 1.4;
+  grid-column: 1 / -1;
+  grid-row: 2;
+  margin-top: 2px;
+}
+
+/* ── Insight bar ── */
+.pv-insight {
+  background: var(--r365-info-deep);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.pv-insight-text {
+  font-size: 12px;
+  color: rgba(255,255,255,0.92);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.pv-insight-sub {
+  font-size: 10px;
+  color: rgba(255,255,255,0.5);
+  line-height: 1.4;
+}
+
+/* ── Next steps ── */
+.pv-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 7px 12px;
+  border-bottom: 1px solid var(--r365-bg-app);
+}
+.pv-step:last-child { border-bottom: none; }
+
+.pv-urgency {
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px;
+  font-weight: 800;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.pv-urgency--high   { background: var(--r365-critical-soft); color: var(--r365-critical); }
+.pv-urgency--medium { background: var(--r365-warning-soft);  color: var(--r365-warning-deep); }
+.pv-urgency--low    { background: var(--r365-success-soft);  color: var(--r365-success-deep); }
+
+.pv-step-text {
+  font-size: 11.5px;
+  color: var(--r365-fg-2);
+  line-height: 1.4;
+}
+
+/* ── Medications ── */
+.pv-med-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-bottom: 1px solid var(--r365-bg-app);
+}
+.pv-med-row:last-child { border-bottom: none; }
+
+.pv-med-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--r365-fg-1);
+  min-width: 80px;
+}
+
+.pv-med-doses {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+}
+
+.pv-med-baseline { color: var(--r365-fg-4); text-decoration: line-through; }
+.pv-med-arrow    { color: var(--r365-fg-4); }
+.pv-med-current  { color: var(--r365-fg-1); font-weight: 600; }
+
+.pv-status-pill {
+  font-size: 10px;
+  font-weight: 700;
+  border-radius: 20px;
+  padding: 2px 7px;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+.pv-status-reduced   { background: var(--r365-success-soft); color: var(--r365-success-deep); }
+.pv-status-stable    { background: var(--r365-bg-app);       color: var(--r365-fg-3); }
+.pv-status-increased { background: var(--r365-warning-soft); color: var(--r365-warning-deep); }
+
+/* ── Timeline ── */
+.pv-timeline { padding: 4px 0; }
+
+.pv-tl-item {
+  display: flex;
+  gap: 8px;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--r365-bg-app);
+  align-items: flex-start;
+}
+.pv-tl-item:last-child { border-bottom: none; }
+
+.pv-tl-dot {
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px;
+  flex-shrink: 0;
+  margin-top: 1px;
+  border: 1.5px solid var(--r365-border);
+  background: var(--r365-bg-surface);
+}
+.pv-tl-dot--milestone         { border-color: #7C3AED; background: #EDE9FE; }
+.pv-tl-dot--medication_change { border-color: var(--r365-success-deep); background: var(--r365-success-soft); }
+.pv-tl-dot--biomarker         { border-color: var(--r365-brand); background: var(--r365-brand-soft); }
+.pv-tl-dot--prediction        { border-color: var(--r365-warning); background: var(--r365-warning-soft); }
+
+.pv-tl-body { flex: 1; }
+
+.pv-tl-date {
+  font-size: 10px;
+  color: var(--r365-fg-4);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 2px;
+}
+
+.pv-tl-type {
+  font-size: 9px;
+  font-weight: 700;
+  border-radius: 3px;
+  padding: 1px 5px;
+  text-transform: capitalize;
+}
+.pv-ttype-milestone         { background: #EDE9FE; color: #5B21B6; }
+.pv-ttype-medication_change { background: var(--r365-success-soft); color: var(--r365-success-deep); }
+.pv-ttype-biomarker         { background: var(--r365-info-soft); color: var(--r365-info-deep); }
+.pv-ttype-prediction        { background: var(--r365-warning-soft); color: var(--r365-warning-deep); }
+
+.pv-tl-desc {
+  font-size: 11.5px;
+  color: var(--r365-fg-1);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* ── Metric rows (right column) ── */
+.pv-metric-row {
+  display: grid;
+  grid-template-columns: 130px 1fr auto;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--r365-bg-app);
+}
+.pv-metric-row:last-child { border-bottom: none; }
+.pv-metric-row:hover { background: var(--r365-bg-subtle); }
+
+.pv-metric-left {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.pv-metric-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--r365-fg-2);
+  white-space: nowrap;
+}
+
+.pv-metric-unit {
+  font-size: 10px;
+  color: var(--r365-fg-4);
+  font-weight: 500;
+}
+
+.pv-metric-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pv-metric-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.pv-metric-value {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--r365-fg-1);
+  letter-spacing: -0.3px;
+  line-height: 1;
+}
+
+.pv-spark { display: block; }
+.pv-spark-empty { width: 64px; height: 22px; }
+
+/* ── Delta badge ── */
+.pv-delta {
+  font-size: 10px;
+  font-weight: 700;
+  border-radius: 4px;
+  padding: 1px 5px;
+  white-space: nowrap;
+}
+.pv-delta--good    { background: var(--r365-success-soft); color: var(--r365-success-deep); }
+.pv-delta--bad     { background: var(--r365-critical-soft); color: var(--r365-critical); }
+.pv-delta--neutral { background: var(--r365-bg-app); color: var(--r365-fg-3); }
+
+/* ── Demo banner ── */
+.pv-demo-banner {
+  background: var(--r365-warning-soft);
+  border: 1px solid var(--r365-warning);
+  border-radius: 6px;
+  padding: 6px 12px;
+  color: var(--r365-warning-deep);
+  font-size: 11px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+/* ── Loading / Error ── */
+.pv-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 60px 0;
+  color: var(--r365-fg-3);
+  font-size: 12px;
+}
+
+.pv-spinner {
+  width: 22px; height: 22px;
+  border: 2px solid var(--r365-border);
+  border-top-color: var(--r365-brand);
+  border-radius: 50%;
+  animation: pv-spin 0.65s linear infinite;
+}
+@keyframes pv-spin { to { transform: rotate(360deg); } }
+
+.pv-error {
+  background: var(--r365-critical-soft);
+  border: 1px solid var(--r365-critical);
+  border-radius: 6px;
+  padding: 10px 14px;
+  color: var(--r365-critical);
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+
+/* ── Col layout ── */
+.pv-col-left  { min-width: 0; }
+.pv-col-right { min-width: 0; }
+
+/* ── Sensor window pill strip ── */
+.pv-sensor-strip-wrap {
+  margin-bottom: 10px;
+  background: var(--r365-bg-surface);
+  border: 1px solid var(--r365-border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.pv-sensor-strip-label {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--r365-fg-3);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  padding: 7px 12px;
+  background: var(--r365-bg-subtle);
+  border-bottom: 1px solid var(--r365-border);
+}
+
+.pv-sensor-strip {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 10px 12px;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+.pv-sensor-strip::-webkit-scrollbar { height: 3px; }
+.pv-sensor-strip::-webkit-scrollbar-thumb { background: var(--r365-border); border-radius: 2px; }
+.pv-sensor-strip::-webkit-scrollbar-track { background: transparent; }
+
+.pv-sensor-pill {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 7px 12px;
+  border-radius: 7px;
+  border: 1px solid var(--r365-border);
+  background: var(--r365-bg-subtle);
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.pv-sensor-pill:hover {
+  background: var(--r365-brand-soft);
+  border-color: var(--r365-brand);
+}
+.pv-sensor-pill:hover .pv-pill-title { color: var(--r365-brand); }
+.pv-sensor-pill--active {
+  background: var(--r365-brand);
+  border-color: var(--r365-brand);
+}
+.pv-sensor-pill--active .pv-pill-title { color: #fff; }
+.pv-sensor-pill--active .pv-pill-sub  { color: rgba(255,255,255,0.65); }
+.pv-sensor-pill--active:hover { opacity: 0.92; }
+.pv-sensor-pill--no-data { opacity: 0.5; }
+
+.pv-pill-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--r365-fg-2);
+  white-space: nowrap;
+  line-height: 1;
+}
+.pv-pill-sub {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--r365-fg-4);
+  white-space: nowrap;
+  line-height: 1;
+}
+
+/* ── Sensor mode metric area ── */
+.pv-sensor-date-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--r365-fg-4);
+  padding: 5px 12px 4px;
+  border-bottom: 1px solid var(--r365-bg-app);
+}
+.pv-sensor-reading-count {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--r365-fg-4);
+  opacity: 0.7;
+}
+
+/* Center column placeholder when no sparkline */
+.pv-metric-center--sensor { width: 80px; height: 22px; display: flex; align-items: center; justify-content: center; }
+
+/* GMI interpretation tag */
+.pv-gmi-tag {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.pv-gmi--normal   { background: var(--r365-success-soft); color: var(--r365-success-deep); }
+.pv-gmi--pre      { background: var(--r365-warning-soft);  color: var(--r365-warning-deep); }
+.pv-gmi--diabetic { background: var(--r365-critical-soft); color: var(--r365-critical); }
+
+.pv-sensor-no-data {
+  padding: 14px 12px;
+  font-size: 11px;
+  color: var(--r365-fg-4);
+  font-style: italic;
+}
+
+/* ── Pill TIR badge (inline in pill) ── */
+.pv-pill-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+}
+.pv-pill-tir {
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* ── TIR bar ── */
+.pv-tir-section {
+  padding: 12px 12px 8px;
+  border-bottom: 1px solid var(--r365-bg-app);
+}
+.pv-tir-wrap { width: 100%; }
+.pv-tir-bar {
+  display: flex;
+  height: 10px;
+  border-radius: 5px;
+  overflow: hidden;
+  background: var(--r365-bg-app);
+  margin-bottom: 5px;
+}
+.pv-tir-seg { transition: width 0.4s ease; }
+.pv-tir-below  { background: #DC2626; }
+.pv-tir-above  { background: #F59E0B; }
+.pv-tir-inrange { /* color set inline */ }
+.pv-tir-labels {
+  display: flex;
+  justify-content: space-between;
+}
+.pv-tir-lbl {
+  font-size: 11px;
+  font-weight: 700;
+}
+.pv-tir-lbl--below  { color: #DC2626; }
+.pv-tir-lbl--above  { color: #D97706; }
+.pv-tir-lbl--inrange { /* color set inline */ }
+.pv-tir-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: var(--r365-fg-4);
+  font-weight: 500;
+  margin-top: 6px;
+}
+
+/* ── Clinical summary panel ── */
+.pv-summary-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--r365-bg-app);
+}
+.pv-summary-row--desc {
+  display: block;
+  border-bottom: none;
+  padding: 6px 12px 10px;
+}
+.pv-summary-key {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--r365-fg-4);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+.pv-summary-val {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--r365-fg-1);
+}
+.pv-summary-desc {
+  font-size: 12px;
+  color: var(--r365-fg-3);
+  line-height: 1.5;
+}
+
+/* ── Data coverage panel (demo mode) ── */
+.pv-coverage-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-bottom: 1px solid var(--r365-bg-app);
+}
+.pv-coverage-row:last-child { border-bottom: none; }
+.pv-coverage-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--r365-fg-2);
+  min-width: 60px;
+}
+.pv-coverage-dates {
+  flex: 1;
+  font-size: 11px;
+  color: var(--r365-fg-3);
+}
+.pv-coverage-tir {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 4px;
+}
+.pv-coverage-tir--good { background: var(--r365-success-soft); color: var(--r365-success-deep); }
+.pv-coverage-tir--warn { background: var(--r365-warning-soft);  color: var(--r365-warning-deep); }
+.pv-coverage-tir--na   { background: var(--r365-bg-app);        color: var(--r365-fg-4); }
+
+/* ── No data state ── */
+.pv-nodata {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 60px 24px;
+  text-align: center;
+}
+.pv-nodata-icon { font-size: 32px; line-height: 1; }
+.pv-nodata-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--r365-fg-1);
+}
+.pv-nodata-sub {
+  font-size: 12px;
+  color: var(--r365-fg-3);
+  line-height: 1.6;
+  max-width: 380px;
+}
+.pv-nodata-sessions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 12px;
+  width: 100%;
+  max-width: 340px;
+}
+.pv-nodata-session-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--r365-border);
+  background: var(--r365-bg-surface);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--r365-fg-2);
+  transition: background 0.15s, border-color 0.15s;
+  text-align: left;
+}
+.pv-nodata-session-btn:hover {
+  background: var(--r365-brand-soft);
+  border-color: var(--r365-brand);
+  color: var(--r365-brand);
+}
+.pv-nodata-tir {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--r365-success-deep);
+  background: var(--r365-success-soft);
+  padding: 2px 7px;
+  border-radius: 4px;
+}

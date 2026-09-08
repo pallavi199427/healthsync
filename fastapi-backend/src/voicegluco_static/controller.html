@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VoiceGluco — HealthSync Connected Demo</title>
+<style>
+  :root { --teal:#1D9E75; --teal-d:#085041; --teal-l:#E1F5EE; --bg:#FAFAF8; --bg2:#F1EFE8; --surface:#fff; --text:#1A1A18; --text2:#5F5E5A; --text3:#888780; --border:rgba(0,0,0,.12); }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; background:var(--bg); color:var(--text); font-family:"DM Sans","Segoe UI",system-ui,sans-serif; }
+  .shell { display:grid; grid-template-columns:390px minmax(0,1fr); min-height:100vh; }
+  .controller { background:var(--surface); border-right:1px solid var(--border); padding:20px; display:flex; flex-direction:column; gap:14px; }
+  .brand { color:var(--teal); font-size:24px; font-weight:800; letter-spacing:-.5px; }
+  .sub { color:var(--text3); font-size:12px; }
+  .status { padding:9px 11px; border-radius:8px; background:var(--bg2); color:var(--text2); font-size:12px; }
+  .status.ready { background:var(--teal-l); color:var(--teal-d); }
+  .fields { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  label { display:flex; flex-direction:column; gap:4px; color:var(--text3); font-size:11px; }
+  input, select { border:1px solid var(--border); border-radius:9px; padding:9px 10px; background:var(--surface); color:var(--text); font-size:13px; }
+  .examples { display:flex; flex-wrap:wrap; gap:8px; }
+  .chip { border:1px solid var(--border); background:var(--surface); color:var(--text2); border-radius:999px; padding:7px 10px; font-size:12px; cursor:pointer; }
+  .chip:hover { background:var(--bg2); color:var(--text); }
+  .chat { flex:1; min-height:260px; overflow-y:auto; padding:12px; border:1px solid var(--border); background:var(--bg); border-radius:10px; display:flex; flex-direction:column; gap:8px; }
+  .msg { max-width:92%; padding:9px 11px; border-radius:12px; font-size:13px; line-height:1.4; white-space:pre-wrap; }
+  .msg.user { align-self:flex-end; background:var(--teal); color:#fff; border-bottom-right-radius:4px; }
+  .msg.bot { align-self:flex-start; background:var(--bg2); color:var(--text2); border-bottom-left-radius:4px; }
+  .form { display:flex; gap:8px; }
+  .input { flex:1; min-width:0; font-size:14px; padding:11px 12px; }
+  .send { border:0; border-radius:10px; background:var(--teal); color:#fff; padding:0 16px; font-size:14px; font-weight:700; cursor:pointer; }
+  .send:hover { background:var(--teal-d); }
+  .voice { border:1px solid var(--border); border-radius:10px; background:var(--surface); color:var(--text2); padding:0 13px; font-size:14px; font-weight:700; cursor:pointer; min-width:76px; }
+  .voice:hover { background:var(--bg2); color:var(--text); }
+  .voice.listening { background:#FCEBEB; border-color:#E24B4A; color:#791F1F; }
+  .voice:disabled, .send:disabled { opacity:.6; cursor:not-allowed; }
+  iframe { display:block; width:100%; height:100vh; border:0; background:#fff; }
+  .note { color:var(--text3); font-size:11px; line-height:1.45; }
+  @media (max-width:900px) { .shell { grid-template-columns:1fr; } iframe { height:70vh; } .controller { border-right:0; border-bottom:1px solid var(--border); } }
+</style>
+</head>
+<body>
+<div class="shell">
+  <section class="controller">
+    <div>
+      <div class="brand">VoiceGluco</div>
+      <div class="sub">Personal health data assistant</div>
+    </div>
+    <div id="status" class="status">Loading widget harness...</div>
+
+    <div class="fields">
+      <label>Patient ID <input id="user-id" value="" placeholder="auto"></label>
+      <label>Timezone <input id="timezone" value="Asia/Kolkata"></label>
+      <label>Date mode
+        <select id="date-mode">
+          <option value="auto_latest" selected>auto latest data</option>
+          <option value="strict">today only</option>
+          <option value="manual">manual window</option>
+        </select>
+      </label>
+      <label>Start date <input id="start-date" type="date"></label>
+      <label>End date <input id="end-date" type="date"></label>
+    </div>
+
+    <div class="examples">
+      <button class="chip" type="button" onclick="askExample('How is my glucose?')">glucose</button>
+      <button class="chip" type="button" onclick="askExample('What is my time in range?')">TIR</button>
+      <button class="chip" type="button" onclick="askExample('What is my HbA1c?')">HbA1c</button>
+      <button class="chip" type="button" onclick="askExample('How is my HRV?')">HRV</button>
+      <button class="chip" type="button" onclick="askExample('Did sleep affect my glucose?')">sleep</button>
+      <button class="chip" type="button" onclick="askExample('Show my meal impact')">meals</button>
+      <button class="chip" type="button" onclick="askExample('Book appointment')">appointment</button>
+      <button class="chip" type="button" onclick="askExample('Reorder CGM sensors')">reorder</button>
+    </div>
+
+    <div id="chat" class="chat" aria-live="polite"></div>
+    <form class="form" onsubmit="sendMessage(event)">
+      <input id="input" class="input" type="text" autocomplete="off" placeholder="Ask a real data question">
+      <button id="voice" class="voice" type="button" onclick="toggleVoice()" hidden>Voice</button>
+      <button id="send" class="send" type="submit">Send</button>
+    </form>
+    <div class="note">Leave Patient ID blank to use the latest patient with CGM data.</div>
+  </section>
+  <iframe id="harness" title="VoiceGluco widget renderer" src="/voicegluco/harness?mode=embed"></iframe>
+</div>
+
+<script>
+const harness = document.getElementById("harness");
+const statusEl = document.getElementById("status");
+let requestSeq = 0;
+let recognition = null;
+let isListening = false;
+let inputMode = "text";
+
+harness.addEventListener("load", () => pingHarness());
+window.addEventListener("message", (event) => {
+  const message = event.data;
+  if (!message || message.source !== "voicegluco-harness") return;
+  if (message.type === "voicegluco.harness.ready") {
+    statusEl.textContent = `Harness ready (${message.widgetCount || 35} widgets).`;
+    statusEl.className = "status ready";
+  }
+  if (message.type === "voicegluco.widget.rendered") {
+    statusEl.textContent = `Rendered ${formatWidgetId(message.widgetId)} with backend data.`;
+    statusEl.className = "status ready";
+  }
+});
+
+async function sendMessage(event) {
+  event.preventDefault();
+  const input = document.getElementById("input");
+  const text = input.value.trim();
+  if (!text) return;
+  input.value = "";
+  addMessage("user", text);
+  setBusy(true);
+
+  try {
+    const response = await fetch("/v1/voicegluco/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(buildRequest(text))
+    });
+    if (!response.ok) {
+      const errorText = await response.text();
+      throw new Error(errorText || `HTTP ${response.status}`);
+    }
+    const result = await response.json();
+    renderBackendResult(result);
+  } catch (error) {
+    addMessage("bot", `Backend call failed: ${error.message}`);
+  } finally {
+    setBusy(false);
+  }
+}
+
+function buildRequest(message) {
+  const userId = document.getElementById("user-id").value.trim();
+  const dateMode = document.getElementById("date-mode").value;
+  return {
+    message,
+    userId: userId || null,
+    timezone: document.getElementById("timezone").value.trim() || "Asia/Kolkata",
+    dateMode,
+    startDate: document.getElementById("start-date").value || null,
+    endDate: document.getElementById("end-date").value || null
+  };
+}
+
+function renderBackendResult(result) {
+  addMessage("bot", result.spokenAnswer || "I could not generate an answer for that yet.");
+  if (inputMode === "voice") speakAnswer(result.spokenAnswer);
+  inputMode = "text";
+  harness.contentWindow.postMessage({
+    source: "voicegluco-controller",
+    type: "voicegluco.widget.render",
+    requestId: nextRequestId(),
+    widgetId: result.widgetId,
+    widgetSpec: result.widgetSpec,
+    query: result.intent
+  }, "*");
+}
+
+function askExample(text) {
+  document.getElementById("input").value = text;
+  document.querySelector(".form").requestSubmit();
+}
+
+function addMessage(role, text) {
+  const chat = document.getElementById("chat");
+  const msg = document.createElement("div");
+  msg.className = `msg ${role}`;
+  msg.textContent = text;
+  chat.appendChild(msg);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function setBusy(isBusy) {
+  document.getElementById("send").disabled = isBusy;
+  document.getElementById("send").textContent = isBusy ? "..." : "Send";
+}
+
+function setupVoice() {
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const voiceBtn = document.getElementById("voice");
+  if (!SpeechRecognition) {
+    voiceBtn.disabled = true;
+    voiceBtn.textContent = "No mic";
+    voiceBtn.title = "Voice input is not supported in this browser. Use Chrome or Edge.";
+    return;
+  }
+  recognition = new SpeechRecognition();
+  recognition.lang = "en-IN";
+  recognition.interimResults = false;
+  recognition.continuous = false;
+  recognition.onstart = () => {
+    isListening = true;
+    voiceBtn.classList.add("listening");
+    voiceBtn.textContent = "Stop";
+    statusEl.textContent = "Listening...";
+    statusEl.className = "status ready";
+  };
+  recognition.onend = () => {
+    isListening = false;
+    voiceBtn.classList.remove("listening");
+    voiceBtn.textContent = "Voice";
+  };
+  recognition.onerror = (event) => {
+    statusEl.textContent = `Voice input failed: ${event.error || "unknown error"}`;
+    statusEl.className = "status";
+  };
+  recognition.onresult = (event) => {
+    const transcript = Array.from(event.results)
+      .map(result => result[0]?.transcript || "")
+      .join(" ")
+      .trim();
+    if (!transcript) return;
+    inputMode = "voice";
+    document.getElementById("input").value = transcript;
+    document.querySelector(".form").requestSubmit();
+  };
+}
+
+function toggleVoice() {
+  if (!recognition) return;
+  if (isListening) {
+    recognition.stop();
+    return;
+  }
+  try {
+    recognition.start();
+  } catch (error) {
+    statusEl.textContent = `Voice input failed: ${error.message}`;
+    statusEl.className = "status";
+  }
+}
+
+function speakAnswer(text) {
+  if (!("speechSynthesis" in window) || !text) return;
+  window.speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = "en-IN";
+  utterance.rate = 1;
+  window.speechSynthesis.speak(utterance);
+}
+
+function pingHarness() {
+  harness.contentWindow.postMessage({ source: "voicegluco-controller", type: "voicegluco.harness.ping", requestId: nextRequestId() }, "*");
+}
+
+function nextRequestId() {
+  requestSeq += 1;
+  return `voicegluco_${Date.now()}_${requestSeq}`;
+}
+
+function formatWidgetId(widgetId) {
+  return String(widgetId || "").replace(/^W(\d\d)$/, "W-$1");
+}
+
+addMessage("bot", "Ask a question. I will call HealthSync backend, fetch real data, and render the matching widget.");
+setupVoice();
+setTimeout(pingHarness, 0);
+setTimeout(pingHarness, 500);
+</script>
+</body>
+</html>

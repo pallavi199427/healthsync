@@ -1,0 +1,428 @@
+/* Wizard Progress Indicator */
+.wizard-progress {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: white;
+    border-radius: 12px;
+    padding: 30px 40px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.wizard-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    flex: 0 0 auto;
+}
+
+.wizard-step .step-number {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: #e0e0e0;
+    color: #9e9e9e;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.2em;
+    margin-bottom: 10px;
+    transition: all 0.3s;
+    z-index: 2;
+}
+
+.wizard-step .step-label {
+    font-size: 0.85em;
+    color: #7f8c8d;
+    text-align: center;
+    max-width: 100px;
+    line-height: 1.3;
+}
+
+.wizard-step.active .step-number {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    transform: scale(1.1);
+}
+
+.wizard-step.active .step-label {
+    color: #2c3e50;
+    font-weight: 600;
+}
+
+.wizard-step.completed .step-number {
+    background: #10B981;
+    color: white;
+}
+
+.wizard-step.completed .step-label {
+    color: #10B981;
+    font-weight: 500;
+}
+
+.wizard-connector {
+    flex: 1;
+    height: 3px;
+    background: #e0e0e0;
+    margin: 0 -10px;
+    margin-bottom: 40px;
+    position: relative;
+}
+
+.wizard-connector.completed {
+    background: #10B981;
+}
+
+/* Wizard Content */
+.wizard-content {
+    display: none;
+    background: white;
+    border-radius: 12px;
+    padding: 40px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    animation: fadeIn 0.3s ease-in;
+}
+
+.wizard-content.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.wizard-header {
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #ecf0f1;
+}
+
+.wizard-header h2 {
+    color: #2c3e50;
+    margin-bottom: 10px;
+}
+
+.wizard-header .step-description {
+    color: #7f8c8d;
+    font-size: 1.05em;
+    margin: 0;
+}
+
+/* Wizard Navigation */
+.wizard-navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 40px;
+    padding-top: 30px;
+    border-top: 2px solid #ecf0f1;
+}
+
+.wizard-btn {
+    padding: 14px 30px;
+    border-radius: 8px;
+    border: none;
+    font-size: 1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.wizard-btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.wizard-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4);
+}
+
+.wizard-btn-secondary {
+    background: #ecf0f1;
+    color: #2c3e50;
+}
+
+.wizard-btn-secondary:hover {
+    background: #d5dbdb;
+}
+
+.wizard-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Baseline Review Tabs */
+.baseline-review-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+    border-bottom: 2px solid #ecf0f1;
+}
+
+.review-tab-button {
+    padding: 12px 24px;
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    color: #7f8c8d;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.review-tab-button:hover {
+    color: #2c3e50;
+    background: rgba(236, 240, 241, 0.5);
+}
+
+.review-tab-button.active {
+    color: #667eea;
+    border-bottom-color: #667eea;
+    font-weight: 600;
+}
+
+.review-tab-content {
+    display: none;
+}
+
+.review-tab-content.active {
+    display: block;
+}
+
+.review-section {
+    margin-bottom: 30px;
+}
+
+.review-section h3 {
+    color: #2c3e50;
+    margin-bottom: 20px;
+    font-size: 1.3em;
+}
+
+.review-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.review-item {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 8px;
+    border-left: 4px solid #667eea;
+}
+
+.review-item-label {
+    font-size: 0.85em;
+    color: #7f8c8d;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.review-item-value {
+    font-size: 1.1em;
+    color: #2c3e50;
+    font-weight: 600;
+}
+
+/* Protocol Results Tabs */
+.protocol-results-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+    border-bottom: 2px solid #ecf0f1;
+}
+
+.protocol-tab-button {
+    padding: 14px 28px;
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    color: #7f8c8d;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 1em;
+}
+
+.protocol-tab-button:hover {
+    color: #2c3e50;
+    background: rgba(236, 240, 241, 0.5);
+}
+
+.protocol-tab-button.active {
+    color: #667eea;
+    border-bottom-color: #667eea;
+    font-weight: 600;
+}
+
+.protocol-tab-content {
+    display: none;
+}
+
+.protocol-tab-content.active {
+    display: block;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .wizard-progress {
+        padding: 20px;
+    }
+
+    .wizard-step .step-number {
+        width: 40px;
+        height: 40px;
+        font-size: 1em;
+    }
+
+    .wizard-step .step-label {
+        font-size: 0.75em;
+        max-width: 80px;
+    }
+}
+
+@media (max-width: 768px) {
+    .wizard-progress {
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .wizard-connector {
+        display: none;
+    }
+
+    .wizard-content {
+        padding: 20px;
+    }
+
+    .wizard-navigation {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .wizard-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .baseline-review-tabs,
+    .protocol-results-tabs {
+        flex-wrap: wrap;
+    }
+
+    .review-tab-button,
+    .protocol-tab-button {
+        flex: 1;
+        min-width: 120px;
+    }
+}
+
+/* Protocol Overview Styling */
+.overview-section {
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.overview-section h5 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    color: #333;
+    font-size: 1.1em;
+    font-weight: 600;
+}
+
+.patient-info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.info-label {
+    font-size: 0.9em;
+    color: #666;
+    font-weight: 500;
+}
+
+.info-value {
+    font-size: 1.1em;
+    color: #333;
+    font-weight: 600;
+}
+
+.stage-card {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 15px;
+}
+
+.stage-card h6 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    color: #6366f1;
+    font-size: 1em;
+    font-weight: 600;
+}
+
+.stage-card p {
+    margin: 8px 0;
+    color: #555;
+    line-height: 1.6;
+}
+
+.stage-card.upcoming {
+    border-left: 4px solid #94a3b8;
+}
+
+.upcoming-stages {
+    display: grid;
+    gap: 15px;
+}
+
+.objectives-card {
+    background: white;
+    border: 1px solid #ddd;
+    border-left: 4px solid #10b981;
+    border-radius: 8px;
+    padding: 20px;
+}
+
+.objectives-card p {
+    margin: 12px 0;
+    color: #555;
+    line-height: 1.6;
+}
+
+.objectives-card strong {
+    color: #333;
+}

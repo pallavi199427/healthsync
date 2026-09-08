@@ -1,0 +1,269 @@
+/* ═══════════════════════════════════════════════
+   MEDICATION FORM MODAL — Premium Clinical UI
+   ═══════════════════════════════════════════════ */
+
+/* Backdrop */
+.mf-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 24px;
+}
+
+/* Modal panel */
+.mf-modal {
+  background: var(--r365-bg-surface);
+  border-radius: 18px;
+  width: 100%;
+  max-width: 540px;
+  box-shadow: var(--r365-shadow-lg);
+  overflow: hidden;
+  animation: mf-in 0.2s cubic-bezier(0.16,1,0.3,1);
+}
+
+@keyframes mf-in {
+  from { opacity: 0; transform: scale(0.96) translateY(8px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* ── Header ── */
+.mf-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 24px 20px;
+  background: var(--r365-bg-inverse);
+}
+
+.mf-header-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.mf-header-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  background: rgba(139,92,246,0.25);
+  border: 1px solid rgba(139,92,246,0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--r365-violet-soft);
+  flex-shrink: 0;
+}
+
+.mf-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--r365-fg-on-dark);
+  letter-spacing: -0.3px;
+}
+
+.mf-subtitle {
+  margin: 3px 0 0;
+  font-size: 12px;
+  color: rgba(255,255,255,0.4);
+}
+
+.mf-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.15);
+  background: rgba(255,255,255,0.07);
+  color: rgba(255,255,255,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s;
+  flex-shrink: 0;
+}
+.mf-close:hover:not(:disabled) { background: rgba(255,255,255,0.14); color: var(--r365-bg-surface); }
+.mf-close:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* ── Body ── */
+.mf-body {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-height: calc(100vh - 160px);
+  overflow-y: auto;
+}
+
+/* Error */
+.mf-error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: var(--r365-critical-soft);
+  border: 1px solid var(--r365-critical);
+  border-radius: 8px;
+  color: var(--r365-critical);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* Field */
+.mf-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mf-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--r365-fg-2);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.mf-req  { color: var(--r365-critical); font-size: 13px; }
+.mf-optional {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--r365-fg-4);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+/* Inputs */
+.mf-input {
+  width: 100%;
+  padding: 10px 13px;
+  border: 1.5px solid var(--r365-border);
+  border-radius: 9px;
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--r365-fg-1);
+  background: var(--r365-bg-subtle);
+  transition: border-color 0.15s, box-shadow 0.15s;
+  box-sizing: border-box;
+}
+.mf-input:focus {
+  outline: none;
+  border-color: var(--r365-border-focus);
+  box-shadow: var(--r365-shadow-focus-ring);
+  background: var(--r365-bg-surface);
+}
+.mf-input:disabled {
+  background: var(--r365-bg-subtle);
+  color: var(--r365-fg-4);
+  cursor: not-allowed;
+}
+.mf-input::placeholder { color: var(--r365-slate-300); }
+.mf-textarea { resize: vertical; min-height: 80px; line-height: 1.5; }
+
+/* 2-col row */
+.mf-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+/* Type toggle pills */
+.mf-type-pills {
+  display: flex;
+  gap: 8px;
+}
+
+.mf-type-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 18px;
+  border-radius: 9px;
+  border: 1.5px solid var(--r365-border);
+  background: var(--r365-bg-subtle);
+  color: var(--r365-fg-3);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: inherit;
+}
+.mf-type-pill:hover:not(:disabled) {
+  border-color: var(--r365-slate-300);
+  background: var(--r365-bg-app);
+  color: var(--r365-fg-2);
+}
+.mf-type-pill--active {
+  border-color: var(--r365-violet);
+  background: var(--r365-violet-soft);
+  color: var(--r365-violet-deep);
+  box-shadow: 0 0 0 3px rgba(139,92,246,0.1);
+}
+.mf-type-pill:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ── Footer ── */
+.mf-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 6px;
+  border-top: 1px solid var(--r365-bg-app);
+  margin-top: 4px;
+}
+
+.mf-btn-cancel {
+  padding: 10px 20px;
+  border-radius: 9px;
+  border: 1.5px solid var(--r365-border);
+  background: var(--r365-bg-subtle);
+  color: var(--r365-fg-2);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: inherit;
+}
+.mf-btn-cancel:hover:not(:disabled) { background: var(--r365-bg-app); border-color: var(--r365-slate-300); color: var(--r365-fg-1); }
+.mf-btn-cancel:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.mf-btn-submit {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 22px;
+  border-radius: 9px;
+  border: none;
+  background: var(--r365-brand);
+  color: var(--r365-bg-surface);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: inherit;
+}
+.mf-btn-submit:hover:not(:disabled) {
+  box-shadow: 0 4px 14px rgba(14,165,233,0.45);
+  transform: translateY(-1px);
+}
+.mf-btn-submit:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+/* Loading spinner inside submit */
+.mf-spinner {
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.35);
+  border-top-color: var(--r365-bg-surface);
+  animation: mf-spin 0.7s linear infinite;
+}
+@keyframes mf-spin {
+  to { transform: rotate(360deg); }
+}

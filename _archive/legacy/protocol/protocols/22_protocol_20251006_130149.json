@@ -1,0 +1,342 @@
+{
+  "patient": {
+    "age": 30,
+    "name": "Pallavi",
+    "phaseGoal": "Maintenance phase for long-term remission",
+    "currentWeek": 1,
+    "currentPhase": "Phase 1: Remission Maintenance",
+    "weeklyTarget": "Remission Maintenance (ongoing): Sustain metabolic improvements and prevent recurrence",
+    "progressPercentage": 35,
+    "culturalPreferences": [
+      "north_indian_non_vegetarian",
+      "indian_continental"
+    ]
+  },
+  "mealPlan": {
+    "dailySchedule": [
+      {
+        "status": "completed",
+        "mealType": "breakfast",
+        "timeWindow": "8:00 AM - 9:00 AM",
+        "exampleMeals": [
+          {
+            "name": "Chicken breast with Sweet potato",
+            "emoji": "🍽️",
+            "description": "19.3g protein + Sweet potato (50.0g carbs) + vegetables",
+            "culturalName": "Breakfast",
+            "nutritionalContent": {
+              "fat": 33.9,
+              "carbs": 50.0,
+              "protein": 19.3,
+              "calories": 582
+            }
+          }
+        ],
+        "nutritionalTargets": {
+          "fat": "28.9-38.9g",
+          "carbs": "45.0-55.0g",
+          "protein": "14.3-24.3g",
+          "calories": "532-632"
+        },
+        "meal_metadata": {
+          "is_zero_carb": false,
+          "is_primary_carb_meal": false
+        }
+      },
+      {
+        "status": "completed",
+        "mealType": "lunch",
+        "timeWindow": "1:00 PM - 2:00 PM",
+        "exampleMeals": [
+          {
+            "name": "Salmon with Quinoa",
+            "emoji": "🍽️",
+            "description": "19.3g protein + Quinoa (50.0g carbs) + vegetables",
+            "culturalName": "Lunch",
+            "nutritionalContent": {
+              "fat": 33.9,
+              "carbs": 50.0,
+              "protein": 19.3,
+              "calories": 582
+            }
+          }
+        ],
+        "nutritionalTargets": {
+          "fat": "28.9-38.9g",
+          "carbs": "45.0-55.0g",
+          "protein": "14.3-24.3g",
+          "calories": "532-632"
+        },
+        "meal_metadata": {
+          "is_zero_carb": false,
+          "is_primary_carb_meal": false
+        }
+      },
+      {
+        "status": "completed",
+        "mealType": "dinner",
+        "timeWindow": "7:00 PM - 8:00 PM",
+        "exampleMeals": [
+          {
+            "name": "Eggs with Oats",
+            "emoji": "🍽️",
+            "description": "19.3g protein + Oats (50.0g carbs) + vegetables",
+            "culturalName": "Dinner",
+            "nutritionalContent": {
+              "fat": 33.9,
+              "carbs": 50.0,
+              "protein": 19.3,
+              "calories": 582
+            }
+          }
+        ],
+        "nutritionalTargets": {
+          "fat": "28.9-38.9g",
+          "carbs": "45.0-55.0g",
+          "protein": "14.3-24.3g",
+          "calories": "532-632"
+        },
+        "meal_metadata": {
+          "is_zero_carb": false,
+          "is_primary_carb_meal": false
+        }
+      }
+    ],
+    "meal_planning_strategy": {
+      "meal_count": 3,
+      "carb_strategy": "distributed",
+      "fasting_hours": 12,
+      "eating_window_hours": 12,
+      "strategy_description": "Carbs evenly distributed across ALL meals"
+    }
+  },
+  "mealPlanningConfig": {
+    "meal_count": 3,
+    "carb_strategy": "distributed",
+    "selected_meal_for_carbs": null,
+    "meal_names": [
+      "Breakfast",
+      "Lunch",
+      "Dinner"
+    ]
+  },
+  "activityPlan": {
+    "dailySchedule": [
+      {
+        "status": "completed",
+        "targets": {
+          "duration": "60 minutes",
+          "intensity": "Moderate",
+          "caloriesBurn": "480"
+        },
+        "timeSlot": "afternoon",
+        "timeWindow": "2:02 PM - 3:02 PM",
+        "exampleRoutines": [
+          {
+            "name": "Cycling (Moderate, 10-12 mph)",
+            "emoji": "🏃",
+            "details": {
+              "calories": 480,
+              "duration": "60 minutes"
+            },
+            "description": "Moderate intensity cycling (moderate, 10-12 mph)"
+          }
+        ]
+      }
+    ]
+  },
+  "safetyProtocol": {
+    "protocolLimits": {
+      "minProtein": "60g/day",
+      "minCalories": "1573/day",
+      "maxFastingPeriod": "16 hours"
+    },
+    "cautionSymptoms": [
+      "Persistent nausea",
+      "Unusual fatigue or weakness",
+      "Dizziness when standing",
+      "Severe headaches"
+    ],
+    "emergencyContact": "+91-XXX-XXXX",
+    "contraindications": [
+      "History of gallstones or pancreatitis",
+      "Severe cardiovascular disease"
+    ],
+    "emergencySymptoms": [
+      "Severe abdominal pain lasting >2 hours",
+      "Jaundice (yellow skin or eyes)",
+      "Pain radiating to back or shoulder",
+      "Persistent vomiting"
+    ]
+  },
+  "medicationSchedule": {
+    "dailySchedule": [
+      {
+        "status": "upcoming",
+        "timeSlot": "morning",
+        "timeWindow": "7:30 AM - 8:30 AM",
+        "timeOfDay": "morning",
+        "medications": [
+          {
+            "name": "melmet",
+            "dose": "500mg",
+            "type": "prescription",
+            "emoji": "💊",
+            "reason": "Medication",
+            "instructions": "Take 1 tablet with breakfast"
+          }
+        ]
+      },
+      {
+        "status": "upcoming",
+        "timeSlot": "morning",
+        "timeWindow": "7:30 AM - 8:30 AM",
+        "timeOfDay": "morning",
+        "medications": [
+          {
+            "name": "udapa ",
+            "dose": "5mg",
+            "type": "prescription",
+            "emoji": "💊",
+            "reason": "Medication",
+            "instructions": "Take 1 tablet with breakfast"
+          }
+        ]
+      },
+      {
+        "status": "upcoming",
+        "timeSlot": "afternoon",
+        "timeWindow": "1:00 PM - 2:00 PM",
+        "timeOfDay": "afternoon",
+        "medications": [
+          {
+            "name": "vobose ",
+            "dose": "0.2",
+            "type": "prescription",
+            "emoji": "💊",
+            "reason": "Medication",
+            "instructions": "Take 1 tablet with lunch"
+          }
+        ]
+      },
+      {
+        "status": "upcoming",
+        "timeSlot": "afternoon",
+        "timeWindow": "1:00 PM - 2:00 PM",
+        "timeOfDay": "afternoon",
+        "medications": [
+          {
+            "name": "melmet",
+            "dose": "2 × 500mg",
+            "type": "prescription",
+            "emoji": "💊",
+            "reason": "Medication",
+            "instructions": "Take 2 tablets with lunch"
+          }
+        ]
+      },
+      {
+        "status": "upcoming",
+        "timeSlot": "night",
+        "timeWindow": "6:30 PM - 7:30 PM",
+        "timeOfDay": "night",
+        "medications": [
+          {
+            "name": "deplatt",
+            "dose": "75",
+            "type": "prescription",
+            "emoji": "💊",
+            "reason": "Medication",
+            "instructions": "Take 1 tablet with dinner"
+          }
+        ]
+      },
+      {
+        "status": "upcoming",
+        "timeSlot": "night",
+        "timeWindow": "6:30 PM - 7:30 PM",
+        "timeOfDay": "night",
+        "medications": [
+          {
+            "name": "rosuvas ",
+            "dose": "5mg",
+            "type": "prescription",
+            "emoji": "💊",
+            "reason": "Medication",
+            "instructions": "Take 1 tablet with dinner"
+          }
+        ]
+      },
+      {
+        "status": "upcoming",
+        "timeSlot": "night",
+        "timeWindow": "6:30 PM - 7:30 PM",
+        "timeOfDay": "night",
+        "medications": [
+          {
+            "name": "melmet",
+            "dose": "500mg",
+            "type": "prescription",
+            "emoji": "💊",
+            "reason": "Medication",
+            "instructions": "Take 1 tablet with dinner"
+          }
+        ]
+      },
+      {
+        "status": "upcoming",
+        "timeSlot": "night",
+        "timeWindow": "6:30 PM - 7:30 PM",
+        "timeOfDay": "night",
+        "medications": [
+          {
+            "name": "udapa ",
+            "dose": "5mg",
+            "type": "prescription",
+            "emoji": "💊",
+            "reason": "Medication",
+            "instructions": "Take 1 tablet with dinner"
+          }
+        ]
+      }
+    ]
+  },
+  "protocolOverview": {
+    "currentStage": {
+      "name": "Phase 1: Remission Maintenance",
+      "duration": "13 weeks",
+      "description": "Maintenance phase for long-term remission",
+      "expectedOutcome": "Maintain diabetes remission long-term"
+    },
+    "upcomingStages": [
+      {
+        "name": "Stage 2: Pancreatic Reset & Transition",
+        "description": "Gradual calorie increase while pancreas heals and adapts"
+      },
+      {
+        "name": "Stage 3: Long-Term Maintenance",
+        "description": "Sustainable lifestyle to ensure lifelong remission"
+      }
+    ],
+    "primaryObjective": "Achieve Type 2 Diabetes remission by significantly reducing liver and visceral fat, restoring natural blood sugar management",
+    "remissionDefinition": "HbA1c below 6.5% for at least 3 months after stopping all glucose-lowering medications"
+  },
+  "macroTargets": {
+    "total_calories": 1748,
+    "protein_g": 58.0,
+    "carb_g": 150,
+    "fat_g": 101.8,
+    "protein_pct": 13.3,
+    "carb_pct": 34.3,
+    "fat_pct": 52.4,
+    "tdee": 2438,
+    "deficit_kcal": -690,
+    "insulin_resistance_level": "low",
+    "program_intensity": "maintenance",
+    "validation": {
+      "deficit_safe": true,
+      "min_fat_applied": false,
+      "total_check": 1748
+    }
+  }
+}

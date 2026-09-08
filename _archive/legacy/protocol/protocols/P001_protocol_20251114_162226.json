@@ -1,0 +1,297 @@
+{
+  "patient": {
+    "age": 45,
+    "name": "Rajesh Kumar",
+    "phaseGoal": "Intensive phase focused on rapid fat loss from liver and pancreas",
+    "currentWeek": 1,
+    "currentPhase": "Phase 1: Visceral Fat Clearance",
+    "weeklyTarget": "Liver/Visceral Clearance (≈12–14 weeks): Primary goal: reduce liver/visceral fat to normalize hepatic insulin sensitivity and suppress excess hepatic glucose output",
+    "progressPercentage": 15,
+    "culturalPreferences": [
+      "south_indian_vegetarian",
+      "north_indian_non_vegetarian"
+    ]
+  },
+  "mealPlan": {
+    "dailySchedule": [
+      {
+        "status": "completed",
+        "mealType": "breakfast",
+        "timeWindow": "7:00 AM - 8:00 AM",
+        "exampleMeals": [
+          {
+            "name": "Lentils (dal) with Brown rice",
+            "emoji": "🍽️",
+            "description": "49.1g protein + Brown rice (16.7g carbs) + vegetables",
+            "culturalName": "Breakfast",
+            "nutritionalContent": {
+              "fat": 11.9,
+              "carbs": 16.7,
+              "protein": 49.1,
+              "calories": 370
+            }
+          }
+        ],
+        "nutritionalTargets": {
+          "fat": "6.9-16.9g",
+          "carbs": "11.7-21.7g",
+          "protein": "44.1-54.1g",
+          "calories": "320-420"
+        },
+        "meal_metadata": {
+          "is_zero_carb": false,
+          "is_primary_carb_meal": false
+        }
+      },
+      {
+        "status": "completed",
+        "mealType": "lunch",
+        "timeWindow": "1:00 PM - 2:00 PM",
+        "exampleMeals": [
+          {
+            "name": "Chickpeas with Millets (ragi, barnyard)",
+            "emoji": "🍽️",
+            "description": "49.1g protein + Millets (ragi, barnyard) (16.7g carbs) + vegetables",
+            "culturalName": "Lunch",
+            "nutritionalContent": {
+              "fat": 11.9,
+              "carbs": 16.7,
+              "protein": 49.1,
+              "calories": 370
+            }
+          }
+        ],
+        "nutritionalTargets": {
+          "fat": "6.9-16.9g",
+          "carbs": "11.7-21.7g",
+          "protein": "44.1-54.1g",
+          "calories": "320-420"
+        },
+        "meal_metadata": {
+          "is_zero_carb": false,
+          "is_primary_carb_meal": false
+        }
+      },
+      {
+        "status": "completed",
+        "mealType": "dinner",
+        "timeWindow": "7:00 PM - 8:00 PM",
+        "exampleMeals": [
+          {
+            "name": "Paneer with Whole wheat roti",
+            "emoji": "🍽️",
+            "description": "49.1g protein + Whole wheat roti (16.7g carbs) + vegetables",
+            "culturalName": "Dinner",
+            "nutritionalContent": {
+              "fat": 11.9,
+              "carbs": 16.7,
+              "protein": 49.1,
+              "calories": 370
+            }
+          }
+        ],
+        "nutritionalTargets": {
+          "fat": "6.9-16.9g",
+          "carbs": "11.7-21.7g",
+          "protein": "44.1-54.1g",
+          "calories": "320-420"
+        },
+        "meal_metadata": {
+          "is_zero_carb": false,
+          "is_primary_carb_meal": false
+        }
+      }
+    ],
+    "meal_planning_strategy": {
+      "meal_count": 3,
+      "carb_strategy": "distributed",
+      "fasting_hours": 12,
+      "eating_window_hours": 12,
+      "strategy_description": "Carbs evenly distributed across ALL meals"
+    }
+  },
+  "mealPlanningConfig": {
+    "meal_count": 3,
+    "carb_strategy": "distributed",
+    "selected_meal_for_carbs": null,
+    "meal_names": [
+      "Breakfast",
+      "Lunch",
+      "Dinner"
+    ],
+    "two_meal_choice": null
+  },
+  "activityPlan": {
+    "dailySchedule": [
+      {
+        "status": "completed",
+        "targets": {
+          "duration": "40 minutes",
+          "intensity": "Moderate",
+          "caloriesBurn": "368"
+        },
+        "timeSlot": "morning",
+        "timeWindow": "6:25 AM - 7:25 AM",
+        "exampleRoutines": [
+          {
+            "name": "Cycling (Moderate, 10-12 mph)",
+            "emoji": "🏃",
+            "details": {
+              "calories": 368,
+              "duration": "40 minutes"
+            },
+            "description": "Moderate intensity cycling (moderate, 10-12 mph)"
+          }
+        ]
+      }
+    ]
+  },
+  "safetyProtocol": {
+    "protocolLimits": {
+      "minProtein": "74g/day",
+      "minCalories": "999/day",
+      "maxFastingPeriod": "16 hours"
+    },
+    "cautionSymptoms": [
+      "Unusual fatigue or weakness",
+      "Persistent metallic taste",
+      "Unusual muscle pain",
+      "Persistent nausea",
+      "Dizziness when standing",
+      "Severe headaches"
+    ],
+    "emergencyContact": "+91-XXX-XXXX",
+    "contraindications": [
+      "History of gallstones or pancreatitis",
+      "Severe cardiovascular disease"
+    ],
+    "emergencySymptoms": [
+      "Severe abdominal pain lasting >2 hours",
+      "Jaundice (yellow skin or eyes)",
+      "Pain radiating to back or shoulder",
+      "Persistent vomiting"
+    ]
+  },
+  "medicationSchedule": {
+    "dailySchedule": [
+      {
+        "status": "upcoming",
+        "timeSlot": "morning",
+        "timeWindow": "6:30 AM - 7:30 AM",
+        "timeOfDay": "morning",
+        "medications": [
+          {
+            "name": "Vitamin D3",
+            "dose": "2000 IU",
+            "type": "supplement",
+            "emoji": "🟡",
+            "reason": "Supplement",
+            "instructions": "Take with breakfast"
+          },
+          {
+            "name": "Omega-3",
+            "dose": "1000mg",
+            "type": "supplement",
+            "emoji": "🟡",
+            "reason": "Supplement",
+            "instructions": "Take with breakfast"
+          },
+          {
+            "name": "B12 Metformin",
+            "dose": "1000 mcg",
+            "type": "supplement",
+            "emoji": "🟡",
+            "reason": "Supplement",
+            "instructions": "Take with breakfast"
+          }
+        ]
+      },
+      {
+        "status": "upcoming",
+        "timeSlot": "morning",
+        "timeWindow": "7:30 AM - 8:30 AM",
+        "timeOfDay": "morning",
+        "medications": [
+          {
+            "name": "Metformin",
+            "dose": "1000mg",
+            "type": "prescription",
+            "emoji": "💊",
+            "reason": "Medication",
+            "instructions": "Take as prescribed"
+          }
+        ]
+      },
+      {
+        "status": "upcoming",
+        "timeSlot": "morning",
+        "timeWindow": "7:30 AM - 8:30 AM",
+        "timeOfDay": "morning",
+        "medications": [
+          {
+            "name": "Glimepiride",
+            "dose": "2mg",
+            "type": "prescription",
+            "emoji": "💊",
+            "reason": "Medication",
+            "instructions": "Take as prescribed"
+          }
+        ]
+      },
+      {
+        "status": "upcoming",
+        "timeSlot": "night",
+        "timeWindow": "7:30 PM - 8:30 PM",
+        "timeOfDay": "night",
+        "medications": [
+          {
+            "name": "Metformin",
+            "dose": "1000mg",
+            "type": "prescription",
+            "emoji": "💊",
+            "reason": "Medication",
+            "instructions": "Take as prescribed"
+          }
+        ]
+      }
+    ]
+  },
+  "protocolOverview": {
+    "currentStage": {
+      "name": "Phase 1: Visceral Fat Clearance",
+      "duration": "12 weeks",
+      "description": "Intensive phase focused on rapid fat loss from liver and pancreas",
+      "expectedOutcome": "Restore pancreatic function and improve insulin sensitivity"
+    },
+    "upcomingStages": [
+      {
+        "name": "Stage 2: Pancreatic Reset & Transition",
+        "description": "Gradual calorie increase while pancreas heals and adapts"
+      },
+      {
+        "name": "Stage 3: Long-Term Maintenance",
+        "description": "Sustainable lifestyle to ensure lifelong remission"
+      }
+    ],
+    "primaryObjective": "Achieve Type 2 Diabetes remission by significantly reducing liver and visceral fat, restoring natural blood sugar management",
+    "remissionDefinition": "HbA1c below 6.5% for at least 3 months after stopping all glucose-lowering medications"
+  },
+  "macroTargets": {
+    "total_calories": 1110,
+    "protein_g": 147.2,
+    "carb_g": 50,
+    "fat_g": 35.7,
+    "protein_pct": 53.0,
+    "carb_pct": 18.0,
+    "fat_pct": 29.0,
+    "tdee": 2310,
+    "deficit_kcal": -1200,
+    "insulin_resistance_level": "high",
+    "program_intensity": "intensive",
+    "validation": {
+      "deficit_safe": true,
+      "min_fat_applied": false,
+      "total_check": 1110
+    }
+  }
+}

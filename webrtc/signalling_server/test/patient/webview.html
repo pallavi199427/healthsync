@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Video Call</title>
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/layout.css">
+  <link rel="stylesheet" href="styles/controls.css">
+  <link rel="stylesheet" href="styles/monitoring-ui.css">
+  <link rel="stylesheet" href="styles/responsive.css">
+</head>
+<body>
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" role="status" aria-live="polite"></div>
+  <!-- Error Modal -->
+  <div class="error-modal" id="errorModal" role="dialog" aria-modal="true">
+    <div class="error-content">
+      <div class="error-icon" id="errorIcon">⚠️</div>
+      <h2 class="error-title" id="errorTitle">Connection Issue</h2>
+      <p class="error-message" id="errorMessage">We're having trouble connecting. Please check your internet connection.</p>
+      <div class="error-actions">
+        <button class="error-btn primary" onclick="retryConnection()">Retry Connection</button>
+        <button class="error-btn secondary" onclick="closeErrorModal()">Dismiss</button>
+      </div>
+    </div>
+  </div>
+  <div class="call-root" id="callRoot">
+    <main class="video-stage" id="videoStage">
+      <!-- Call Timer (top-center, shown when connected) -->
+      <div class="call-timer" id="callTimer" style="display: none;">
+        <span id="timerText">00:00</span>
+      </div>
+      <!-- Remote video with minimal placeholder -->
+      <div style="position: relative; width: 100%; height: 100%;">
+        <video id="remoteVideo" class="remote-video" autoplay playsinline aria-label="Remote video stream"></video>
+        <div id="remotePlaceholder" class="remote-placeholder">
+          <div class="remote-placeholder-spinner"></div>
+          <div class="remote-placeholder-text" id="remotePlaceholderText">Connecting...</div>
+        </div>
+        <canvas id="freezeCanvas" style="display: none;"></canvas>
+        <div id="freezeOverlay" class="freeze-overlay">
+          <div class="freeze-spinner"></div>
+          <div class="freeze-text">Reconnecting...</div>
+        </div>
+      </div>
+      <!-- TRANSPARENT TOP OVERLAY -->
+      <div class="top-overlay" id="topOverlay">
+        <!-- Left: Branding -->
+        <div class="header-brand">
+          <span class="brand-text">Revival365ai</span>
+        </div>
+
+        <!-- Center: Call Timer -->
+        <div class="header-timer">
+          <div class="timer-display">
+            <span class="timer-icon">⏱️</span>
+            <div class="timer-digits">
+              <span class="clock-minutes" id="clockMinutes">--</span>
+              <span class="clock-separator">:</span>
+              <span class="clock-seconds" id="clockSeconds">--</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Status & Network -->
+        <div class="header-status">
+          <div class="status-group">
+            <div class="status-indicator">
+              <div class="status-dot-overlay connecting" id="statusDotOverlay"></div>
+              <span class="status-text" id="statusTextOverlay">Connecting</span>
+            </div>
+            <div class="network-indicator">
+              <div class="signal-bars-overlay excellent" id="signalBarsOverlay">
+                <div class="signal-bar-overlay"></div>
+                <div class="signal-bar-overlay"></div>
+                <div class="signal-bar-overlay"></div>
+                <div class="signal-bar-overlay"></div>
+                <div class="signal-bar-overlay"></div>
+              </div>
+              <span class="network-text" id="networkTextOverlay">Excellent</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Connection Progress Bar -->
+      <div class="connection-progress" id="connectionProgress">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+      <!-- Battery Warning -->
+      <div class="battery-warning" id="batteryWarning">
+        <span>🔋</span>
+        <span>Low battery - Please charge your device</span>
+      </div>
+      <!-- FPS Badge -->
+      <div class="fps-badge" id="fpsBadge">
+        <span>FPS:</span>
+        <span class="fps-value" id="fpsValue">--</span>
+      </div>
+      <div class="remote-overlay">
+        <span id="remoteVideoLabel" class="video-label">
+          <span id="remoteNameText">Doctor</span>
+          <span class="mute-indicator" id="remoteMuteIndicator" style="display: none;" aria-label="Doctor is muted">🔇</span>
+        </span>
+      </div>
+      <!-- WhatsApp-Style Draggable PIP -->
+      <div class="pip-container" id="pipContainer" data-draggable="true">
+        <div class="pip-video-wrapper">
+          <video id="localVideo" class="local-video" autoplay muted playsinline aria-label="Your video stream"></video>
+          <span class="pip-label">You</span>
+        </div>
+        <div class="pip-controls">
+          <button class="pip-control-btn" id="toggleMicBtn" onclick="toggleMicrophone()" aria-label="Toggle microphone" title="Mute/Unmute">
+            <span id="micIcon">🎤</span>
+          </button>
+          <button class="pip-control-btn" id="toggleCameraBtn" onclick="toggleCamera()" aria-label="Toggle camera" title="Camera On/Off">
+            <span id="cameraIcon">📹</span>
+          </button>
+          <button class="pip-control-btn" id="toggleSpeakerBtn" onclick="toggleSpeaker()" aria-label="Toggle speaker output" title="Speaker On/Off">
+            <span id="speakerIcon">🔊</span>
+          </button>
+        </div>
+      </div>
+      <!-- Enhanced Diagnostics Panel with Tabs -->
+      <div class="diagnostics-panel" id="diagnosticsPanel" role="region" aria-label="Connection diagnostics">
+        <div class="diagnostics-tabs" role="tablist">
+          <button class="diag-tab active" data-tab="connection" role="tab" aria-selected="true" aria-controls="connectionTab">
+            Connection
+          </button>
+          <button class="diag-tab" data-tab="video" role="tab" aria-selected="false" aria-controls="videoTab">
+            Video
+          </button>
+          <button class="diag-tab" data-tab="audio" role="tab" aria-selected="false" aria-controls="audioTab">
+            Audio
+          </button>
+        </div>
+        <div class="diagnostics-content">
+          <!-- Connection Tab -->
+          <div class="diag-tab-panel active" id="connectionTab" role="tabpanel" aria-labelledby="connection-tab">
+            <div class="diag-card">
+              <span class="diag-title tooltip-trigger">
+                RTT
+                <span class="tooltip-icon">ℹ️</span>
+              </span>
+              <div class="tooltip">Round-trip time: How long data takes to travel to the server and back</div>
+              <span class="diag-value" id="rttValue">--</span>
+            </div>
+            <div class="diag-card">
+              <span class="diag-title tooltip-trigger">
+                Packet Loss
+                <span class="tooltip-icon">ℹ️</span>
+              </span>
+              <div class="tooltip">Percentage of data packets that don't reach their destination</div>
+              <span class="diag-value" id="packetLossValue">--</span>
+            </div>
+            <div class="diag-card">
+              <span class="diag-title tooltip-trigger">
+                Data Used
+                <span class="tooltip-icon">ℹ️</span>
+              </span>
+              <div class="tooltip">Total data consumed during this call</div>
+              <span class="diag-value" id="dataUsed">0 MB</span>
+              <div class="data-progress">
+                <div class="data-progress-fill" id="dataProgressFill" style="width: 0%"></div>
+              </div>
+            </div>
+            <div class="diag-card" style="grid-column: 1 / -1;">
+              <span class="diag-title">Latency History</span>
+              <div class="latency-graph" id="latencyGraph">
+                <!-- Bars will be added dynamically -->
+              </div>
+            </div>
+          </div>
+          <!-- Video Tab -->
+          <div class="diag-tab-panel" id="videoTab" role="tabpanel" aria-labelledby="video-tab">
+            <div class="diag-card">
+              <span class="diag-title tooltip-trigger">
+                Resolution
+                <span class="tooltip-icon">ℹ️</span>
+              </span>
+              <div class="tooltip">Video quality in pixels (width x height)</div>
+              <span class="diag-value" id="cameraResolution">--</span>
+            </div>
+            <div class="diag-card">
+              <span class="diag-title tooltip-trigger">
+                Frame Rate
+                <span class="tooltip-icon">ℹ️</span>
+              </span>
+              <div class="tooltip">Frames per second: Higher is smoother</div>
+              <span class="diag-value" id="cameraFrameRate">--</span>
+            </div>
+            <div class="diag-card">
+              <span class="diag-title tooltip-trigger">
+                Codec
+                <span class="tooltip-icon">ℹ️</span>
+              </span>
+              <div class="tooltip">Video compression format being used</div>
+              <span class="diag-value" id="cameraCodec">--</span>
+            </div>
+            <div class="diag-card">
+              <span class="diag-title tooltip-trigger">
+                Bitrate
+                <span class="tooltip-icon">ℹ️</span>
+              </span>
+              <div class="tooltip">Data transmission rate: Higher means better quality</div>
+              <span class="diag-value" id="cameraBitrate">--</span>
+            </div>
+          </div>
+          <!-- Audio Tab -->
+          <div class="diag-tab-panel" id="audioTab" role="tabpanel" aria-labelledby="audio-tab">
+            <div class="diag-card">
+              <span class="diag-title">Microphone Level</span>
+              <div class="mic-meter">
+                <div class="mic-meter-fill" id="micLevelBar"></div>
+              </div>
+              <span class="diag-subvalue" id="micLevelValue">--</span>
+            </div>
+            <div class="diag-card">
+              <span class="diag-title">Audio Codec</span>
+              <span class="diag-value" id="audioCodec">--</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- TRANSPARENT BOTTOM OVERLAY -->
+      <!-- WhatsApp-Style Control Bar -->
+      <div class="bottom-overlay" id="bottomOverlay">
+        <button class="control-btn" id="micBtn" onclick="toggleMicrophoneMain()" aria-label="Mute/Unmute" title="Mute/Unmute">
+          <svg class="icon" id="micIcon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/>
+            <path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/>
+          </svg>
+        </button>
+        <button class="control-btn" id="cameraBtn" onclick="toggleCameraMain()" aria-label="Camera On/Off" title="Camera On/Off">
+          <svg class="icon" id="cameraIcon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/>
+          </svg>
+        </button>
+        <button class="control-btn" id="speakerBtn" onclick="toggleSpeakerMain()" aria-label="Speaker On/Off" title="Speaker On/Off">
+          <svg class="icon" id="speakerIconMain" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M3 9v6h4l5 5V4L7 9H3z"/>
+            <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v8.06c1.48-.74 2.5-2.27 2.5-4.03z"/>
+            <path d="M14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+          </svg>
+        </button>
+        <button class="control-btn switch-camera" id="switchCameraBtn" onclick="switchCamera()" aria-label="Switch Camera" title="Switch Camera" style="display: none;">
+          <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20 4h-3.17L15 2H9L7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-8 11c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/>
+            <path d="M12 8l-3 3h2v2h2v-2h2z"/>
+          </svg>
+        </button>
+        <button class="control-btn end" onclick="endCall()" aria-label="End Call" title="End Call">
+          <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 9c-1.6 0-3.15.25-4.6.72v3.1c0 .39-.23.74-.56.9-.98.49-1.87 1.12-2.66 1.85-.18.18-.43.28-.7.28-.28 0-.53-.11-.71-.29L.29 13.08c-.18-.17-.29-.42-.29-.7 0-.28.11-.53.29-.71C3.34 8.78 7.46 7 12 7s8.66 1.78 11.71 4.67c.18.18.29.43.29.71 0 .28-.11.53-.29.71l-2.48 2.48c-.18.18-.43.29-.71.29-.27 0-.52-.11-.7-.28-.79-.74-1.69-1.36-2.67-1.85-.33-.16-.56-.5-.56-.9v-3.1C15.15 9.25 13.6 9 12 9z"/>
+          </svg>
+        </button>
+      </div>
+    </main>
+    <footer class="bottom-bar" id="bottomBar">
+      <button class="collapse-toggle" onclick="toggleBottomBar()" aria-label="Toggle information panel" title="Show/hide details">
+        <span id="collapseIcon">▼</span>
+      </button>
+      <div class="info-grid">
+        <div class="info-item">
+          <span class="info-label">Call ID</span>
+          <span id="callIdDisplay" class="info-value">-</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Doctor</span>
+          <span id="doctorNameDisplay" class="info-value">-</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Doctor ID</span>
+          <span id="doctorIdDisplay" class="info-value">-</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Patient</span>
+          <span id="patientIdDisplay" class="info-value">-</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Connection</span>
+          <span id="connState" class="info-value">new</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Elapsed</span>
+          <span id="duration" class="info-value">0s</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Connection Type</span>
+          <span id="connectionType" class="info-value">--</span>
+        </div>
+      </div>
+      <div class="controls">
+        <button class="control-btn end" onclick="endCall()" aria-label="End call">End Call</button>
+      </div>
+    </footer>
+    <section class="logs" id="logs" role="log" aria-label="Debug logs"></section>
+  </div>
+  <script src="scripts/config.js" defer></script>
+  <script src="scripts/utils.js" defer></script>
+  <script src="scripts/native-bridge.js" defer></script>
+  <script src="scripts/monitoring-ui.js" defer></script>
+  <script src="scripts/ui-controls.js" defer></script>
+  <script src="scripts/monitoring-controls.js" defer></script>
+  <script src="scripts/monitoring-data.js" defer></script>
+  <script src="scripts/webrtc.js" defer></script>
+  <script src="scripts/main.js" defer></script>
+</body>
+</html>

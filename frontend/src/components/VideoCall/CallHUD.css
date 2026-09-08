@@ -1,0 +1,125 @@
+.call-hud {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  display: flex;
+  gap: 16px;
+  z-index: 5;
+}
+
+.hud-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(10px);
+  padding: 10px 16px;
+  border-radius: 8px;
+  color: white;
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.hud-icon {
+  font-size: 18px;
+}
+
+.hud-value {
+  font-variant-numeric: tabular-nums;
+  min-width: 60px;
+}
+
+.hud-quality {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.quality-bars {
+  display: flex;
+  gap: 3px;
+  align-items: flex-end;
+  height: 16px;
+}
+
+.quality-bar {
+  width: 4px;
+  border-radius: 2px;
+  transition: background-color 0.3s, height 0.3s;
+}
+
+.quality-bar:nth-child(1) {
+  height: 8px;
+}
+
+.quality-bar:nth-child(2) {
+  height: 11px;
+}
+
+.quality-bar:nth-child(3) {
+  height: 14px;
+}
+
+.quality-bar:nth-child(4) {
+  height: 16px;
+}
+
+.quality-bar.active {
+  opacity: 1;
+}
+
+.hud-label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.hud-recording {
+  background: rgba(239, 68, 68, 0.8);
+}
+
+.recording-pulse {
+  animation: recording-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes recording-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.1);
+  }
+}
+
+/* Countdown Timer */
+.hud-countdown {
+  background: rgba(59, 130, 246, 0.8);
+  border: 1px solid rgba(59, 130, 246, 0.5);
+}
+
+.hud-countdown.warning {
+  background: rgba(239, 68, 68, 0.8);
+  border: 1px solid rgba(239, 68, 68, 0.5);
+  animation: countdown-pulse 1s ease-in-out infinite;
+}
+
+@keyframes countdown-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.02);
+  }
+}
+
+.hud-timer .hud-label,
+.hud-countdown .hud-label {
+  font-size: 10px;
+  opacity: 0.8;
+}

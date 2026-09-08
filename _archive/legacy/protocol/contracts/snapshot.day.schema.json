@@ -1,0 +1,105 @@
+{
+  "$id": "snapshot.day.schema.json",
+  "type": "object",
+  "required": [
+    "date",
+    "user_id",
+    "now",
+    "interim",
+    "final",
+    "scores",
+    "energy"
+  ],
+  "properties": {
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "user_id": {
+      "type": "string"
+    },
+    "now": {
+      "$ref": "profile.now.schema.json"
+    },
+    "interim": {
+      "$ref": "profile.interim.schema.json"
+    },
+    "final": {
+      "$ref": "profile.final.schema.json"
+    },
+    "scores": {
+      "type": "object",
+      "required": [
+        "interim",
+        "final",
+        "overall",
+        "components"
+      ],
+      "properties": {
+        "interim": {
+          "type": "number"
+        },
+        "final": {
+          "type": "number"
+        },
+        "overall": {
+          "type": "number"
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "metric",
+              "closeness",
+              "weight",
+              "confidence"
+            ],
+            "properties": {
+              "metric": {
+                "type": "string"
+              },
+              "closeness": {
+                "type": "number"
+              },
+              "weight": {
+                "type": "number"
+              },
+              "confidence": {
+                "type": "number"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "energy": {
+      "type": "object",
+      "required": [
+        "deficit_kcal"
+      ],
+      "properties": {
+        "intake_kcal": {
+          "type": "number"
+        },
+        "expend_kcal": {
+          "type": "number"
+        },
+        "deficit_kcal": {
+          "type": "number"
+        },
+        "ced_kcal_cum": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false
+    },
+    "quality": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}

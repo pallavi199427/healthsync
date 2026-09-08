@@ -1,0 +1,116 @@
+.tir-bar-container {
+  width: 100%;
+}
+
+.tir-bar {
+  display: flex;
+  width: 100%;
+  height: 32px;
+  border-radius: var(--r365-radius-md);
+  overflow: visible;
+  background: var(--r365-slate-200);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.tir-segment {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  cursor: pointer;
+  border-right: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.tir-segment:last-child {
+  border-right: none;
+}
+
+/* High-contrast colors */
+.tir-segment.tbr {
+  background-color: var(--r365-critical);
+}
+
+.tir-segment.tir {
+  background-color: var(--r365-success);
+}
+
+.tir-segment.tar {
+  background-color: var(--r365-warning);
+}
+
+.tir-label {
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  letter-spacing: 0.3px;
+  position: relative;
+  z-index: 1;
+}
+
+.tir-segment:hover,
+.tir-segment.hovered {
+  filter: brightness(1.15);
+  transform: scaleY(1.1);
+  z-index: 10;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Tooltip */
+.tir-tooltip {
+  position: absolute;
+  bottom: 110%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.95);
+  color: white;
+  padding: 10px 14px;
+  border-radius: 8px;
+  white-space: nowrap;
+  z-index: 1000;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+  animation: tooltipFadeIn 0.2s ease;
+  pointer-events: none;
+}
+
+.tir-tooltip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 6px solid transparent;
+  border-top-color: rgba(0, 0, 0, 0.95);
+}
+
+.tir-tooltip-title {
+  font-size: 11px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  opacity: 0.9;
+}
+
+.tir-tooltip-value {
+  font-size: 18px;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  margin-bottom: 2px;
+}
+
+.tir-tooltip-desc {
+  font-size: 10px;
+  opacity: 0.75;
+  font-family: var(--font-mono);
+}
+
+@keyframes tooltipFadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}

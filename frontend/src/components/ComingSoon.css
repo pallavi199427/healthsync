@@ -1,0 +1,76 @@
+.coming-soon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--r365-bg-app) 0%, var(--r365-bg-subtle) 100%);
+  padding: var(--spacing-xl);
+}
+
+.coming-soon-content {
+  text-align: center;
+  max-width: 500px;
+  background: var(--r365-bg-surface);
+  padding: var(--spacing-2xl);
+  border-radius: var(--r365-radius-lg);
+  box-shadow: var(--r365-shadow-lg);
+}
+
+.coming-soon-icon {
+  font-size: 80px;
+  margin-bottom: var(--spacing-lg);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+.coming-soon-content h1 {
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-bold);
+  color: var(--r365-fg-1);
+  margin-bottom: var(--spacing-md);
+}
+
+.coming-soon-message {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  color: var(--r365-brand);
+  margin-bottom: var(--spacing-sm);
+}
+
+.coming-soon-description {
+  font-size: var(--text-base);
+  color: var(--r365-fg-3);
+  margin-bottom: var(--spacing-xl);
+  line-height: 1.6;
+}
+
+.btn {
+  display: inline-block;
+  padding: var(--spacing-sm) var(--spacing-lg);
+  border-radius: var(--r365-radius-md);
+  font-size: var(--text-base);
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-primary {
+  background: var(--r365-brand);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: var(--r365-brand-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--r365-shadow-md);
+}

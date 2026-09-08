@@ -1,0 +1,18 @@
+[
+  {
+    "max_hba1c": 5.7,
+    "ttb_min": 150
+  },
+  {
+    "max_hba1c": 7.0,
+    "ttb_min": 210
+  },
+  {
+    "max_hba1c": 8.5,
+    "ttb_min": 270
+  },
+  {
+    "max_hba1c": 99.0,
+    "ttb_min": 330
+  }
+]

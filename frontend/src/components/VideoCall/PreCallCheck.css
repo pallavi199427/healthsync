@@ -1,0 +1,501 @@
+/* ─── Page wrapper ────────────────────────────────────────────────────────── */
+.pcc-page {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  background: #f3f4f6;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 32px 20px;
+  box-sizing: border-box;
+}
+
+/* ─── Card ────────────────────────────────────────────────────────────────── */
+.pcc-card {
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 24px rgba(0,0,0,0.07);
+  width: 100%;
+  max-width: 820px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ─── Checking state card ─────────────────────────────────────────────────── */
+.pcc-card--checking {
+  align-items: center;
+  padding: 56px 40px 48px;
+  gap: 20px;
+  max-width: 480px;
+}
+
+.pcc-checking-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  color: #6366f1;
+}
+
+.pcc-pulse-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid #6366f1;
+  opacity: 0.3;
+  animation: pcc-pulse 1.4s ease-out infinite;
+}
+
+@keyframes pcc-pulse {
+  0%   { transform: scale(0.85); opacity: 0.5; }
+  70%  { transform: scale(1.2);  opacity: 0;   }
+  100% { transform: scale(0.85); opacity: 0;   }
+}
+
+.pcc-checking-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #111827;
+  margin: 0;
+  text-align: center;
+}
+
+.pcc-checking-sub {
+  font-size: 13px;
+  color: #6b7280;
+  margin: 0;
+  text-align: center;
+  min-height: 20px;
+}
+
+/* ─── Step track ──────────────────────────────────────────────────────────── */
+.pcc-steps-track {
+  display: flex;
+  gap: 32px;
+  margin-top: 8px;
+}
+
+.pcc-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.pcc-step-node {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+
+.pcc-step-node.pending {
+  background: #f3f4f6;
+  color: #9ca3af;
+  border: 1.5px solid #e5e7eb;
+}
+
+.pcc-step-node.active {
+  background: #6366f1;
+  color: #fff;
+  box-shadow: 0 0 0 4px rgba(99,102,241,0.15);
+  animation: pcc-node-pulse 1s ease-in-out infinite alternate;
+}
+
+@keyframes pcc-node-pulse {
+  from { box-shadow: 0 0 0 3px rgba(99,102,241,0.15); }
+  to   { box-shadow: 0 0 0 6px rgba(99,102,241,0.08); }
+}
+
+.pcc-step-node.done {
+  background: #22c55e;
+  color: #fff;
+}
+
+.pcc-step-node .icon {
+  width: 14px;
+  height: 14px;
+}
+
+.pcc-step-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: #9ca3af;
+}
+
+.pcc-step-label.active {
+  color: #6366f1;
+  font-weight: 600;
+}
+
+/* ─── Permission denied card ──────────────────────────────────────────────── */
+.pcc-card--denied {
+  align-items: center;
+  padding: 52px 40px 44px;
+  gap: 16px;
+  max-width: 500px;
+}
+
+.pcc-denied-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  background: #fef2f2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ef4444;
+}
+
+.pcc-denied-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #111827;
+  margin: 0;
+  text-align: center;
+}
+
+.pcc-denied-sub {
+  font-size: 13px;
+  color: #6b7280;
+  margin: 0;
+  text-align: center;
+}
+
+.pcc-denied-steps {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 8px 0;
+}
+
+.pcc-denied-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-size: 13px;
+  color: #374151;
+  line-height: 1.5;
+}
+
+.pcc-denied-step strong {
+  color: #111827;
+}
+
+.pcc-denied-step-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #6366f1;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.pcc-denied-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+/* ─── Ready state header ──────────────────────────────────────────────────── */
+.pcc-ready-header {
+  padding: 24px 28px 0;
+  border-bottom: 1px solid #f3f4f6;
+  padding-bottom: 20px;
+}
+
+.pcc-ready-title {
+  font-size: 17px;
+  font-weight: 600;
+  color: #111827;
+  margin: 0 0 4px;
+}
+
+.pcc-ready-sub {
+  font-size: 13px;
+  color: #6b7280;
+  margin: 0;
+}
+
+/* ─── Body: two columns ───────────────────────────────────────────────────── */
+.pcc-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+}
+
+@media (max-width: 640px) {
+  .pcc-body { grid-template-columns: 1fr; }
+}
+
+/* ─── Camera preview column ───────────────────────────────────────────────── */
+.pcc-preview-col {
+  border-right: 1px solid #f3f4f6;
+  display: flex;
+  flex-direction: column;
+}
+
+.pcc-video-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: #111827;
+  overflow: hidden;
+}
+
+.pcc-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.pcc-video.mirrored { transform: scaleX(-1); }
+
+.pcc-live-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  background: rgba(0,0,0,0.45);
+  backdrop-filter: blur(4px);
+  color: #ffffff;
+  letter-spacing: 0.02em;
+}
+
+.pcc-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 0 2px rgba(34,197,94,0.3);
+  animation: pcc-blink 1.4s ease-in-out infinite;
+}
+
+@keyframes pcc-blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+
+.pcc-preview-hint {
+  font-size: 11px;
+  color: #9ca3af;
+  text-align: center;
+  padding: 8px 12px;
+  margin: 0;
+  background: #fafafa;
+  border-top: 1px solid #f3f4f6;
+}
+
+/* ─── Checks column ───────────────────────────────────────────────────────── */
+.pcc-checks-col {
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  gap: 10px;
+  justify-content: center;
+}
+
+.pcc-check-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 14px;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  background: #f9fafb;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.pcc-check-row.ok   { border-color: #bbf7d0; background: #f0fdf4; }
+.pcc-check-row.idle { border-color: #e5e7eb; background: #f9fafb; }
+
+.pcc-check-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pcc-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.pcc-status-dot.ok   { background: #22c55e; }
+.pcc-status-dot.idle { background: #d1d5db; }
+.pcc-status-dot.fail { background: #ef4444; }
+
+.pcc-check-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: #374151;
+}
+
+/* ─── Mic meter ───────────────────────────────────────────────────────────── */
+.mic-meter {
+  display: flex;
+  gap: 2px;
+  align-items: flex-end;
+  height: 18px;
+}
+
+.mic-bar {
+  width: 4px;
+  height: 100%;
+  border-radius: 2px;
+  transition: background 0.07s;
+}
+
+/* ─── Network badge ───────────────────────────────────────────────────────── */
+.pcc-net-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  border: 1px solid currentColor;
+  opacity: 0.85;
+}
+
+.pcc-net-label {
+  letter-spacing: 0.03em;
+}
+
+.pcc-net-ping {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.7;
+}
+
+/* ─── Speaker test button ─────────────────────────────────────────────────── */
+.pcc-test-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: 7px;
+  border: 1px solid #e5e7eb;
+  background: #ffffff;
+  color: #6b7280;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+
+.pcc-test-btn .icon { width: 13px; height: 13px; }
+
+.pcc-test-btn:hover {
+  background: #f3f4f6;
+  color: #374151;
+  border-color: #d1d5db;
+}
+
+.pcc-test-btn.done {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+  color: #16a34a;
+}
+
+/* ─── Footer / actions ────────────────────────────────────────────────────── */
+.pcc-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 16px 20px;
+  border-top: 1px solid #f3f4f6;
+  background: #fafafa;
+}
+
+/* ─── Shared buttons ──────────────────────────────────────────────────────── */
+.pcc-btn-ghost {
+  padding: 9px 18px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid #e5e7eb;
+  background: #ffffff;
+  color: #6b7280;
+  transition: all 0.15s;
+}
+
+.pcc-btn-ghost:hover {
+  background: #f3f4f6;
+  color: #374151;
+  border-color: #d1d5db;
+}
+
+.pcc-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 22px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  background: #6366f1;
+  color: #ffffff;
+  box-shadow: 0 1px 6px rgba(99,102,241,0.3);
+  transition: all 0.18s;
+  letter-spacing: 0.01em;
+}
+
+.pcc-btn-primary .icon { width: 14px; height: 14px; }
+
+.pcc-btn-primary:hover {
+  background: #4f52e0;
+  box-shadow: 0 4px 14px rgba(99,102,241,0.4);
+  transform: translateY(-1px);
+}
+
+.pcc-btn-primary:disabled {
+  background: #e5e7eb;
+  color: #9ca3af;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+/* ─── Icons ───────────────────────────────────────────────────────────────── */
+.icon {
+  width: 16px;
+  height: 16px;
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+}

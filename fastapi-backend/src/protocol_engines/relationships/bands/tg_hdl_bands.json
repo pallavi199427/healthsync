@@ -1,0 +1,14 @@
+[
+  {
+    "max_ratio": 2.0,
+    "label": "Good"
+  },
+  {
+    "max_ratio": 3.0,
+    "label": "Borderline"
+  },
+  {
+    "max_ratio": 99.0,
+    "label": "High Insulin Resistance"
+  }
+]

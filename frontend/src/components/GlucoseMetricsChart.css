@@ -1,0 +1,17 @@
+.glucose-metrics-chart {
+  width: 100%;
+  padding: 10px;
+}
+
+.glucose-metrics-chart svg {
+  display: block;
+}
+
+.glucose-metrics-chart .bar {
+  transition: opacity 0.2s ease;
+}
+
+.glucose-metrics-tooltip {
+  box-shadow: var(--r365-shadow-md);
+  white-space: nowrap;
+}

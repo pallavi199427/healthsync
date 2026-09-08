@@ -1,0 +1,105 @@
+{
+  "$id": "profile.now.schema.json",
+  "type": "object",
+  "required": [
+    "as_of",
+    "values",
+    "sources",
+    "quality"
+  ],
+  "properties": {
+    "as_of": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "values": {
+      "type": "object",
+      "required": [
+        "mean_glucose_mgdl",
+        "cv_pct",
+        "tir_pct",
+        "ttb_min",
+        "eag_mgdl",
+        "hba1c_pct",
+        "bodyfat_pct",
+        "weight_kg"
+      ],
+      "properties": {
+        "fbg_mgdl": {
+          "type": "number"
+        },
+        "mean_glucose_mgdl": {
+          "type": "number"
+        },
+        "sd_mg_dl": {
+          "type": "number"
+        },
+        "cv_pct": {
+          "type": "number"
+        },
+        "tir_pct": {
+          "type": "number"
+        },
+        "ttb_min": {
+          "type": "number"
+        },
+        "delta_peak_med_mgdl": {
+          "type": "number"
+        },
+        "auc_med": {
+          "type": "number"
+        },
+        "lc_energy": {
+          "type": "number"
+        },
+        "lc_z": {
+          "type": "number"
+        },
+        "eag_mgdl": {
+          "type": "number"
+        },
+        "hba1c_pct": {
+          "type": "number"
+        },
+        "tg_hdl_ratio": {
+          "type": "number"
+        },
+        "insulin_sensitivity_band": {
+          "type": "string"
+        },
+        "bodyfat_pct": {
+          "type": "number"
+        },
+        "weight_kg": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false
+    },
+    "sources": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "quality": {
+      "type": "object",
+      "properties": {
+        "coverage_pct": {
+          "type": "number"
+        },
+        "gaps": {
+          "type": "integer"
+        },
+        "flags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

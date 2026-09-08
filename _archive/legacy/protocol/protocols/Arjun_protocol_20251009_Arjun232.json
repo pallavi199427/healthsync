@@ -1,0 +1,177 @@
+{
+  "patient": {
+    "age": 54,
+    "name": "Arjun Dhananjaya",
+    "phaseGoal": "Intensive phase focused on rapid fat loss from liver and pancreas",
+    "currentWeek": 1,
+    "currentPhase": "Phase 1: Visceral Fat Clearance",
+    "weeklyTarget": "Liver/Visceral Clearance (≈12–14 weeks): Primary goal: reduce liver/visceral fat to normalize hepatic insulin sensitivity and suppress excess hepatic glucose output",
+    "progressPercentage": 15,
+    "culturalPreferences": "western"
+  },
+  "mealPlan": {
+    "dailySchedule": [
+      {
+        "status": "completed",
+        "mealType": "single_meal",
+        "timeWindow": "7:00 PM - 8:00 PM",
+        "exampleMeals": [
+          {
+            "name": "Chicken breast with Sweet potato",
+            "emoji": "🍽️",
+            "description": "128.0g protein + Sweet potato (50g carbs) + vegetables",
+            "culturalName": "Single Meal",
+            "nutritionalContent": {
+              "fat": 31.6,
+              "carbs": 50,
+              "protein": 128.0,
+              "calories": 996
+            }
+          }
+        ],
+        "nutritionalTargets": {
+          "fat": "26.6-36.6g",
+          "carbs": "45-55g",
+          "protein": "123.0-133.0g",
+          "calories": "946-1046"
+        },
+        "meal_metadata": {
+          "is_zero_carb": false,
+          "is_primary_carb_meal": false
+        }
+      }
+    ],
+    "meal_planning_strategy": {
+      "meal_count": 1,
+      "carb_strategy": "all_in_one",
+      "fasting_hours": 23,
+      "eating_window_hours": 1,
+      "strategy_description": "Only applicable for OMAD - all daily carbs in one meal"
+    }
+  },
+  "mealPlanningConfig": {
+    "meal_count": 1,
+    "carb_strategy": "all_in_one",
+    "selected_meal_for_carbs": 1,
+    "meal_names": [
+      "Single Meal"
+    ]
+  },
+  "activityPlan": {
+    "dailySchedule": []
+  },
+  "safetyProtocol": {
+    "protocolLimits": {
+      "minProtein": "64g/day",
+      "minCalories": "897/day",
+      "maxFastingPeriod": "16 hours"
+    },
+    "cautionSymptoms": [
+      "Severe headaches",
+      "Dizziness when standing",
+      "Unusual fatigue or weakness",
+      "Persistent nausea"
+    ],
+    "emergencyContact": "+91-XXX-XXXX",
+    "contraindications": [
+      "History of gallstones or pancreatitis",
+      "Severe cardiovascular disease"
+    ],
+    "emergencySymptoms": [
+      "Severe abdominal pain lasting >2 hours",
+      "Jaundice (yellow skin or eyes)",
+      "Pain radiating to back or shoulder",
+      "Persistent vomiting"
+    ]
+  },
+  "medicationSchedule": {
+    "dailySchedule": [
+      {
+        "status": "upcoming",
+        "timeSlot": "night",
+        "timeWindow": "7:00 PM - 8:00 PM",
+        "timeOfDay": "night",
+        "medications": [
+          {
+            "name": "melmet",
+            "dose": "500mg",
+            "type": "prescription",
+            "emoji": "💊",
+            "reason": "Medication",
+            "instructions": "Take 1 tablet with single meal"
+          }
+        ]
+      },
+      {
+        "status": "upcoming",
+        "timeSlot": "night",
+        "timeWindow": "7:00 PM - 8:00 PM",
+        "timeOfDay": "night",
+        "medications": [
+          {
+            "name": "udapa ",
+            "dose": "5mg",
+            "type": "prescription",
+            "emoji": "💊",
+            "reason": "Medication",
+            "instructions": "Take 1 tablet with single meal"
+          }
+        ]
+      },
+      {
+        "status": "upcoming",
+        "timeSlot": "night",
+        "timeWindow": "7:00 PM - 8:00 PM",
+        "timeOfDay": "night",
+        "medications": [
+          {
+            "name": "B12 Deficiency",
+            "dose": "2000 mcg",
+            "type": "supplement",
+            "emoji": "🟡",
+            "reason": "Supplement",
+            "instructions": "Take with breakfast"
+          }
+        ]
+      }
+    ]
+  },
+  "protocolOverview": {
+    "currentStage": {
+      "name": "Phase 1: Visceral Fat Clearance",
+      "duration": "24 weeks",
+      "description": "Intensive phase focused on rapid fat loss from liver and pancreas",
+      "expectedOutcome": "Restore pancreatic function and improve insulin sensitivity"
+    },
+    "upcomingStages": [
+      {
+        "name": "Stage 2: Pancreatic Reset & Transition",
+        "description": "Gradual calorie increase while pancreas heals and adapts"
+      },
+      {
+        "name": "Stage 3: Long-Term Maintenance",
+        "description": "Sustainable lifestyle to ensure lifelong remission"
+      }
+    ],
+    "primaryObjective": "Achieve Type 2 Diabetes remission by significantly reducing liver and visceral fat, restoring natural blood sugar management",
+    "remissionDefinition": "HbA1c below 6.5% for at least 3 months after stopping all glucose-lowering medications"
+  },
+  "macroTargets": {
+    "total_calories": 997,
+    "protein_g": 128.0,
+    "carb_g": 50,
+    "fat_g": 31.6,
+    "protein_pct": 51.4,
+    "carb_pct": 20.1,
+    "fat_pct": 28.6,
+    "tdee": 2197,
+    "deficit_kcal": -1200,
+    "insulin_resistance_level": "moderate",
+    "program_intensity": "intensive",
+    "validation": {
+      "deficit_safe": true,
+      "min_fat_applied": false,
+      "total_check": 997
+    }
+  }
+}

@@ -1,0 +1,234 @@
+{
+  "activityPlan": {
+    "dailySchedule": [
+      {
+        "exampleRoutines": [
+          {
+            "description": "Gentle stretching and joint mobility",
+            "details": {
+              "calories": 120,
+              "duration": "15 minutes"
+            },
+            "emoji": "🧘",
+            "name": "Morning Mobility Flow"
+          },
+          {
+            "description": "Basic yoga poses and breathing exercises",
+            "details": {
+              "calories": 140,
+              "duration": "20 minutes"
+            },
+            "emoji": "🌅",
+            "name": "Sunrise Yoga"
+          }
+        ],
+        "status": "completed",
+        "targets": {
+          "caloriesBurn": "100-150",
+          "duration": "15-20 minutes",
+          "intensity": "Light"
+        },
+        "timeSlot": "morning",
+        "timeWindow": "7:00 AM - 9:00 AM"
+      },
+      {
+        "exampleRoutines": [
+          {
+            "description": "Bodyweight exercises in circuit format",
+            "details": {
+              "calories": 250,
+              "duration": "40 minutes"
+            },
+            "emoji": "💪",
+            "name": "Full Body Strength Circuit"
+          },
+          {
+            "description": "Mixed pace walking routine",
+            "details": {
+              "calories": 200,
+              "duration": "30 minutes"
+            },
+            "emoji": "🚶",
+            "name": "Brisk Walking Intervals"
+          },
+          {
+            "description": "Moderate pace swimming for endurance",
+            "details": {
+              "calories": 280,
+              "duration": "35 minutes"
+            },
+            "emoji": "🏊",
+            "name": "Swimming Laps"
+          }
+        ],
+        "status": "current",
+        "targets": {
+          "caloriesBurn": "200-300",
+          "duration": "30-45 minutes",
+          "intensity": "Moderate"
+        },
+        "timeSlot": "midday",
+        "timeWindow": "12:00 PM - 3:00 PM"
+      }
+    ]
+  },
+  "macroTargets": {
+    "carb_g": 50,
+    "carb_pct": 16.8,
+    "deficit_kcal": -900,
+    "fat_g": 55,
+    "fat_pct": 41.4,
+    "insulin_resistance_level": "high",
+    "program_intensity": "intensive",
+    "protein_g": 124.8,
+    "protein_pct": 41.8,
+    "tdee": 2094,
+    "total_calories": 1194,
+    "validation": {
+      "deficit_safe": true,
+      "min_fat_applied": false,
+      "total_check": 1194
+    }
+  },
+  "mealPlan": {
+    "dailySchedule": [
+      {
+        "exampleMeals": [
+          {
+            "culturalName": "First Meal",
+            "description": "Grilled salmon with steamed broccoli, mixed green salad with olive oil",
+            "emoji": "🥩",
+            "name": "Zero-Carb Meal",
+            "nutritionalContent": {
+              "calories": 448,
+              "carbs": 0,
+              "fat": 22,
+              "protein": 62.4
+            }
+          }
+        ],
+        "mealType": "first_meal",
+        "meal_metadata": {
+          "is_primary_carb_meal": false,
+          "is_zero_carb": true
+        },
+        "nutritionalTargets": {
+          "calories": "398-498",
+          "carbs": "0-5g",
+          "fat": "17.0-27.0g",
+          "protein": "57.4-67.4g"
+        },
+        "status": "completed",
+        "timeWindow": "12:00 PM - 13:00 PM"
+      },
+      {
+        "exampleMeals": [
+          {
+            "culturalName": "Second Meal",
+            "description": "62.4g protein + Sweet potato (50.0g carbs) + vegetables",
+            "emoji": "🍖",
+            "name": "Chicken breast",
+            "nutritionalContent": {
+              "calories": 747,
+              "carbs": 50,
+              "fat": 33,
+              "protein": 62.4
+            }
+          }
+        ],
+        "mealType": "second_meal",
+        "meal_metadata": {
+          "is_primary_carb_meal": false,
+          "is_zero_carb": false
+        },
+        "nutritionalTargets": {
+          "calories": "697-797",
+          "carbs": "45.0-55.0g",
+          "fat": "28.0-38.0g",
+          "protein": "57.4-67.4g"
+        },
+        "status": "completed",
+        "timeWindow": "7:00 PM - 8:00 PM"
+      }
+    ],
+    "meal_planning_strategy": {
+      "carb_strategy": "moderate",
+      "eating_window_hours": 8,
+      "fasting_hours": 16,
+      "meal_count": 2,
+      "strategy_description": "Skip carbs in ONE meal, distribute remaining carbs across other meals"
+    }
+  },
+  "medicationSchedule": {
+    "dailySchedule": [
+      {
+        "medications": [
+          {
+            "dose": "1000 mcg",
+            "emoji": "🟡",
+            "instructions": "Take with breakfast",
+            "name": "User Vitamin B12",
+            "reason": "Health optimization",
+            "type": "supplement"
+          }
+        ],
+        "status": "upcoming",
+        "timeDisplay": "08:45",
+        "timeSlot": "with_breakfast"
+      }
+    ]
+  },
+  "patient": {
+    "age": 52,
+    "currentPhase": "Phase 1: Visceral Fat Clearance",
+    "currentWeek": 1,
+    "name": "Priya Sharma",
+    "phaseGoal": "Intensive phase focused on rapid fat loss from liver and pancreas",
+    "progressPercentage": 25,
+    "weeklyTarget": "Liver/Visceral Clearance (≈12–14 weeks): Primary goal: reduce liver/visceral fat to normalize hepatic insulin sensitivity and suppress excess hepatic glucose output"
+  },
+  "protocolOverview": {
+    "currentStage": {
+      "description": "Intensive phase focused on rapid fat loss from liver and pancreas",
+      "duration": "14 weeks",
+      "expectedOutcome": "Restore pancreatic function and improve insulin sensitivity",
+      "name": "Phase 1: Visceral Fat Clearance"
+    },
+    "primaryObjective": "Achieve Type 2 Diabetes remission by significantly reducing liver and visceral fat, restoring natural blood sugar management",
+    "remissionDefinition": "HbA1c below 6.5% for at least 3 months after stopping all glucose-lowering medications",
+    "upcomingStages": [
+      {
+        "description": "Gradual calorie increase while pancreas heals and adapts",
+        "name": "Stage 2: Pancreatic Reset & Transition"
+      },
+      {
+        "description": "Sustainable lifestyle to ensure lifelong remission",
+        "name": "Stage 3: Long-Term Maintenance"
+      }
+    ]
+  },
+  "safetyProtocol": {
+    "cautionSymptoms": [
+      "Persistent nausea",
+      "Severe headaches",
+      "Dizziness when standing",
+      "Unusual fatigue or weakness"
+    ],
+    "contraindications": [
+      "History of gallstones or pancreatitis",
+      "Severe cardiovascular disease"
+    ],
+    "emergencyContact": "+91-XXX-XXXX",
+    "emergencySymptoms": [
+      "Severe abdominal pain lasting >2 hours",
+      "Jaundice (yellow skin or eyes)",
+      "Pain radiating to back or shoulder",
+      "Persistent vomiting"
+    ],
+    "protocolLimits": {
+      "maxFastingPeriod": "16 hours",
+      "minCalories": "1075/day",
+      "minProtein": "62g/day"
+    }
+  }
+}

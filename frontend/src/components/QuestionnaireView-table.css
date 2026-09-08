@@ -1,0 +1,300 @@
+/* Medications Table Layout */
+.medications-table-container {
+  background: var(--r365-bg-surface);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+}
+
+.medications-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.medications-table thead {
+  background: var(--r365-brand);
+  color: white;
+}
+
+.medications-table thead th {
+  padding: 16px 12px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.medications-table tbody tr {
+  border-bottom: 1px solid var(--r365-border);
+  transition: background-color 0.2s ease;
+}
+
+.medications-table tbody tr:hover {
+  background-color: var(--r365-bg-subtle);
+}
+
+.medications-table tbody tr.inactive-row {
+  opacity: 0.6;
+  background-color: var(--r365-bg-app);
+}
+
+.medications-table tbody td {
+  padding: 16px 12px;
+  vertical-align: top;
+}
+
+/* Name Cell */
+.med-name-cell {
+  min-width: 200px;
+}
+
+.med-name-wrapper {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.med-icon {
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+.med-name-text {
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--r365-fg-1);
+  margin-bottom: 4px;
+}
+
+.med-note-preview {
+  font-size: 12px;
+  color: var(--r365-fg-3);
+  font-style: italic;
+  margin-top: 4px;
+}
+
+/* Type Badge */
+.type-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.type-badge.medication {
+  background: var(--r365-info-soft);
+  color: var(--r365-info-deep);
+}
+
+.type-badge.supplement {
+  background: var(--r365-success-soft);
+  color: var(--r365-success-deep);
+}
+
+/* Dosage & Frequency */
+.dosage-cell,
+.frequency-cell {
+  font-weight: 500;
+  color: var(--r365-fg-2);
+  white-space: nowrap;
+}
+
+/* Duration */
+.duration-cell {
+  min-width: 180px;
+}
+
+.duration-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--r365-fg-2);
+}
+
+.duration-arrow {
+  color: var(--r365-fg-4);
+  font-weight: bold;
+}
+
+/* Status Cell */
+.status-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+.status-badge.active {
+  background: var(--r365-success-soft);
+  color: var(--r365-success-deep);
+}
+
+.status-badge.inactive {
+  background: var(--r365-bg-app);
+  color: var(--r365-fg-3);
+}
+
+.status-badge.paused {
+  background: var(--r365-warning-soft);
+  color: var(--r365-warning-deep);
+}
+
+.status-badge.user-created {
+  background: var(--r365-brand-soft);
+  color: var(--r365-brand-hover);
+}
+
+.stopped-reason,
+.paused-reason {
+  font-size: 11px;
+  color: var(--r365-fg-3);
+  margin-top: 4px;
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Created By */
+.created-by-cell {
+  font-size: 13px;
+  color: var(--r365-fg-2);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* Actions Cell */
+.actions-cell {
+  min-width: 180px;
+}
+
+.action-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.action-btn {
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  background: var(--r365-bg-app);
+}
+
+.action-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.action-btn-history {
+  background: var(--r365-brand-soft);
+}
+
+.action-btn-history:hover {
+  background: #c7d2fe;
+}
+
+.action-btn-edit {
+  background: var(--r365-info-soft);
+}
+
+.action-btn-edit:hover {
+  background: #bfdbfe;
+}
+
+.action-btn-pause {
+  background: var(--r365-warning-soft);
+}
+
+.action-btn-pause:hover {
+  background: #fde68a;
+}
+
+.action-btn-resume {
+  background: var(--r365-success-soft);
+}
+
+.action-btn-resume:hover {
+  background: #a7f3d0;
+}
+
+.action-btn-stop {
+  background: var(--r365-critical-soft);
+}
+
+.action-btn-stop:hover {
+  background: #fecaca;
+}
+
+.action-btn-reactivate {
+  background: var(--r365-success-soft);
+}
+
+.action-btn-reactivate:hover {
+  background: #a7f3d0;
+}
+
+.action-btn-delete {
+  background: var(--r365-critical-soft);
+}
+
+.action-btn-delete:hover {
+  background: #fca5a5;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .medications-table-container {
+    overflow-x: auto;
+  }
+
+  .medications-table {
+    min-width: 1000px;
+  }
+}
+
+@media (max-width: 768px) {
+  .medications-table thead th,
+  .medications-table tbody td {
+    padding: 12px 8px;
+    font-size: 12px;
+  }
+
+  .med-name-text {
+    font-size: 14px;
+  }
+
+  .action-btn {
+    width: 32px;
+    height: 32px;
+    font-size: 14px;
+  }
+
+  .action-buttons {
+    gap: 4px;
+  }
+}

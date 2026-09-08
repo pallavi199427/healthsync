@@ -1,0 +1,81 @@
+{
+  "$id": "profile.final.schema.json",
+  "type": "object",
+  "required": [
+    "name",
+    "targets"
+  ],
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "targets": {
+      "type": "object",
+      "properties": {
+        "hba1c_pct": {
+          "type": "object",
+          "properties": {
+            "lo": {
+              "type": "number"
+            },
+            "hi": {
+              "type": "number"
+            }
+          }
+        },
+        "fbg_mgdl": {
+          "type": "object",
+          "properties": {
+            "lo": {
+              "type": "number"
+            },
+            "hi": {
+              "type": "number"
+            }
+          }
+        },
+        "tir_pct": {
+          "type": "object",
+          "properties": {
+            "lo": {
+              "type": "number"
+            }
+          }
+        },
+        "cv_pct": {
+          "type": "object",
+          "properties": {
+            "hi": {
+              "type": "number"
+            }
+          }
+        },
+        "ttb_min": {
+          "type": "object",
+          "properties": {
+            "hi": {
+              "type": "number"
+            }
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "filled": {
+      "type": "object",
+      "properties": {
+        "expected_mean_glucose_mgdl": {
+          "type": "number"
+        },
+        "expected_sd_mg_dl": {
+          "type": "number"
+        },
+        "expected_lc_z": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,218 @@
+{
+  "patient": {
+    "age": 30,
+    "name": "Pallavi",
+    "phaseGoal": "Intensive phase focused on rapid fat loss from liver and pancreas",
+    "currentWeek": 1,
+    "currentPhase": "Phase 1: Visceral Fat Clearance",
+    "weeklyTarget": "Liver/Visceral Clearance (≈12–14 weeks): Primary goal: reduce liver/visceral fat to normalize hepatic insulin sensitivity and suppress excess hepatic glucose output",
+    "progressPercentage": 15,
+    "culturalPreferences": [
+      "south_indian_vegetarian",
+      "north_indian_non_vegetarian",
+      "indian_continental"
+    ]
+  },
+  "mealPlan": {
+    "dailySchedule": [
+      {
+        "status": "completed",
+        "mealType": "breakfast",
+        "timeWindow": "8:00 AM - 9:00 AM",
+        "exampleMeals": [
+          {
+            "name": "Zero-Carb Meal",
+            "emoji": "",
+            "description": "Grilled salmon with steamed broccoli, mixed green salad with olive oil",
+            "culturalName": "Breakfast",
+            "nutritionalContent": {
+              "fat": 24.4,
+              "carbs": 0,
+              "protein": 30.9,
+              "calories": 343
+            }
+          }
+        ],
+        "nutritionalTargets": {
+          "fat": "19.4-29.4g",
+          "carbs": "0-5g",
+          "protein": "25.9-35.9g",
+          "calories": "293-393"
+        },
+        "meal_metadata": {
+          "is_zero_carb": true,
+          "is_primary_carb_meal": false
+        }
+      },
+      {
+        "status": "completed",
+        "mealType": "lunch",
+        "timeWindow": "1:00 PM - 2:00 PM",
+        "exampleMeals": [
+          {
+            "name": "Salmon with Quinoa",
+            "emoji": "🍽️",
+            "description": "30.9g protein + Quinoa (25.0g carbs) + vegetables",
+            "culturalName": "Lunch",
+            "nutritionalContent": {
+              "fat": 15.3,
+              "carbs": 25.0,
+              "protein": 30.9,
+              "calories": 361
+            }
+          }
+        ],
+        "nutritionalTargets": {
+          "fat": "10.3-20.3g",
+          "carbs": "20.0-30.0g",
+          "protein": "25.9-35.9g",
+          "calories": "311-411"
+        },
+        "meal_metadata": {
+          "is_zero_carb": false,
+          "is_primary_carb_meal": false
+        }
+      },
+      {
+        "status": "completed",
+        "mealType": "dinner",
+        "timeWindow": "7:00 PM - 8:00 PM",
+        "exampleMeals": [
+          {
+            "name": "Eggs with Oats",
+            "emoji": "🍽️",
+            "description": "30.9g protein + Oats (25.0g carbs) + vegetables",
+            "culturalName": "Dinner",
+            "nutritionalContent": {
+              "fat": 15.3,
+              "carbs": 25.0,
+              "protein": 30.9,
+              "calories": 361
+            }
+          }
+        ],
+        "nutritionalTargets": {
+          "fat": "10.3-20.3g",
+          "carbs": "20.0-30.0g",
+          "protein": "25.9-35.9g",
+          "calories": "311-411"
+        },
+        "meal_metadata": {
+          "is_zero_carb": false,
+          "is_primary_carb_meal": false
+        }
+      }
+    ],
+    "meal_planning_strategy": {
+      "meal_count": 3,
+      "carb_strategy": "moderate",
+      "fasting_hours": 12,
+      "eating_window_hours": 12,
+      "strategy_description": "Skip carbs in ONE meal, distribute remaining carbs across other meals"
+    }
+  },
+  "mealPlanningConfig": {
+    "meal_count": 3,
+    "carb_strategy": "moderate",
+    "selected_meal_for_carbs": 1,
+    "meal_names": [
+      "Breakfast",
+      "Lunch",
+      "Dinner"
+    ]
+  },
+  "activityPlan": {
+    "dailySchedule": []
+  },
+  "safetyProtocol": {
+    "protocolLimits": {
+      "minProtein": "60g/day",
+      "minCalories": "959/day",
+      "maxFastingPeriod": "16 hours"
+    },
+    "cautionSymptoms": [
+      "Severe headaches",
+      "Persistent nausea",
+      "Unusual fatigue or weakness",
+      "Dizziness when standing"
+    ],
+    "emergencyContact": "+91-XXX-XXXX",
+    "contraindications": [
+      "History of gallstones or pancreatitis",
+      "Severe cardiovascular disease"
+    ],
+    "emergencySymptoms": [
+      "Severe abdominal pain lasting >2 hours",
+      "Jaundice (yellow skin or eyes)",
+      "Pain radiating to back or shoulder",
+      "Persistent vomiting"
+    ]
+  },
+  "medicationSchedule": {
+    "dailySchedule": [
+      {
+        "status": "upcoming",
+        "timeSlot": "morning",
+        "timeWindow": "7:30 AM - 8:30 AM",
+        "timeOfDay": "morning",
+        "medications": [
+          {
+            "name": "B12 Insufficient",
+            "dose": "1000 mcg",
+            "type": "supplement",
+            "emoji": "🟡",
+            "reason": "Supplement",
+            "instructions": "Take with breakfast"
+          },
+          {
+            "name": "Vitd Insufficient",
+            "dose": "2000 IU D3 + 50 mcg K2 (MK-7)",
+            "type": "supplement",
+            "emoji": "🟡",
+            "reason": "Supplement",
+            "instructions": "Take with breakfast"
+          }
+        ],
+        "note": "Adjusted from optimal timing due to schedule constraints"
+      }
+    ]
+  },
+  "protocolOverview": {
+    "currentStage": {
+      "name": "Phase 1: Visceral Fat Clearance",
+      "duration": "12 weeks",
+      "description": "Intensive phase focused on rapid fat loss from liver and pancreas",
+      "expectedOutcome": "Restore pancreatic function and improve insulin sensitivity"
+    },
+    "upcomingStages": [
+      {
+        "name": "Stage 2: Pancreatic Reset & Transition",
+        "description": "Gradual calorie increase while pancreas heals and adapts"
+      },
+      {
+        "name": "Stage 3: Long-Term Maintenance",
+        "description": "Sustainable lifestyle to ensure lifelong remission"
+      }
+    ],
+    "primaryObjective": "Achieve Type 2 Diabetes remission by significantly reducing liver and visceral fat, restoring natural blood sugar management",
+    "remissionDefinition": "HbA1c below 6.5% for at least 3 months after stopping all glucose-lowering medications"
+  },
+  "macroTargets": {
+    "total_calories": 1066,
+    "protein_g": 92.8,
+    "carb_g": 50,
+    "fat_g": 54.9,
+    "protein_pct": 34.8,
+    "carb_pct": 18.8,
+    "fat_pct": 46.4,
+    "tdee": 2006,
+    "deficit_kcal": -940,
+    "insulin_resistance_level": "high",
+    "program_intensity": "intensive",
+    "validation": {
+      "deficit_safe": true,
+      "min_fat_applied": false,
+      "total_check": 1066
+    }
+  }
+}

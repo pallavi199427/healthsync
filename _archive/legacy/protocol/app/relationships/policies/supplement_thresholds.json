@@ -1,0 +1,180 @@
+{
+  "lab_based_supplements": {
+    "vitamin_b12": {
+      "lab_name": "Vitamin B12",
+      "unit": "pg/mL",
+      "ranges": {
+        "deficient": {
+          "max": 200,
+          "severity": "high",
+          "description": "Deficient - High risk"
+        },
+        "insufficient": {
+          "min": 200,
+          "max": 400,
+          "severity": "moderate",
+          "description": "Insufficient - Moderate risk"
+        },
+        "normal": {
+          "min": 400,
+          "severity": "none",
+          "description": "Normal range"
+        }
+      },
+      "supplement_recommendations": {
+        "deficient": {
+          "supplement_name": "Vitamin B12 (Methylcobalamin)",
+          "dose": "2000 mcg",
+          "timing": "with_breakfast",
+          "duration": "8_weeks_then_retest",
+          "rationale": "Severe B12 deficiency detected - high dose needed for correction"
+        },
+        "insufficient": {
+          "supplement_name": "Vitamin B12 (Methylcobalamin)",
+          "dose": "1000 mcg",
+          "timing": "with_breakfast",
+          "duration": "8_weeks_then_retest",
+          "rationale": "Low B12 levels - supplementation recommended"
+        }
+      }
+    },
+    "vitamin_d": {
+      "lab_name": "25-Hydroxyvitamin D",
+      "unit": "ng/mL",
+      "ranges": {
+        "deficient": {
+          "max": 20,
+          "severity": "high",
+          "description": "Deficient - Significant health risk"
+        },
+        "insufficient": {
+          "min": 20,
+          "max": 30,
+          "severity": "moderate",
+          "description": "Insufficient - Suboptimal"
+        },
+        "normal": {
+          "min": 30,
+          "max": 100,
+          "severity": "none",
+          "description": "Optimal range"
+        },
+        "excess": {
+          "min": 100,
+          "severity": "monitor",
+          "description": "High - Monitor for toxicity"
+        }
+      },
+      "supplement_recommendations": {
+        "deficient": {
+          "supplement_name": "Vitamin D3 + K2",
+          "dose": "5000 IU D3 + 100 mcg K2 (MK-7)",
+          "timing": "with_breakfast",
+          "duration": "12_weeks_then_retest",
+          "rationale": "Vitamin D deficiency - K2 prevents calcium misallocation"
+        },
+        "insufficient": {
+          "supplement_name": "Vitamin D3 + K2",
+          "dose": "2000 IU D3 + 50 mcg K2 (MK-7)",
+          "timing": "with_breakfast",
+          "duration": "12_weeks_then_retest",
+          "rationale": "Suboptimal vitamin D - maintenance dose with K2"
+        }
+      }
+    }
+  },
+  "metabolic_based_supplements": {
+    "triglycerides_omega3": {
+      "metabolic_parameter": "triglycerides",
+      "unit": "mg/dL",
+      "description": "Omega-3 supplementation based on triglyceride levels",
+      "trigger_threshold": {
+        "min": 150,
+        "severity": "moderate",
+        "description": "Elevated triglycerides - Omega-3 indicated"
+      },
+      "supplement_recommendation": {
+        "supplement_name": "Omega-3 (EPA+DHA)",
+        "dose": "2000 mg EPA+DHA combined",
+        "timing": "with_breakfast",
+        "duration": "12_weeks_then_retest",
+        "rationale": "Elevated triglycerides (>150 mg/dL) - Omega-3 helps reduce triglyceride levels",
+        "evidence": "Strong - Multiple trials show 20-30% triglyceride reduction",
+        "target": "Reduce triglycerides to <150 mg/dL"
+      }
+    }
+  },
+  "medication_triggered_supplements": {
+    "metformin": {
+      "supplement_name": "Vitamin B12 (Methylcobalamin)",
+      "dose": "1000 mcg",
+      "timing": "with_breakfast",
+      "duration": "ongoing_while_on_medication",
+      "rationale": "Metformin reduces B12 absorption - preventive supplementation recommended",
+      "evidence": "Strong - Multiple RCTs show B12 depletion with long-term metformin use",
+      "monitoring": "Check B12 levels every 6-12 months"
+    }
+  },
+  "contraindications": {
+    "omega3": {
+      "bleeding_disorders": {
+        "severity": "contraindicated",
+        "reason": "Omega-3 has anticoagulant effects"
+      },
+      "warfarin": {
+        "severity": "caution",
+        "reason": "May increase bleeding risk - monitor INR closely",
+        "action": "Reduce dose or avoid if INR unstable"
+      },
+      "aspirin_high_dose": {
+        "severity": "caution",
+        "reason": "Combined antiplatelet effect"
+      }
+    },
+    "vitamin_d3": {
+      "hypercalcemia": {
+        "severity": "contraindicated",
+        "reason": "Vitamin D increases calcium absorption"
+      },
+      "kidney_stones_calcium": {
+        "severity": "caution",
+        "reason": "May increase calcium excretion",
+        "action": "Monitor calcium levels, ensure adequate hydration"
+      }
+    }
+  },
+  "dosing_guidelines": {
+    "general_principles": [
+      "Always base supplementation on laboratory evidence of deficiency",
+      "Retest levels after correction period (8-12 weeks)",
+      "Adjust doses based on follow-up labs",
+      "Fat-soluble vitamins (D, K) take with meals containing fat",
+      "B12 methylcobalamin form preferred over cyanocobalamin"
+    ],
+    "safety_limits": {
+      "vitamin_b12": {
+        "max_daily": "No established upper limit (water-soluble)",
+        "toxicity_risk": "Very low - excess excreted"
+      },
+      "vitamin_d3": {
+        "max_daily": "4000 IU for general population, 10000 IU under medical supervision",
+        "toxicity_risk": "Moderate - monitor calcium and vitamin D levels"
+      },
+      "omega3": {
+        "max_daily": "3000 mg EPA+DHA",
+        "toxicity_risk": "Low - mainly GI upset and bleeding risk at high doses"
+      }
+    }
+  },
+  "monitoring_schedule": {
+    "initial_correction": {
+      "retest_after": "8-12 weeks",
+      "purpose": "Verify deficiency correction"
+    },
+    "maintenance": {
+      "vitamin_b12": "Every 6-12 months if supplementing",
+      "vitamin_d": "Every 6 months during correction, annually for maintenance",
+      "omega3_index": "Every 6-12 months"
+    }
+  }
+}

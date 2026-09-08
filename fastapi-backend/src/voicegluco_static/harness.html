@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VoiceGluco — Widget Test Harness · All 35 Widgets</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+  :root {
+    --teal: #1D9E75; --teal-l: #E1F5EE; --teal-d: #085041;
+    --purple: #7F77DD; --purple-l: #EEEDFE; --purple-d: #3C3489;
+    --amber: #EF9F27; --amber-l: #FAEEDA; --amber-d: #633806;
+    --blue: #378ADD; --blue-l: #E6F1FB; --blue-d: #0C447C;
+    --coral: #D85A30; --coral-l: #FAECE7; --coral-d: #993C1D;
+    --red: #E24B4A; --red-l: #FCEBEB; --red-d: #791F1F;
+    --green: #639922; --green-l: #EAF3DE;
+    --gray: #888780; --gray-l: #F1EFE8;
+    --bg: #FAFAF8; --bg2: #F1EFE8; --surface: #FFFFFF;
+    --text: #1A1A18; --text2: #5F5E5A; --text3: #888780;
+    --border: rgba(0,0,0,0.1); --border2: rgba(0,0,0,0.18);
+    --radius: 10px; --radius-lg: 14px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1A1A18; --bg2: #242422; --surface: #2C2C2A;
+      --text: #E8E6E0; --text2: #9C9A92; --text3: #6B6A64;
+      --border: rgba(255,255,255,0.1); --border2: rgba(255,255,255,0.18);
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'DM Sans', 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); font-size: 14px; line-height: 1.5; }
+  .app { display: grid; grid-template-columns: 240px 1fr; min-height: 100vh; }
+
+  /* Sidebar */
+  .sidebar { background: var(--surface); border-right: 1px solid var(--border); padding: 0; overflow-y: auto; position: sticky; top: 0; height: 100vh; }
+  .sidebar-header { padding: 20px 16px 12px; border-bottom: 1px solid var(--border); }
+  .brand { font-size: 18px; font-weight: 700; color: var(--teal); letter-spacing: -0.5px; }
+  .brand-sub { font-size: 11px; color: var(--text3); margin-top: 2px; }
+  .sidebar-section { padding: 10px 0 4px; }
+  .section-label { font-size: 10px; font-weight: 600; color: var(--text3); text-transform: uppercase; letter-spacing: 0.8px; padding: 0 16px 4px; }
+  .widget-btn { display: flex; align-items: center; gap: 8px; width: 100%; padding: 7px 16px; font-size: 12px; color: var(--text2); background: none; border: none; cursor: pointer; text-align: left; border-radius: 0; transition: background 0.15s, color 0.15s; }
+  .widget-btn:hover { background: var(--bg2); color: var(--text); }
+  .widget-btn.active { background: var(--teal-l); color: var(--teal-d); font-weight: 500; }
+  .widget-btn .wid { font-size: 10px; font-family: monospace; background: var(--bg2); color: var(--text3); padding: 1px 5px; border-radius: 4px; min-width: 32px; text-align: center; }
+  .widget-btn.active .wid { background: var(--teal); color: white; }
+
+  /* Main */
+  .main { padding: 24px; max-width: 760px; }
+  .toolbar { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+  .toolbar-title { font-size: 18px; font-weight: 600; color: var(--text); flex: 1; }
+  .btn { padding: 7px 14px; border-radius: var(--radius); border: 1px solid var(--border2); background: var(--surface); color: var(--text2); font-size: 12px; cursor: pointer; transition: all 0.15s; }
+  .btn:hover { background: var(--bg2); color: var(--text); }
+  .btn.primary { background: var(--teal); color: var(--teal-l); border-color: var(--teal); }
+  .btn.primary:hover { background: var(--teal-d); }
+
+  /* Widget card */
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 18px 20px; margin-bottom: 12px; }
+  .card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; }
+  .card-title { font-size: 15px; font-weight: 600; color: var(--text); }
+  .card-sub { font-size: 12px; color: var(--text3); margin-top: 2px; }
+  .pill { display: inline-flex; padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: 600; }
+  .pill-coral { background: var(--coral-l); color: var(--coral-d); }
+  .pill-teal { background: var(--teal-l); color: var(--teal-d); }
+  .pill-amber { background: var(--amber-l); color: var(--amber-d); }
+  .pill-blue { background: var(--blue-l); color: var(--blue-d); }
+  .pill-red { background: var(--red-l); color: var(--red-d); }
+  .pill-purple { background: var(--purple-l); color: var(--purple-d); }
+  .pill-coral { background: var(--coral-l); color: var(--coral-d); }
+
+  /* Stat grid */
+  .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 8px; margin-bottom: 14px; }
+  .stat-card { background: var(--bg2); border-radius: var(--radius); padding: 10px 12px; }
+  .stat-label { font-size: 11px; color: var(--text3); margin-bottom: 4px; }
+  .stat-value { font-size: 22px; font-weight: 600; color: var(--text); line-height: 1.1; }
+  .stat-unit { font-size: 11px; font-weight: 400; color: var(--text3); }
+
+  /* Chart */
+  .chart-wrap { position: relative; width: 100%; }
+
+  /* Controls */
+  .ctrl-row { display: flex; align-items: center; gap: 10px; padding: 9px 12px; background: var(--bg2); border-radius: var(--radius); margin-bottom: 12px; font-size: 12px; color: var(--text3); }
+  .ctrl-val { font-weight: 600; color: var(--text); min-width: 36px; }
+  input[type=range] { flex: 1; accent-color: var(--teal); }
+
+  /* TIR bar */
+  .tir-bar { height: 20px; border-radius: 6px; overflow: hidden; display: flex; margin-bottom: 8px; }
+  .tir-seg { height: 100%; transition: width 0.35s; }
+  .legend-row { display: flex; gap: 12px; flex-wrap: wrap; font-size: 12px; color: var(--text3); }
+  .leg-item { display: flex; align-items: center; gap: 5px; }
+  .leg-dot { width: 10px; height: 10px; border-radius: 2px; }
+
+  /* Progress bars */
+  .factor-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .factor-label { font-size: 12px; color: var(--text2); min-width: 110px; }
+  .factor-track { flex: 1; height: 6px; background: var(--bg2); border-radius: 3px; overflow: hidden; }
+  .factor-fill { height: 100%; border-radius: 3px; transition: width 0.35s; }
+
+  /* Timeline */
+  .timeline-item { display: flex; gap: 12px; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid var(--border); }
+  .timeline-dot { width: 10px; height: 10px; border-radius: 50%; margin-top: 4px; flex-shrink: 0; }
+
+  /* Action cards */
+  .action-card { border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; margin-bottom: 10px; }
+  .abtn { padding: 9px 16px; border-radius: var(--radius); border: 1px solid var(--border2); background: var(--surface); color: var(--text); font-size: 13px; cursor: pointer; transition: all 0.15s; }
+  .abtn:hover { background: var(--bg2); }
+  .abtn.primary { background: var(--teal); color: var(--teal-l); border-color: var(--teal); }
+  .abtn.primary:hover { background: var(--teal-d); }
+  .slot-btn { padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border2); background: var(--surface); color: var(--text); font-size: 12px; cursor: pointer; margin: 3px; transition: all 0.15s; }
+  .slot-btn.sel { background: var(--teal-l); border-color: var(--teal); color: var(--teal-d); }
+
+  /* JSON viewer */
+  .json-box { display: none; background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; margin-top: 10px; font-size: 11px; font-family: 'Consolas', monospace; color: var(--text3); overflow-x: auto; white-space: pre; max-height: 240px; overflow-y: auto; }
+  .json-box.open { display: block; }
+
+  /* Insight bar */
+  .insight { padding: 10px 12px; border-radius: var(--radius); font-size: 12px; color: var(--text2); margin-top: 8px; }
+  .insight-teal { background: var(--teal-l); color: var(--teal-d); border-left: 3px solid var(--teal); padding-left: 10px; border-radius: 0 var(--radius) var(--radius) 0; }
+  .insight-amber { background: var(--amber-l); color: var(--amber-d); border-left: 3px solid var(--amber); padding-left: 10px; border-radius: 0 var(--radius) var(--radius) 0; }
+  .insight-red { background: var(--red-l); color: var(--red-d); border-left: 3px solid var(--red); padding-left: 10px; border-radius: 0 var(--radius) var(--radius) 0; }
+
+  /* Voice hint */
+  .voice-trigger { display: flex; align-items: flex-start; gap: 6px; padding: 8px 12px; background: var(--purple-l); border-radius: var(--radius); margin-bottom: 12px; }
+  .voice-trigger .icon { font-size: 14px; margin-top: 1px; }
+  .voice-trigger .text { font-size: 12px; color: var(--purple-d); font-style: italic; }
+
+  @media (max-width: 640px) {
+    .app { grid-template-columns: 1fr; }
+    .sidebar { position: static; height: auto; display: none; }
+    .main { padding: 14px; }
+  }
+
+  body.embed { background: var(--bg); }
+  body.embed .app { display: block; min-height: 100vh; }
+  body.embed .sidebar,
+  body.embed .toolbar,
+  body.embed .voice-trigger,
+  body.embed .ctrl-row,
+  body.embed .pill {
+    display: none !important;
+  }
+  body.embed .main {
+    max-width: none;
+    width: 100%;
+    padding: 24px 28px;
+  }
+  body.embed .card {
+    margin-bottom: 0;
+  }
+</style>
+</head>
+<body>
+<script>
+  if (new URLSearchParams(window.location.search).get('mode') === 'embed') {
+    document.body.classList.add('embed');
+  }
+</script>
+<div class="app">
+  <!-- Sidebar -->
+  <nav class="sidebar">
+    <div class="sidebar-header">
+      <div class="brand">VoiceGluco</div>
+      <div class="brand-sub">Widget test harness · 35 widgets · v0.2</div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="section-label">Glucose &amp; CGM</div>
+      <button class="widget-btn active" onclick="go('W01')"><span class="wid">W-01</span>Glucose timeline</button>
+      <button class="widget-btn" onclick="go('W02')"><span class="wid">W-02</span>Time in range</button>
+      <button class="widget-btn" onclick="go('W03')"><span class="wid">W-03</span>Post-meal spike</button>
+      <button class="widget-btn" onclick="go('W04')"><span class="wid">W-04</span>Variability report</button>
+      <button class="widget-btn" onclick="go('W05')"><span class="wid">W-05</span>Weekly heatmap</button>
+      <button class="widget-btn" onclick="go('W06')"><span class="wid">W-06</span>Fasting trend</button>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="section-label">Cardiovascular &amp; Vitals</div>
+      <button class="widget-btn" onclick="go('W07')"><span class="wid">W-07</span>HRV dashboard</button>
+      <button class="widget-btn" onclick="go('W08')"><span class="wid">W-08</span>Resting heart rate</button>
+      <button class="widget-btn" onclick="go('W09')"><span class="wid">W-09</span>Blood pressure</button>
+      <button class="widget-btn" onclick="go('W10')"><span class="wid">W-10</span>Autonomic score</button>
+      <button class="widget-btn" onclick="go('W11')"><span class="wid">W-11</span>SpO2 overnight</button>
+      <button class="widget-btn" onclick="go('W12')"><span class="wid">W-12</span>Skin temperature</button>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="section-label">Sleep</div>
+      <button class="widget-btn" onclick="go('W13')"><span class="wid">W-13</span>Sleep architecture</button>
+      <button class="widget-btn" onclick="go('W14')"><span class="wid">W-14</span>Sleep × glucose</button>
+      <button class="widget-btn" onclick="go('W15')"><span class="wid">W-15</span>Sleep trend 7d</button>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="section-label">Activity &amp; Fitness</div>
+      <button class="widget-btn" onclick="go('W16')"><span class="wid">W-16</span>Activity on glucose</button>
+      <button class="widget-btn" onclick="go('W17')"><span class="wid">W-17</span>Activity ring</button>
+      <button class="widget-btn" onclick="go('W18')"><span class="wid">W-18</span>Recovery score</button>
+      <button class="widget-btn" onclick="go('W19')"><span class="wid">W-19</span>Exercise log</button>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="section-label">Nutrition</div>
+      <button class="widget-btn" onclick="go('W20')"><span class="wid">W-20</span>Meal glucose impact</button>
+      <button class="widget-btn" onclick="go('W21')"><span class="wid">W-21</span>Nutrition summary</button>
+      <button class="widget-btn" onclick="go('W22')"><span class="wid">W-22</span>Carb trend</button>
+      <button class="widget-btn" onclick="go('W23')"><span class="wid">W-23</span>Food–glucose matrix</button>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="section-label">Clinical &amp; Remission</div>
+      <button class="widget-btn" onclick="go('W24')"><span class="wid">W-24</span>Remission score</button>
+      <button class="widget-btn" onclick="go('W25')"><span class="wid">W-25</span>HbA1c trend</button>
+      <button class="widget-btn" onclick="go('W26')"><span class="wid">W-26</span>Medical timeline</button>
+      <button class="widget-btn" onclick="go('W27')"><span class="wid">W-27</span>Complications risk</button>
+      <button class="widget-btn" onclick="go('W28')"><span class="wid">W-28</span>Medication response</button>
+      <button class="widget-btn" onclick="go('W29')"><span class="wid">W-29</span>Clinical report</button>
+      <button class="widget-btn" onclick="go('W30')"><span class="wid">W-30</span>Limiting factors</button>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="section-label">Agentic Actions</div>
+      <button class="widget-btn" onclick="go('W31')"><span class="wid">W-31</span>Book appointment</button>
+      <button class="widget-btn" onclick="go('W32')"><span class="wid">W-32</span>Reorder supplies</button>
+      <button class="widget-btn" onclick="go('W33')"><span class="wid">W-33</span>Clinician alert</button>
+      <button class="widget-btn" onclick="go('W34')"><span class="wid">W-34</span>Medication reminder</button>
+      <button class="widget-btn" onclick="go('W35')"><span class="wid">W-35</span>Goal editor</button>
+    </div>
+  </nav>
+
+  <!-- Main -->
+  <main class="main">
+    <div class="toolbar">
+      <div class="toolbar-title" id="page-title">W-01 — Glucose timeline</div>
+      <button class="btn" onclick="toggleJSON()">View JSON spec</button>
+      <button class="btn primary" onclick="alert('MCP tool builder coming in Phase 3')">Build MCP tool</button>
+    </div>
+    <div id="json-box" class="json-box"></div>
+    <div id="mount"></div>
+  </main>
+</div>
+
+<script>
+/* ── Helpers ── */
+let activeChart = null;
+let currentSpec = null;
+
+function dc(seed, n, base, amp, noise) {
+  let v = base, out = [];
+  for (let i = 0; i < n; i++) {
+    v += (Math.sin(i * 0.4 + seed) * amp + (Math.random() - 0.5) * noise);
+    v = Math.max(base - amp * 2, Math.min(base + amp * 2, v));
+    out.push(Math.round(v * 10) / 10);
+  }
+  return out;
+}
+function dates(n) {
+  return Array.from({ length: n }, (_, i) => {
+    const d = new Date(); d.setDate(d.getDate() - (n - 1 - i));
+    return `${d.getMonth()+1}/${d.getDate()}`;
+  });
+}
+function kc() { if (activeChart) { activeChart.destroy(); activeChart = null; } }
+
+function toggleJSON() {
+  const b = document.getElementById('json-box');
+  if (b.classList.contains('open')) { b.classList.remove('open'); return; }
+  b.textContent = JSON.stringify(currentSpec, null, 2);
+  b.classList.add('open');
+}
+
+function go(id) {
+  renderWidget(id, null);
+}
+
+function renderWidget(id, dataOverride) {
+  kc();
+  document.getElementById('json-box').classList.remove('open');
+  document.querySelectorAll('.widget-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.widget-btn').forEach(b => {
+    if (b.getAttribute('onclick') === `go('${id}')`) b.classList.add('active');
+  });
+  const w = WIDGETS[id];
+  if (!w) return;
+  currentSpec = dataOverride ? { ...w, data: dataOverride, source: 'backend' } : w;
+  document.getElementById('page-title').textContent = `${id.replace('W','W-')} — ${w.title}`;
+  const el = document.getElementById('mount');
+  el.innerHTML = '';
+  w.render(el, dataOverride || w.data);
+}
+
+function sendHarnessMessage(message) {
+  if (window.parent && window.parent !== window) {
+    window.parent.postMessage({ source: 'voicegluco-harness', ...message }, '*');
+  }
+}
+
+function compactSpec(widgetId) {
+  const w = WIDGETS[widgetId];
+  if (!w) return null;
+  return {
+    id: widgetId,
+    widget: w.widget,
+    title: w.title,
+    subtitle: w.subtitle,
+    voice_triggers: w.voice_triggers
+  };
+}
+
+window.addEventListener('message', (event) => {
+  const message = event.data;
+  if (!message || message.source !== 'voicegluco-controller') return;
+
+  if (message.type === 'voicegluco.harness.ping') {
+    sendHarnessMessage({
+      type: 'voicegluco.harness.ready',
+      requestId: message.requestId || null,
+      widgetCount: Object.keys(WIDGETS).length,
+      currentWidget: currentSpec ? currentSpec.widget : null
+    });
+    return;
+  }
+
+  if (message.type !== 'voicegluco.widget.show' && message.type !== 'voicegluco.widget.render') return;
+
+  const widgetId = String(message.widgetId || '').replace('-', '');
+  if (!WIDGETS[widgetId]) {
+    sendHarnessMessage({
+      type: 'voicegluco.widget.error',
+      requestId: message.requestId || null,
+      widgetId,
+      error: `Unknown widget: ${widgetId}`
+    });
+    return;
+  }
+
+  const backendData = message.type === 'voicegluco.widget.render'
+    ? (message.widgetSpec && message.widgetSpec.data ? message.widgetSpec.data : null)
+    : null;
+  renderWidget(widgetId, backendData);
+  sendHarnessMessage({
+    type: 'voicegluco.widget.rendered',
+    requestId: message.requestId || null,
+    widgetId,
+    query: message.query || '',
+    spec: message.widgetSpec || compactSpec(widgetId)
+  });
+});
+
+/* ── Widget definitions ── */
+const WIDGETS = {
+
+W01: {
+  widget: 'glucose_timeline', title: 'Glucose timeline', subtitle: 'Today — 48 readings · 30-min intervals',
+  voice_triggers: ['Show my glucose today', 'How was my sugar today?', 'What is my glucose doing?'],
+  data: { readings: dc(1, 48, 6.2, 1.5, 0.4), targetLow: 3.9, targetHigh: 10.0,
+    meals: [{ i: 14, l: 'Breakfast' }, { i: 28, l: 'Lunch' }, { i: 40, l: 'Dinner' }] },
+  render(el, d) {
+    el.innerHTML = `
+      <div class="voice-trigger"><span class="icon">🎙</span><span class="text">"Show me my glucose today" · "How is my sugar today?"</span></div>
+      <div class="card">
+        <div class="card-header"><div><div class="card-title">Glucose timeline</div><div class="card-sub">Today · CGM readings every 30 min</div></div><span class="pill pill-amber">W-01</span></div>
+        <div class="ctrl-row">
+          <span>Meal effect</span>
+          <input type="range" min="0.5" max="2" step="0.1" value="1" oninput="document.getElementById('sv1').textContent=parseFloat(this.value).toFixed(1)+'×'; rebuildW01(this.value)">
+          <span class="ctrl-val" id="sv1">1.0×</span>
+        </div>
+        <div class="chart-wrap" style="height:180px"><canvas id="c01" role="img" aria-label="24-hour glucose timeline">Glucose readings</canvas></div>
+        <div class="legend-row" style="margin-top:10px">
+          <span class="leg-item"><span class="leg-dot" style="background:var(--red)"></span>High &gt;10</span>
+          <span class="leg-item"><span class="leg-dot" style="background:var(--teal)"></span>In range 3.9–10</span>
+          <span class="leg-item"><span class="leg-dot" style="background:var(--blue)"></span>Low &lt;3.9</span>
+        </div>
+      </div>`;
+    buildW01(d, 1);
+    window.rebuildW01 = (mult) => { kc(); buildW01(d, parseFloat(mult)); };
+  }
+},
+
+W02: {
+  widget: 'tir_gauge', title: 'Time in range', subtitle: 'Last 7 days',
+  voice_triggers: ['What is my time in range?', 'Am I hitting my glucose targets?'],
+  data: { tir: 68, above: 24, below: 4, vhi: 3, vlo: 1, target: 70 },
+  render(el, d) {
+    el.innerHTML = `
+      <div class="voice-trigger"><span class="icon">🎙</span><span class="text">"What's my time in range?" · "Am I hitting my targets?"</span></div>
+      <div class="card">
+        <div class="card-header"><div><div class="card-title">Time in range (TIR)</div><div class="card-sub">Last 7 days · international target ≥70%</div></div><span class="pill pill-blue">W-02</span></div>
+        <div class="ctrl-row">
+          <span>TIR</span>
+          <input type="range" min="20" max="95" step="1" value="${d.tir}" oninput="uTIR(+this.value)">
+          <span class="ctrl-val" id="sv2">${d.tir}%</span>
+        </div>
+        <div class="tir-bar" id="tirbar">
+          <div class="tir-seg" style="width:${d.vhi}%;background:#791F1F" id="tvh"></div>
+          <div class="tir-seg" style="width:${d.above}%;background:var(--red)" id="tab"></div>
+          <div class="tir-seg" style="width:${d.tir}%;background:var(--teal)" id="tin"></div>
+          <div class="tir-seg" style="width:${d.below}%;background:var(--blue)" id="tbl"></div>
+          <div class="tir-seg" style="width:${d.vlo}%;background:var(--blue-d)"></div>
+        </div>
+        <div class="legend-row" style="margin-bottom:14px">
+          <span class="leg-item"><span class="leg-dot" style="background:var(--teal)"></span>In range: <b id="tp1" style="color:var(--teal)">${d.tir}%</b></span>
+          <span class="leg-item"><span class="leg-dot" style="background:var(--red)"></span>High: <b id="tp2" style="color:var(--red)">${d.above}%</b></span>
+          <span class="leg-item"><span class="leg-dot" style="background:var(--blue)"></span>Low: <b style="color:var(--blue)">${d.below}%</b></span>
+        </div>
+        <div class="chart-wrap" style="height:130px"><canvas id="c02" role="img" aria-label="Daily TIR bar chart">TIR by day</canvas></div>
+      </div>`;
+    const tirs = [62, 70, 58, 74, 65, 72, 68];
+    activeChart = new Chart(document.getElementById('c02'), {
+      type: 'bar', data: { labels: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
+        datasets: [{ data: tirs, backgroundColor: tirs.map(v => v >= 70 ? '#1D9E75cc' : '#EF9F27cc'), borderRadius: 5 }] },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
+        scales: { y: { min: 0, max: 100, ticks: { callback: v => v + '%' } } } }
+    });
+    window.uTIR = (v) => {
+      const ab = Math.max(0, 100 - v - d.below - d.vhi - d.vlo);
+      document.getElementById('sv2').textContent = v + '%';
+      document.getElementById('tp1').textContent = v + '%';
+      document.getElementById('tp2').textContent = ab + '%';
+      document.getElementById('tin').style.width = v + '%';
+      document.getElementById('tab').style.width = ab + '%';
+    };
+  }
+},
+
+W03: {
+  widget: 'meal_spike', title: 'Post-meal spike', subtitle: 'Dinner analysis',
+  voice_triggers: ['How did I react to dinner?', 'What was my glucose spike after lunch?'],
+  data: { meal: 'Rice & dal', carbs: 72, GI: 62, before: 5.8, peak: 9.4, peakMin: 47, returnMin: 105, readings: dc(2, 24, 6, 1.8, 0.3) },
+  render(el, d) {
+    el.innerHTML = `
+      <div class="voice-trigger"><span class="icon">🎙</span><span class="text">"How did I react to dinner?" · "What was my spike after lunch?"</span></div>
+      <div class="card">
+        <div class="card-header"><div><div class="card-title">Post-meal spike</div><div class="card-sub">${d.meal} · ${d.carbs}g carbs · GI ${d.GI}</div></div><span class="pill pill-amber">W-03</span></div>
+        <div class="stat-grid">
+          <div class="stat-card"><div class="stat-label">Before meal</div><div class="stat-value">${d.before.toFixed(1)}<span class="stat-unit"> mmol/L</span></div></div>
+          <div class="stat-card"><div class="stat-label">Peak glucose</div><div class="stat-value" style="color:${d.peak>10?'var(--red)':'var(--amber)'}">${d.peak.toFixed(1)}<span class="stat-unit"> mmol/L</span></div></div>
+          <div class="stat-card"><div class="stat-label">Peak at</div><div class="stat-value">${d.peakMin}<span class="stat-unit"> min</span></div></div>
+          <div class="stat-card"><div class="stat-label">Recovery</div><div class="stat-value">${d.returnMin}<span class="stat-unit"> min</span></div></div>
+        </div>
+        <div class="chart-wrap" style="height:150px"><canvas id="c03" role="img" aria-label="Post-meal glucose spike curve">Spike curve</canvas></div>
+        <div class="insight insight-amber" style="margin-top:10px">Peak of ${d.peak.toFixed(1)} mmol/L at ${d.peakMin} min — ${d.peak > 9 ? 'above recommended 9.0 threshold. Consider smaller rice portion.' : 'within acceptable range.'}</div>
+      </div>`;
+    activeChart = new Chart(document.getElementById('c03'), {
+      type: 'line', data: { datasets: [{ data: d.readings.map((v,i)=>({x:i*5,y:Math.round(v*10)/10})), borderColor:'#D85A30', borderWidth: 2, pointRadius: 0, fill: true, backgroundColor:'rgba(216,90,48,0.08)', tension: 0.4 }] },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
+        scales: { x: { type:'linear', title: { display:true, text:'Minutes after meal' } }, y: { min:3, max:12, ticks:{callback:v=>v.toFixed(1)}} } }
+    });
+  }
+},
+
+W04: {
+  widget: 'variability_report', title: 'Variability report', subtitle: '14-day CGM analysis',
+  voice_triggers: ['Is my glucose stable?', 'What is my variability score?', 'What is my estimated HbA1c?'],
+  data: { CV: 32, SD: 2.1, MAGE: 5.8, GMI: 7.2, HbA1c: 7.2, trend: -0.3 },
+  render(el, d) {
+    el.innerHTML = `
+      <div class="voice-trigger"><span class="icon">🎙</span><span class="text">"Is my glucose stable?" · "What is my estimated HbA1c?"</span></div>
+      <div class="card">
+        <div class="card-header"><div><div class="card-title">Glucose variability</div><div class="card-sub">14-day CGM statistical analysis</div></div><span class="pill pill-blue">W-04</span></div>
+        <div class="stat-grid">
+          <div class="stat-card"><div class="stat-label">CV (target &lt;36%)</div><div class="stat-value" style="color:${d.CV<36?'var(--teal)':'var(--red)'}">${d.CV}<span class="stat-unit">%</span></div></div>
+          <div class="stat-card"><div class="stat-label">Std deviation</div><div class="stat-value">${d.SD}<span class="stat-unit"> mmol/L</span></div></div>
+          <div class="stat-card"><div class="stat-label">MAGE</div><div class="stat-value">${d.MAGE}<span class="stat-unit"> mmol/L</span></div></div>
+          <div class="stat-card"><div class="stat-label">GMI</div><div class="stat-value">${d.GMI}<span class="stat-unit">%</span></div></div>
+          <div class="stat-card"><div class="stat-label">Est. HbA1c</div><div class="stat-value" style="color:${d.HbA1c<7?'var(--teal)':'var(--amber)'}">${d.HbA1c}<span class="stat-unit">%</span></div></div>
+          <div class="stat-card"><div class="stat-label">vs last 7d</div><div class="stat-value" style="color:${d.trend<0?'var(--teal)':'var(--red)'}">${d.trend>0?'+':''}${d.trend}<span class="stat-unit">%</span></div></div>
+        </div>
+        <div class="insight ${d.CV<36?'insight-teal':'insight-amber'}">CV of ${d.CV}% is ${d.CV<36?'within ✓':'above ✗'} the international consensus target of &lt;36% for low glucose variability.</div>
+      </div>`;
+  }
+},
+
+W05: {
+  widget: 'glucose_heatmap', title: 'Weekly glucose heatmap', subtitle: '7-day pattern by hour',
+  voice_triggers: ['Show my glucose pattern this week', 'When is my glucose highest?'],
+  data: {
+    days: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
+    hours: [6,9,12,15,18,21],
+    vals: [[5.8,7.2,8.1,6.4,9.2,6.1],[6.1,6.8,7.4,6.9,8.8,5.9],[5.9,7.5,8.4,7.1,9.5,6.3],[6.3,7.0,7.9,6.6,8.4,6.0],[5.7,6.9,8.0,7.3,9.8,6.4],[7.2,8.1,9.0,8.2,10.2,7.1],[6.8,7.8,8.7,7.9,9.6,6.8]]
+  },
+  render(el, d) {
+    const gc = v => v<3.9?'var(--blue-d)':v<=7.8?'var(--teal-d)':v<=10?'var(--amber-d)':'var(--red-d)';
+    const bg = v => v<3.9?'#E6F1FB':v<=7.8?'#E1F5EE':v<=10?'#FAEEDA':'#FCEBEB';
+    let rows = d.days.map((day, di) =>
+      `<tr><td style="padding:3px 8px;font-size:11px;color:var(--text3)">${day}</td>` +
+      d.vals[di].map(v =>
+        `<td style="padding:2px 3px"><div style="background:${bg(v)};color:${gc(v)};border-radius:5px;width:44px;height:28px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600">${v.toFixed(1)}</div></td>`
+      ).join('') + '</tr>'
+    ).join('');
+    el.innerHTML = `
+      <div class="voice-trigger"><span class="icon">🎙</span><span class="text">"Show my glucose pattern this week" · "When is my sugar highest?"</span></div>
+      <div class="card">
+        <div class="card-header"><div><div class="card-title">Weekly glucose heatmap</div><div class="card-sub">Average glucose by day and time of day</div></div><span class="pill pill-teal">W-05</span></div>
+        <div style="overflow-x:auto"><table style="border-collapse:collapse">
+          <thead><tr><th style="padding:3px 8px"></th>${d.hours.map(h=>`<th style="padding:3px 8px;font-size:11px;color:var(--text3);font-weight:400;min-width:50px">${h}:00</th>`).join('')}</tr></thead>
+          <tbody>${rows}</tbody>
+        </table></div>
+        <div class="legend-row" style="margin-top:10px">
+          <span class="leg-item"><span class="leg-dot" style="background:var(--teal)"></span>In range</span>
+          <span class="leg-item"><span class="leg-dot" style="background:var(--amber)"></span>High</span>
+          <span class="leg-item"><span class="leg-dot" style="background:var(--red)"></span>Very high</span>
+          <span class="leg-item"><span class="leg-dot" style="background:var(--blue)"></span>Low</span>
+        </div>
+      </div>`;
+  }
+},
+
+W06: {
+  widget: 'fasting_trend', title: 'Fasting glucose trend', subtitle: '30-day morning readings',
+  voice_triggers: ['How is my fasting glucose trending?', 'What is my morning sugar been like?'],
+  data: { readings: dc(3, 30, 6.8, 0.8, 0.3), target: 5.6, threshold: 7.0 },
+  render(el, d) {
+    const ds = dates(30);
+    el.innerHTML = `
+      <div class="voice-trigger"><span class="icon">🎙</span><span class="text">"How is my fasting glucose trending?" · "What's my morning sugar been like?"</span></div>
+      <div class="card">
+        <div class="card-header"><div><div class="card-title">Fasting glucose trend</div><div class="card-sub">30-day morning readings</div></div><span class="pill pill-blue">W-06</span></div>
+        <div class="chart-wrap" style="height:165px"><canvas id="c06" role="img" aria-label="Fasting glucose 30-day trend">Fasting trend</canvas></div>
+        <div class="legend-row" style="margin-top:10px">
+          <span class="leg-item"><span class="leg-dot" style="background:var(--teal)"></span>Fasting glucose</span>
+          <span class="leg-item"><span class="leg-dot" style="background:var(--green)"></span>Target (5.6)</span>
+          <span class="leg-item"><span class="leg-dot" style="background:var(--red)"></span>Clinical threshold (7.0)</span>
+        </div>
+      </div>`;
+    activeChart = new Chart(document.getElementById('c06'), {
+      type: 'line', data: { labels: ds, datasets: [
+        { data: d.readings.map(v=>Math.round(v*10)/10), borderColor:'#1D9E75', borderWidth:2, pointRadius:0, fill:true, backgroundColor:'rgba(29,158,117,0.1)', tension:0.3 },
+        { data: ds.map(()=>d.target), borderColor:'#63992288', borderDash:[4,4], borderWidth:1.5, pointRadius:0, fill:false },
+        { data: ds.map(()=>d.threshold), borderColor:'#E24B4A88', borderDash:[4,4], borderWidth:1.5, pointRadius:0, fill:false }
+      ]},
+      options: { responsive:true, maintainAspectRatio:false, plugins:{ legend:{ display:false } }, scales:{ x:{ ticks:{ maxTicksLimit:7 } }, y:{ min:4, max:9, ticks:{ callback:v=>v.toFixed(1) } } } }
+    });
+  }
+},
+
+W07: {
+  widget: 'hrv_dashboard', title: 'HRV dashboard', subtitle: 'Last 7 days',
+  voice_triggers: ['How is my heart rate variability?', 'Is my recovery good?', 'What is my HRV?'],
+  data: { RMSSD: dc(4,7,38,6,2), baseline: 42, recovery: 71, stress: 3.2 },
+  render(el, d) {
+    const days = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+    el.innerHTML = `
+      <div class="voice-trigger"><span class="icon">🎙</span><span class="text">"How is my HRV?" · "Is my recovery good?" · "What's my stress level?"</span></div>
+      <div class="card">
+        <div class="card-header"><div><div class="card-title">HRV dashboard</div><div class="card-sub">Heart rate variability · 7-day view</div></div><span class="pill pill-blue">W-07</span></div>
+        <div class="stat-grid">
+          <div class="stat-card"><div class="stat-label">RMSSD latest</div><div class="stat-value">${Math.round(d.RMSSD[6])}<span class="stat-unit"> ms</span></div></div>
+          <div class="stat-card"><div class="stat-label">Baseline</div><div class="stat-value">${d.baseline}<span class="stat-unit"> ms</span></div></div>
+          <div class="stat-card"><div class="stat-label">Stress index</div><div class="stat-value" style="color:${d.stress<3?'var(--teal)':'var(--amber)'}">${d.stress.toFixed(1)}</div></div>
+          <div class="stat-card"><div class="stat-label">Recovery</div><div class="stat-value" style="color:${d.recovery>=70?'var(--teal)':'var(--amber)'}">${d.recovery}<span class="stat-unit">/100</span></div></div>
+        </div>
+        <div class="chart-wrap" style="height:130px"><canvas id="c07" role="img" aria-label="HRV RMSSD 7-day bars">HRV bars</canvas></div>
+        <div class="insight ${d.recovery>=70?'insight-teal':'insight-amber'}" style="margin-top:10px">Recovery score ${d.recovery}/100 — ${d.recovery>=70?'ready for moderate to high intensity exercise today.':'consider lighter activity today to allow recovery.'}</div>
+      </div>`;
+    activeChart = new Chart(document.getElementById('c07'), {
+      type:'bar', data:{ labels:days, datasets:[{ data:d.RMSSD.map(Math.round), backgroundColor:d.RMSSD.map(v=>v>=d.baseline?'#1D9E75cc':'#EF9F27cc'), borderRadius:5 }] },
+      options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{y:{min:0,ticks:{callback:v=>v+'ms'}}} }
+    });
+  }
+},
+
+W09: {
+  widget: 'blood_pressure', title: 'Blood pressure timeline', subtitle: '14-day trend',
+  voice_triggers: ['How is my blood pressure?', 'Is my BP okay?'],
+  data: { sys: dc(7,14,128,8,3), dia: dc(8,14,82,5,2) },
+  render(el, d) {
+    const ds = dates(14);
+    const ls = Math.round(d.sys[13]), ld = Math.round(d.dia[13]);
+    el.innerHTML = `
+      <div class="voice-trigger"><span class="icon">🎙</span><span class="text">"How is my blood pressure?" · "Is my BP okay?"</span></div>
+      <div class="card">
+        <div class="card-header"><div><div class="card-title">Blood pressure</div><div class="card-sub">14-day trend · systolic / diastolic</div></div><span class="pill pill-coral">W-09</span></div>
+        <div class="stat-grid">
+          <div class="stat-card"><div class="stat-label">Latest systolic</div><div class="stat-value" style="color:${ls>130?'var(--amber)':'var(--teal)'}">${ls}<span class="stat-unit"> mmHg</span></div></div>
+          <div class="stat-card"><div class="stat-label">Latest diastolic</div><div class="stat-value" style="color:${ld>85?'var(--amber)':'var(--teal)'}">${ld}<span class="stat-unit"> mmHg</span></div></div>
+          <div class="stat-card"><div class="stat-label">Target</div><div class="stat-value" style="font-size:15px">130/85</div></div>
+        </div>
+        <div class="chart-wrap" style="height:150px"><canvas id="c09" role="img" aria-label="Blood pressure systolic and diastolic 14 days">BP</canvas></div>
+        <div class="legend-row" style="margin-top:10px">
+          <span class="leg-item"><span class="leg-dot" style="background:var(--coral)"></span>Systolic (target 130)</span>
+          <span class="leg-item"><span class="leg-dot" style="background:var(--purple)"></span>Diastolic (target 85)</span>
+        </div>
+      </div>`;
+    activeChart = new Chart(document.getElementById('c09'), {
+      type:'line', data:{ labels:ds, datasets:[
+        { data:d.sys.map(Math.round), borderColor:'#D85A30', borderWidth:2, pointRadius:3, pointStyle:'circle', tension:0.3 },
+        { data:d.dia.map(Math.round), borderColor:'#7F77DD', borderWidth:2, pointRadius:3, pointStyle:'triangle', tension:0.3 },
+        { data:ds.map(()=>130), borderColor:'#D85A3055', borderDash:[4,4], borderWidth:1.5, pointRadius:0 },
+        { data:ds.map(()=>85), borderColor:'#7F77DD55', borderDash:[4,4], borderWidth:1.5, pointRadius:0 }
+      ]},
+      options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{ x:{ticks:{maxTicksLimit:7}}, y:{min:60,max:155} } }
+    });
+  }
+},
+
+W10: {
+  widget: 'autonomic_score', title: 'Autonomic score card', subtitle: 'HRV-derived stress assessment',
+  voice_triggers: ['What does my heart say about my stress?', 'What is my autonomic score?'],
+  data: { score: 62, RMSSD: 38, LF_HF: 2.1, trend7d: -4, interpretation: 'Moderate stress load. HRV trending lower over 3 days — consider stress management today.' },
+  render(el, d) {
+    const c = d.score>=70?'var(--teal)':d.score>=50?'var(--amber)':'var(--red)';
+    const borderC = d.score>=70?'var(--teal)':d.score>=50?'var(--amber)':'var(--red)';
+    el.innerHTML = `
+      <div class="voice-trigger"><span class="icon">🎙</span><span class="text">"What does my heart say about stress?" · "What is my autonomic score?"</span></div>
+      <div class="card">
+        <div class="card-header"><div><div class="card-title">Autonomic score card</div><div class="card-sub">Current HRV-derived assessment</div></div><span class="pill pill-amber">W-10</span></div>
+        <div style="display:flex;gap:16px;align-items:center;margin-bottom:14px">
+          <div style="text-align:center;min-width:80px">
+            <div style="font-size:52px;font-weight:700;color:${c};line-height:1">${d.score}</div>
+            <div style="font-size:11px;color:var(--text3)">/100 score</div>
+          </div>
+          <div style="flex:1">
+            <div class="factor-row"><span class="factor-label">RMSSD</span><div class="factor-track"><div class="factor-fill" style="width:${Math.min(100,d.RMSSD/60*100).toFixed(0)}%;background:var(--teal)"></div></div><span class="ctrl-val">${d.RMSSD} ms</span></div>
+            <div class="factor-row"><span class="factor-label">LF/HF ratio</span><div class="factor-track"><div class="factor-fill" style="width:${Math.min(100,(5-d.LF_HF)/5*100).toFixed(0)}%;background:var(--purple)"></div></div><span class="ctrl-val">${d.LF_HF.toFixed(1)}</span></div>
+            <div class="factor-row"><span class="factor-label">7d trend</span><div class="factor-track"><div class="factor-fill" style="width:${Math.max(0,50+d.trend7d*5)}%;background:${d.trend7d>=0?'var(--teal)':'var(--red)'}"></div></div><span class="ctrl-val" style="color:${d.trend7d>=0?'var(--teal)':'var(--red)'}">${d.trend7d>0?'+':''}${d.trend7d}</span></div>
+          </div>
+        </div>
+        <div class="insight insight-amber">${d.interpretation}</div>
+      </div>`;
+  }
+},
+
+W13: {
+  widget: 'sleep_architecture', title: 'Sleep architecture', subtitle: 'Last night — 7h 12m',
+  voice_triggers: ['How did I sleep last night?', 'What was my sleep score?'],
+  data: { total: 432, deep: 18, rem: 22, light: 52, awake: 8, score: 74,
+    stages: [{t:'light',m:40},{t:'deep',m:55},{t:'rem',m:90},{t:'light',m:60},{t:'deep',m:25},{t:'rem',m:30},{t:'light',m:70},{t:'wake',m:15},{t:'rem',m:47}] },
+  render(el, d) {
+    const sc = { deep:'var(--purple)', rem:'var(--teal)', light:'rgba(55,138,221,0.5)', wake:'rgba(216,90,48,0.5)' };
+    const tot = d.stages.reduce((a,s)=>a+s.m,0);
+    const bars = d.stages.map(s=>`<div style="width:${(s.m/tot*100).toFixed(1)}%;background:${sc[s.t]};height:100%"></div>`).join('');
+    el.innerHTML = `
+      <div class="voice-trigger"><span class="icon">🎙</span><span class="text">"How did I sleep last night?" · "What was my sleep score?"</span></div>
+      <div class="card">
+        <div class="card-header"><div><div class="card-title">Sleep architecture</div><div class="card-sub">Last night · ${Math.floor(d.total/60)}h ${d.total%60}m total</div></div><span class="pill pill-blue">W-13</span></div>
+        <div class="stat-grid">
+          <div class="stat-card"><div class="stat-label">Sleep score</div><div class="stat-value" style="color:${d.score>=70?'var(--teal)':'var(--amber)'}">${d.score}<span class="stat-unit">/100</span></div></div>
+          <div class="stat-card"><div class="stat-label">Deep sleep</div><div class="stat-value">${d.deep}<span class="stat-unit">%</span></div></div>
+          <div class="stat-card"><div class="stat-label">REM</div><div class="stat-value">${d.rem}<span class="stat-unit">%</span></div></div>
+          <div class="stat-card"><div class="stat-label">Awake</div><div class="stat-value">${d.awake}<span class="stat-unit">%</span></div></div>
+        </div>
+        <div style="height:22px;border-radius:6px;overflow:hidden;display:flex;margin-bottom:10px">${bars}</div>
+        <div class="legend-row">
+          <span class="leg-item"><span class="leg-dot" style="background:var(--purple)"></span>Deep ${d.deep}%</span>
+          <span class="leg-item"><span class="leg-dot" style="background:var(--teal)"></span>REM ${d.rem}%</span>
+          <span class="leg-item"><span class="leg-dot" style="background:rgba(55,138,221,0.5)"></span>Light ${d.light}%</span>
+          <span class="leg-item"><span class="leg-dot" style="background:rgba(216,90,48,0.5)"></span>Awake ${d.awake}%</span>
+        </div>
+        <div class="insight ${d.deep>=15?'insight-teal':'insight-amber'}" style="margin-top:10px">Deep sleep ${d.deep<15?'below':'within'} the recommended 15–25% range. ${d.deep<15?'Consider earlier bedtime and avoiding alcohol in the evening.':''}</div>
+      </div>`;
+  }
+},
+
+W14: {
+  widget: 'sleep_glucose_corr', title: 'Sleep × glucose correlation', subtitle: '30-night scatter analysis',
+  voice_triggers: ['Does bad sleep affect my glucose?', 'Is there a pattern between sleep and sugar?'],
+  data: { sleep: dc(11,30,72,12,4), glucose: dc(12,30,6.4,0.9,0.3), r2: 0.61, p: 0.003 },
+  render(el, d) {
+    el.innerHTML = `
+      <div class="voice-trigger"><span class="icon">🎙</span><span class="text">"Does bad sleep affect my glucose?" · "Is there a pattern between sleep and sugar?"</span></div>
+      <div class="card">
+        <div class="card-header"><div><div class="card-title">Sleep × glucose correlation</div><div class="card-sub">30 nights · scatter analysis</div></div><span class="pill pill-purple">W-14</span></div>
+        <div class="stat-grid">
+          <div class="stat-card"><div class="stat-label">R² correlation</div><div class="stat-value" style="color:var(--purple)">${d.r2.toFixed(2)}</div></div>
+          <div class="stat-card"><div class="stat-label">p-value</div><div class="stat-value" style="color:var(--teal);font-size:16px">${d.p.toFixed(3)}</div></div>
+          <div class="stat-card"><div class="stat-label">Significance</div><div class="stat-value" style="font-size:14px;color:var(--teal)">Strong ✓</div></div>
+        </div>
+        <div class="chart-wrap" style="height:170px"><canvas id="c14" role="img" aria-label="Sleep quality vs morning glucose scatter plot">Scatter</canvas></div>
+        <div class="insight insight-teal" style="margin-top:10px">Strong negative correlation (R²=0.61, p&lt;0.01): poorer sleep predicts ~0.8 mmol/L higher fasting glucose the next morning.</div>
+      </div>`;
+    activeChart = new Chart(document.getElementById('c14'), {
+      type:'scatter', data:{ datasets:[{ data:d.sleep.map((s,i)=>({x:Math.round(s),y:Math.round(d.glucose[i]*10)/10})), backgroundColor:'rgba(127,119,221,0.55)', borderColor:'#7F77DD', borderWidth:1, pointRadius:5, pointStyle:'circle' }] },
+      options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{ x:{min:30,max:100,title:{display:true,text:'Sleep quality score'}}, y:{min:4,max:9.5,title:{display:true,text:'Fasting glucose (mmol/L)'},ticks:{callback:v=>v.toFixed(1)}} } }
+    });
+  }
+},
+
+W17: {
+  widget: 'activity_ring', title: 'Daily activity ring', subtitle: 'Today',
+  voice_triggers: ['Did I hit my step goal?', 'How active was I today?'],
+  data: { steps: 7840, stepT: 10000, actMin: 42, actT: 30, cal: 380, calT: 500 },
+  render(el, d) {
+    const sp = Math.min(100, Math.round(d.steps/d.stepT*100));
+    const ap = Math.min(100, Math.round(d.actMin/d.actT*100));
+    const cp = Math.min(100, Math.round(d.cal/d.calT*100));
+    el.innerHTML = `
+      <div class="voice-trigger"><span class="icon">🎙</span><span class="text">"Did I hit my step goal today?" · "How active was I today?"</span></div>
+      <div class="card">
+        <div class="card-header"><div><div class="card-title">Daily activity</div><div class="card-sub">Today vs targets</div></div><span class="pill pill-teal">W-17</span></div>
+        <div class="ctrl-row">
+          <span>Steps</span>
+          <input type="range" min="0" max="15000" step="100" value="${d.steps}" oninput="uSteps(+this.value)">
+          <span class="ctrl-val" id="sv17">${d.steps.toLocaleString()}</span>
+        </div>
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div class="stat-label">Steps</div>
+            <div class="stat-value" style="color:var(--teal)" id="sv-steps">${d.steps.toLocaleString()}</div>
+            <div style="height:5px;background:var(--bg);border-radius:3px;margin-top:6px"><div id="sb" style="height:100%;background:var(--teal);border-radius:3px;width:${sp}%;transition:width .3s"></div></div>
+            <div class="stat-unit">${sp}% of ${d.stepT.toLocaleString()}</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Active min</div>
+            <div class="stat-value" style="color:var(--purple)">${d.actMin}</div>
+            <div style="height:5px;background:var(--bg);border-radius:3px;margin-top:6px"><div style="height:100%;background:var(--purple);border-radius:3px;width:${ap}%"></div></div>
+            <div class="stat-unit">${ap}% of ${d.actT} min</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Calories</div>
+            <div class="stat-value" style="color:var(--amber)">${d.cal}</div>
+            <div style="height:5px;background:var(--bg);border-radius:3px;margin-top:6px"><div style="height:100%;background:var(--amber);border-radius:3px;width:${cp}%"></div></div>
+            <div class="stat-unit">${cp}% of ${d.calT}</div>
+          </div>
+        </div>
+      </div>`;
+    window.uSteps = (v) => {
+      const p = Math.min(100, Math.round(v/d.stepT*100));
+      document.getElementById('sv17').textContent = v.toLocaleString();
+      document.getElementById('sv-steps').textContent = v.toLocaleString();
+      document.getElementById('sb').style.width = p + '%';
+    };
+  }
+},
+
+W20: {
+  widget: 'meal_impact', title: 'Meal glucose impact', subtitle: 'Ranked by avg spike',
+  voice_triggers: ['What foods spike my sugar most?', 'Which meals are worst for my glucose?'],
+  data: { meals: [{n:'White rice',s:3.8,f:8,gi:73},{n:'Chapati + sabzi',s:2.4,f:12,gi:52},{n:'Idli sambar',s:1.8,f:6,gi:35},{n:'Dosa',s:2.1,f:5,gi:41},{n:'Fruit bowl',s:2.9,f:9,gi:55}] },
+  render(el, d) {
+    el.innerHTML = `
+      <div class="voice-trigger"><span class="icon">🎙</span><span class="text">"What foods spike my sugar most?" · "Which meals are worst for my glucose?"</span></div>
+      <div class="card">
+        <div class="card-header"><div><div class="card-title">Meal glucose impact</div><div class="card-sub">Ranked by average post-meal spike</div></div><span class="pill pill-amber">W-20</span></div>
+        <div class="chart-wrap" style="height:${d.meals.length*44+60}px"><canvas id="c20" role="img" aria-label="Meal impact ranked horizontal bars">Meal impact</canvas></div>
+      </div>`;
+    activeChart = new Chart(document.getElementById('c20'), {
+      type:'bar', data:{ labels:d.meals.map(m=>m.n), datasets:[{ data:d.meals.map(m=>Math.round(m.s*10)/10), backgroundColor:d.meals.map(m=>m.s>3?'#E24B4Acc':m.s>2?'#EF9F27cc':'#1D9E75cc'), borderRadius:5 }] },
+      options:{ indexAxis:'y', responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{ x:{min:0,max:5,title:{display:true,text:'Avg spike (mmol/L)'}} } }
+    });
+  }
+},
+
+W21: {
+  widget: 'nutrition_summary', title: 'Daily nutrition summary', subtitle: 'Today vs targets',
+  voice_triggers: ['How were my macros today?', 'Did I eat too many carbs today?'],
+  data: { carbs: 148, protein: 62, fat: 44, fibre: 22, cal: 1240, ct: { carbs: 130, protein: 70, fat: 50, cal: 1800 } },
+  render(el, d) {
+    el.innerHTML = `
+      <div class="voice-trigger"><span class="icon">🎙</span><span class="text">"How were my macros today?" · "Did I eat too many carbs today?"</span></div>
+      <div class="card">
+        <div class="card-header"><div><div class="card-title">Daily nutrition</div><div class="card-sub">Today vs targets</div></div><span class="pill pill-amber">W-21</span></div>
+        <div class="chart-wrap" style="height:160px"><canvas id="c21" role="img" aria-label="Macronutrient donut chart">Nutrition</canvas></div>
+        <div class="stat-grid" style="margin-top:12px">
+          <div class="stat-card"><div class="stat-label">Carbs</div><div class="stat-value" style="color:${d.carbs>d.ct.carbs?'var(--red)':'var(--teal)'}">${d.carbs}<span class="stat-unit">g</span></div><div class="stat-unit">target ${d.ct.carbs}g</div></div>
+          <div class="stat-card"><div class="stat-label">Protein</div><div class="stat-value">${d.protein}<span class="stat-unit">g</span></div><div class="stat-unit">target ${d.ct.protein}g</div></div>
+          <div class="stat-card"><div class="stat-label">Fat</div><div class="stat-value">${d.fat}<span class="stat-unit">g</span></div><div class="stat-unit">target ${d.ct.fat}g</div></div>
+          <div class="stat-card"><div class="stat-label">Calories</div><div class="stat-value">${d.cal}<span class="stat-unit"> kcal</span></div><div class="stat-unit">target ${d.ct.cal}</div></div>
+        </div>
+        ${d.carbs>d.ct.carbs?'<div class="insight insight-amber" style="margin-top:8px">Carbs '+(d.carbs-d.ct.carbs)+'g over target today. Main contributor: rice at dinner.</div>':''}
+      </div>`;
+    activeChart = new Chart(document.getElementById('c21'), {
+      type:'doughnut', data:{ labels:['Carbs','Protein','Fat','Fibre'], datasets:[{ data:[d.carbs,d.protein,d.fat,d.fibre], backgroundColor:['#EF9F27cc','#1D9E75cc','#D85A30cc','#639922cc'], borderWidth:0, hoverOffset:4 }] },
+      options:{ responsive:true, maintainAspectRatio:false, cutout:'60%', plugins:{legend:{display:false}} }
+    });
+  }
+},
+
+W24: {
+  widget: 'remission_score', title: 'Remission progress score', subtitle: 'Active improvement phase',
+  voice_triggers: ['Am I reversing my diabetes?', 'What is my remission score?', 'How is my progress?'],
+  data: { score: 58, traj: '+12 pts in 90 days', factors: ['Sleep quality','Carb intake','Exercise consistency'], milestone: 'Score 65 — early remission zone' },
+  render(el, d) {
+    const c = d.score>=70?'var(--teal)':d.score>=50?'var(--amber)':'var(--coral)';
+    el.innerHTML = `
+      <div class="voice-trigger"><span class="icon">🎙</span><span class="text">"Am I reversing my diabetes?" · "What is my remission score?" · "How is my progress?"</span></div>
+      <div class="card">
+        <div class="card-header"><div><div class="card-title">Remission progress score</div><div class="card-sub">Active improvement phase</div></div><span class="pill pill-teal">W-24</span></div>
+        <div style="display:flex;gap:16px;align-items:center;margin-bottom:16px">
+          <div style="text-align:center;min-width:90px">
+            <div style="font-size:56px;font-weight:700;color:${c};line-height:1">${d.score}</div>
+            <div style="font-size:11px;color:var(--text3)">/100</div>
+            <div style="font-size:12px;color:var(--teal);margin-top:4px;font-weight:600">${d.traj}</div>
+          </div>
+          <div style="flex:1">
+            <div style="height:12px;background:var(--bg2);border-radius:6px;overflow:hidden;margin-bottom:8px">
+              <div style="width:${d.score}%;height:100%;background:${c};border-radius:6px"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text3);margin-bottom:12px">
+              <span>0 baseline</span><span>65 early remission</span><span>85+</span>
+            </div>
+            <div style="font-size:12px;color:var(--text3);margin-bottom:5px">Top limiting factors:</div>
+            <div>${d.factors.map(f=>`<span class="pill pill-amber" style="margin:2px 4px 2px 0">${f}</span>`).join('')}</div>
+          </div>
+        </div>
+        <div class="insight insight-teal">Next milestone: ${d.milestone}</div>
+      </div>`;
+  }
+},
+
+W27: {
+  widget: 'complications_risk', title: 'Complications risk dashboard', subtitle: 'Indicative assessment',
+  voice_triggers: ['What are my complication risks?', 'Am I at risk for kidney disease?'],
+  data: { risks: [{n:'Nephropathy',v:28,tr:'stable'},{n:'Retinopathy',v:34,tr:'up'},{n:'Neuropathy',v:42,tr:'stable'},{n:'CVD',v:56,tr:'down'},{n:'Foot ulcer',v:18,tr:'stable'}] },
+  render(el, d) {
+    let rows = d.risks.map(r => {
+      const c = r.v>=60?'var(--red)':r.v>=40?'var(--amber)':'var(--teal)';
+      const pc = r.v>=60?'pill-red':r.v>=40?'pill-amber':'pill-teal';
+      const tr = r.tr==='up'?'↑ rising':r.tr==='down'?'↓ falling':'→ stable';
+      return `<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)">
+        <span style="font-size:13px;color:var(--text);min-width:110px">${r.n}</span>
+        <div class="factor-track" style="flex:1;height:7px"><div class="factor-fill" style="width:${r.v}%;background:${c}"></div></div>
+        <span class="pill ${pc}" style="min-width:42px;text-align:center">${r.v}%</span>
+        <span style="font-size:11px;color:var(--text3);min-width:60px;text-align:right">${tr}</span>
+      </div>`;
+    }).join('');
+    el.innerHTML = `
+      <div class="voice-trigger"><span class="icon">🎙</span><span class="text">"What are my complication risks?" · "Am I at risk for kidney or eye disease?"</span></div>
+      <div class="card">
+        <div class="card-header"><div><div class="card-title">Complications risk</div><div class="card-sub">Current indicative assessment</div></div><span class="pill pill-amber">W-27</span></div>
+        ${rows}
+        <div class="insight insight-amber" style="margin-top:10px">Percentages are indicative estimates only. Always discuss complication screening with your diabetes care team.</div>
+      </div>`;
+  }
+},
+
+W29: {
+  widget: 'clinical_report', title: 'Clinical report card', subtitle: 'Jan–Apr 2026',
+  voice_triggers: ['Generate a report for my doctor', 'What should I tell my GP?'],
+  data: {
+    period: 'Jan–Apr 2026',
+    metrics: { HbA1c: '7.1%', avgGlucose: '6.8 mmol/L', TIR: '68%', HRV: '42 ms', restingHR: '64 bpm', sleep: '6.9 h' },
+    alerts: ['3 nocturnal hypo events (<3.9 mmol/L) in last 30 days', 'BP trending toward target range'],
+    recs: ['Consider metformin reduction if TIR reaches 70%', 'Increase sleep target — current 6.9h below recommended 7.5h']
+  },
+  render(el, d) {
+    const metricLabels = { HbA1c:'Est. HbA1c', avgGlucose:'Avg glucose', TIR:'Time in range', HRV:'HRV', restingHR:'Resting HR', sleep:'Avg sleep' };
+    const metCards = Object.entries(d.metrics).map(([k,v])=>`<div class="stat-card"><div class="stat-label">${metricLabels[k]||k}</div><div style="font-size:17px;font-weight:600;color:var(--text)">${v}</div></div>`).join('');
+    const alerts = d.alerts.map(a=>`<div class="insight insight-amber" style="margin-bottom:5px">${a}</div>`).join('');
+    const recs = d.recs.map(r=>`<div class="insight insight-teal" style="margin-bottom:5px">${r}</div>`).join('');
+    el.innerHTML = `
+      <div class="voice-trigger"><span class="icon">🎙</span><span class="text">"Generate a report for my doctor" · "What should I tell my GP?"</span></div>
+      <div class="card">
+        <div class="card-header"><div><div class="card-title">Clinical report card</div><div class="card-sub">${d.period}</div></div><span class="pill pill-blue">W-29</span></div>
+        <div class="stat-grid" style="margin-bottom:14px">${metCards}</div>
+        ${alerts}
+        <div style="margin:8px 0">${recs}</div>
+        <button class="abtn primary" style="width:100%;margin-top:10px">Export PDF for GP</button>
+      </div>`;
+  }
+},
+
+W30: {
+  widget: 'limiting_factors', title: 'Limiting factors', subtitle: 'What is slowing progress',
+  voice_triggers: ['What is holding back my remission?', 'What should I focus on?'],
+  data: { factors: [
+    {n:'Sleep quality',v:82,s:'Consistent 10:30 PM bedtime could add 8–12 score points'},
+    {n:'Carb intake',v:74,s:'Reducing rice portions by 30% would cut spikes ~1.2 mmol/L'},
+    {n:'Exercise frequency',v:61,s:'2 more 30-min walks per week targets HbA1c −0.3%'},
+    {n:'Stress / HRV',v:48,s:'Stress management could improve HRV baseline 15–20%'}
+  ]},
+  render(el, d) {
+    let items = d.factors.map((f,i) => {
+      const c = f.v>=70?'var(--red)':f.v>=50?'var(--amber)':'var(--teal)';
+      const pc = f.v>=70?'pill-red':f.v>=50?'pill-amber':'pill-teal';
+      return `<div style="margin-bottom:14px">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:5px">
+          <span style="font-size:13px;font-weight:600;color:var(--text)">${i+1}. ${f.n}</span>
+          <span class="pill ${pc}">${f.v}% impact</span>
+        </div>
+        <div class="factor-track" style="margin-bottom:6px"><div class="factor-fill" style="width:${f.v}%;background:${c}"></div></div>
+        <div style="font-size:12px;color:var(--text2);padding:7px 10px;background:var(--bg2);border-radius:var(--radius)">${f.s}</div>
+      </div>`;
+    }).join('');
+    el.innerHTML = `
+      <div class="voice-trigger"><span class="icon">🎙</span><span class="text">"What's holding back my remission?" · "What should I focus on most?"</span></div>
+      <div class="card">
+        <div class="card-header"><div><div class="card-title">Limiting factors</div><div class="card-sub">What is slowing remission most</div></div><span class="pill pill-amber">W-30</span></div>
+        ${items}
+      </div>`;
+  }
+},
+
+W31: {
+  widget: 'appointment_booking', title: 'Book appointment', subtitle: 'Dr. Kavya Sharma · Diabetologist',
+  voice_triggers: ['Book me an appointment with Dr Sharma', 'I need a diabetes review this week'],
+  data: { doc: 'Dr. Kavya Sharma', specialty: 'Diabetology', slots: [{d:'Mon 13 May',t:'9:30 AM'},{d:'Mon 13 May',t:'11:00 AM'},{d:'Wed 15 May',t:'2:30 PM'},{d:'Thu 16 May',t:'10:00 AM'}], notes: 'Bring 90-day CGM summary. HbA1c trending down — discuss medication adjustment.' },
+  render(el, d) {
+    el.innerHTML = `
+      <div class="voice-trigger"><span class="icon">🎙</span><span class="text">"Book me an appointment with Dr Sharma this week"</span></div>
+      <div class="card">
+        <div class="card-header"><div><div class="card-title">Book appointment</div><div class="card-sub">${d.doc} · ${d.specialty}</div></div><span class="pill pill-blue">W-31</span></div>
+        <div style="font-size:12px;color:var(--text3);margin-bottom:8px">Available slots — tap to select:</div>
+        <div id="slts">${d.slots.map((s,i)=>`<button class="slot-btn" id="sl${i}" onclick="pickSl(${i})">${s.d} · ${s.t}</button>`).join('')}</div>
+        <div class="insight insight-teal" style="margin:12px 0">${d.notes}</div>
+        <button class="abtn primary" style="width:100%">Confirm booking</button>
+      </div>`;
+    window.pickSl = (i) => d.slots.forEach((_,j) => document.getElementById('sl'+j).classList.toggle('sel', i===j));
+  }
+},
+
+W32: {
+  widget: 'supply_reorder', title: 'Reorder CGM sensors', subtitle: '14 days of stock remaining',
+  voice_triggers: ['Order more CGM sensors', 'Reorder my supplies'],
+  data: { item: 'Freestyle Libre 3 (14-day)', stock: 2, days: 14, qty: 3, total: 8400, supplier: 'Apollo Pharmacy', delivery: '2–3 business days' },
+  render(el, d) {
+    el.innerHTML = `
+      <div class="voice-trigger"><span class="icon">🎙</span><span class="text">"Order more CGM sensors" · "Reorder my supplies"</span></div>
+      <div class="card">
+        <div class="card-header"><div><div class="card-title">Reorder supplies</div><div class="card-sub">${d.days} days of stock remaining</div></div><span class="pill pill-amber">W-32</span></div>
+        <div class="action-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+            <span style="font-size:14px;font-weight:600">${d.item}</span>
+            <span class="pill pill-amber">${d.stock} in stock</span>
+          </div>
+          <table style="width:100%;font-size:13px">
+            <tr><td style="color:var(--text3);padding:4px 0">Quantity</td><td style="text-align:right;font-weight:600;color:var(--text)">${d.qty} units</td></tr>
+            <tr><td style="color:var(--text3);padding:4px 0">Supplier</td><td style="text-align:right">${d.supplier}</td></tr>
+            <tr><td style="color:var(--text3);padding:4px 0">Delivery</td><td style="text-align:right">${d.delivery}</td></tr>
+            <tr><td style="color:var(--text3);padding:4px 0;font-weight:600">Total</td><td style="text-align:right;font-weight:700;color:var(--text)">₹${d.total.toLocaleString()}</td></tr>
+          </table>
+        </div>
+        <button class="abtn primary" style="width:100%">Confirm order</button>
+      </div>`;
+  }
+},
+
+W33: {
+  widget: 'clinician_alert', title: 'Clinician alert composer', subtitle: 'Draft · moderate severity',
+  voice_triggers: ['Alert my doctor about my glucose', 'Send a message to Dr Sharma about my readings'],
+  data: { severity: 'moderate', subject: 'Nocturnal hypoglycaemia — 3 events in 30 days', summary: '3 events below 3.9 mmol/L between 2–4 AM. Average nadir 3.4 mmol/L. Possible causes: evening meal timing, metformin dosing schedule.', attachment: 'CGM_30day_report.pdf', recipient: 'Dr. Kavya Sharma' },
+  render(el, d) {
+    el.innerHTML = `
+      <div class="voice-trigger"><span class="icon">🎙</span><span class="text">"Alert my doctor about my glucose" · "Send Dr Sharma my nighttime readings"</span></div>
+      <div class="card">
+        <div class="card-header"><div><div class="card-title">Clinician alert</div><div class="card-sub">Draft · ${d.recipient}</div></div><span class="pill pill-red">W-33</span></div>
+        <div class="action-card">
+          <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px">
+            <span class="pill pill-amber">${d.severity} severity</span>
+          </div>
+          <div style="font-size:13px;font-weight:600;margin-bottom:8px">${d.subject}</div>
+          <div style="font-size:12px;color:var(--text2);margin-bottom:10px;line-height:1.6">${d.summary}</div>
+          <div style="font-size:12px;color:var(--blue-d);background:var(--blue-l);padding:6px 10px;border-radius:var(--radius)">Attachment: ${d.attachment}</div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:10px">
+          <button class="abtn" style="flex:1">Edit draft</button>
+          <button class="abtn primary" style="flex:1">Send to ${d.recipient}</button>
+        </div>
+      </div>`;
+  }
+},
+
+W08: {
+  widget: 'resting_hr_trend', title: 'Resting heart rate', subtitle: '30-day trend',
+  voice_triggers: ['What is my resting heart rate?', 'How fit am I getting?'],
+  data: { readings: dc(6,30,68,5,2), baseline: 72, fitnessTarget: 60 },
+  render(el, d) {
+    const ds = dates(30);
+    el.innerHTML = `
+      <div class="voice-trigger"><span class="icon">🎙</span><span class="text">"What is my resting heart rate?" · "Is my fitness improving?"</span></div>
+      <div class="card">
+        <div class="card-header"><div><div class="card-title">Resting heart rate</div><div class="card-sub">30-day trend</div></div><span class="pill pill-coral">W-08</span></div>
+        <div class="stat-grid">
+          <div class="stat-card"><div class="stat-label">Latest</div><div class="stat-value" style="color:var(--coral)">${Math.round(d.readings[29])}<span class="stat-unit"> bpm</span></div></div>
+          <div class="stat-card"><div class="stat-label">30d avg</div><div class="stat-value">${Math.round(d.readings.reduce((a,v)=>a+v,0)/d.readings.length)}<span class="stat-unit"> bpm</span></div></div>
+          <div class="stat-card"><div class="stat-label">Fitness target</div><div class="stat-value" style="color:var(--teal)">${d.fitnessTarget}<span class="stat-unit"> bpm</span></div></div>
+        </div>
+        <div class="chart-wrap" style="height:155px"><canvas id="c08" role="img" aria-label="Resting heart rate 30-day trend">HR trend</canvas></div>
+        <div class="legend-row" style="margin-top:10px">
+          <span class="leg-item"><span class="leg-dot" style="background:var(--coral)"></span>Resting HR</span>
+          <span class="leg-item"><span class="leg-dot" style="background:var(--gray)"></span>Baseline (${d.baseline})</span>
+          <span class="leg-item"><span class="leg-dot" style="background:var(--teal)"></span>Fitness target (${d.fitnessTarget})</span>
+        </div>
+      </div>`;
+    activeChart = new Chart(document.getElementById('c08'), {
+      type: 'line', data: { labels: ds, datasets: [
+        { data: d.readings.map(Math.round), borderColor: '#D85A30', borderWidth: 2, pointRadius: 0, fill: true, backgroundColor: 'rgba(216,90,48,0.08)', tension: 0.3 },
+        { data: ds.map(() => d.baseline), borderColor: '#88878055', borderDash:[4,4], borderWidth:1.5, pointRadius:0, fill:false },
+        { data: ds.map(() => d.fitnessTarget), borderColor: '#1D9E7588', borderDash:[4,4], borderWidth:1.5, pointRadius:0, fill:false }
+      ]},
+      options: { responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{ x:{ticks:{maxTicksLimit:7}}, y:{min:50,max:85,ticks:{callback:v=>v+' bpm'}} } }
+    });
+  }
+},
+
+W11: {
+  widget: 'spo2_overnight', title: 'SpO2 overnight', subtitle: 'Blood oxygen · last night',
+  voice_triggers: ['Did I have oxygen drops last night?', 'How was my SpO2?'],
+  data: { readings: dc(9,240,97.4,0.8,0.3).map(v=>Math.min(100,Math.max(88,v))), desatEvents: 3, minSpO2: 93, avgSpO2: 97.1 },
+  render(el, d) {
+    const hrs = Array.from({length:240},(_,i)=>{const h=22+Math.floor(i/30);return i%30===0?`${h%24}:00`:''});
+    el.innerHTML = `
+      <div class="voice-trigger"><span class="icon">🎙</span><span class="text">"Did I have any oxygen drops last night?" · "How was my SpO2?"</span></div>
+      <div class="card">
+        <div class="card-header"><div><div class="card-title">SpO2 overnight</div><div class="card-sub">Blood oxygen saturation · last night</div></div><span class="pill pill-blue">W-11</span></div>
+        <div class="stat-grid">
+          <div class="stat-card"><div class="stat-label">Average SpO2</div><div class="stat-value">${d.avgSpO2.toFixed(1)}<span class="stat-unit">%</span></div></div>
+          <div class="stat-card"><div class="stat-label">Minimum</div><div class="stat-value" style="color:${d.minSpO2<94?'var(--red)':'var(--teal)'}">${d.minSpO2}<span class="stat-unit">%</span></div></div>
+          <div class="stat-card"><div class="stat-label">Desat events</div><div class="stat-value" style="color:${d.desatEvents>0?'var(--amber)':'var(--teal)'}">${d.desatEvents}</div></div>
+        </div>
+        <div class="chart-wrap" style="height:130px"><canvas id="c11" role="img" aria-label="SpO2 overnight readings">SpO2</canvas></div>
+        <div class="insight ${d.desatEvents>5?'insight-red':d.desatEvents>0?'insight-amber':'insight-teal'}" style="margin-top:10px">${d.desatEvents===0?'No desaturation events detected last night.':d.desatEvents+' desaturation events (SpO2 below 94%). Consider discussing with your doctor if this is recurring.'}</div>
+      </div>`;
+    const sample = d.readings.filter((_,i)=>i%2===0);
+    activeChart = new Chart(document.getElementById('c11'), {
+      type:'line', data:{ labels:sample.map((_,i)=>i%15===0?`${(22+Math.floor(i/15))%24}:00`:''), datasets:[
+        { data:sample.map(v=>Math.round(v*10)/10), borderColor:'#378ADD', borderWidth:1.5, pointRadius:0, fill:true, backgroundColor:'rgba(55,138,221,0.1)', tension:0.2 },
+        { data:sample.map(()=>95), borderColor:'#E24B4A55', borderDash:[4,4], borderWidth:1, pointRadius:0 }
+      ]},
+      options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{ x:{ticks:{maxTicksLimit:8}}, y:{min:86,max:100,ticks:{callback:v=>v+'%'}} } }
+    });
+  }
+},
+
+W12: {
+  widget: 'temperature_trend', title: 'Skin temperature trend', subtitle: '7-day trend',
+  voice_triggers: ['Is my temperature normal?', 'What is my skin temperature been like?'],
+  data: { readings: dc(10,7,36.4,0.3,0.1), baseline: 36.4 },
+  render(el, d) {
+    const days = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+    const latest = Math.round(d.readings[6]*10)/10;
+    const deviation = Math.round((latest - d.baseline)*10)/10;
+    el.innerHTML = `
+      <div class="voice-trigger"><span class="icon">🎙</span><span class="text">"Is my temperature normal?" · "What has my skin temperature been?"</span></div>
+      <div class="card">
+        <div class="card-header"><div><div class="card-title">Skin temperature</div><div class="card-sub">7-day overnight baseline</div></div><span class="pill pill-coral">W-12</span></div>
+        <div class="stat-grid">
+          <div class="stat-card"><div class="stat-label">Latest</div><div class="stat-value">${latest}<span class="stat-unit">°C</span></div></div>
+          <div class="stat-card"><div class="stat-label">Baseline</div><div class="stat-value">${d.baseline}<span class="stat-unit">°C</span></div></div>
+          <div class="stat-card"><div class="stat-label">Deviation</div><div class="stat-value" style="color:${Math.abs(deviation)>0.5?'var(--amber)':'var(--teal)'}">${deviation>0?'+':''}${deviation}<span class="stat-unit">°C</span></div></div>
+        </div>
+        <div class="chart-wrap" style="height:140px"><canvas id="c12" role="img" aria-label="Skin temperature 7-day trend">Temperature</canvas></div>
+        <div class="insight insight-teal" style="margin-top:10px">Skin temperature within normal range. Sustained elevation >0.5°C may indicate illness or inflammation.</div>
+      </div>`;
+    activeChart = new Chart(document.getElementById('c12'), {
+      type:'line', data:{ labels:days, datasets:[
+        { data:d.readings.map(v=>Math.round(v*10)/10), borderColor:'#D85A30', borderWidth:2, pointRadius:5, pointStyle:'circle', tension:0.4, fill:false },
+        { data:days.map(()=>d.baseline), borderColor:'#88878077', borderDash:[4,4], borderWidth:1.5, pointRadius:0 }
+      ]},
+      options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{ y:{min:35.5,max:37.5,ticks:{callback:v=>v.toFixed(1)+'°'}} } }
+    });
+  }
+},
+
+W15: {
+  widget: 'sleep_trend', title: 'Sleep trend 7/30d', subtitle: 'Sleep stage breakdown',
+  voice_triggers: ['Am I sleeping better?', 'Show me my sleep trend', 'How has my sleep been this week?'],
+  data: { total: dc(13,7,7.1,0.8,0.2), deep: dc(14,7,1.3,0.3,0.1), rem: dc(15,7,1.6,0.4,0.1), targets: { total:7.5, deep:1.5, rem:1.8 } },
+  render(el, d) {
+    const days = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+    const avgTotal = Math.round(d.total.reduce((a,v)=>a+v,0)/7*10)/10;
+    el.innerHTML = `
+      <div class="voice-trigger"><span class="icon">🎙</span><span class="text">"Am I sleeping better?" · "Show my sleep trend this week"</span></div>
+      <div class="card">
+        <div class="card-header"><div><div class="card-title">Sleep trend</div><div class="card-sub">Last 7 days · stage breakdown</div></div><span class="pill pill-purple">W-15</span></div>
+        <div class="stat-grid">
+          <div class="stat-card"><div class="stat-label">7d avg sleep</div><div class="stat-value" style="color:${avgTotal>=d.targets.total?'var(--teal)':'var(--amber)'}">${avgTotal}<span class="stat-unit">h</span></div></div>
+          <div class="stat-card"><div class="stat-label">Target</div><div class="stat-value">${d.targets.total}<span class="stat-unit">h</span></div></div>
+          <div class="stat-card"><div class="stat-label">Avg deep</div><div class="stat-value">${Math.round(d.deep.reduce((a,v)=>a+v,0)/7*10)/10}<span class="stat-unit">h</span></div></div>
+        </div>
+        <div class="chart-wrap" style="height:160px"><canvas id="c15" role="img" aria-label="Sleep stage trend stacked bar chart">Sleep trend</canvas></div>
+        <div class="legend-row" style="margin-top:10px">
+          <span class="leg-item"><span class="leg-dot" style="background:var(--purple)"></span>Deep</span>
+          <span class="leg-item"><span class="leg-dot" style="background:var(--teal)"></span>REM</span>
+          <span class="leg-item"><span class="leg-dot" style="background:rgba(55,138,221,0.6)"></span>Light</span>
+        </div>
+      </div>`;
+    activeChart = new Chart(document.getElementById('c15'), {
+      type:'bar', data:{ labels:days, datasets:[
+        { data:d.deep.map(v=>Math.round(v*10)/10), backgroundColor:'#7F77DDcc', label:'Deep', borderRadius:3 },
+        { data:d.rem.map(v=>Math.round(v*10)/10), backgroundColor:'#1D9E75cc', label:'REM', borderRadius:3 },
+        { data:d.total.map((t,i)=>Math.round(Math.max(0,t-d.deep[i]-d.rem[i])*10)/10), backgroundColor:'rgba(55,138,221,0.55)', label:'Light', borderRadius:3 }
+      ]},
+      options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{ x:{stacked:true}, y:{stacked:true,ticks:{callback:v=>v+'h'}} } }
+    });
+  }
+},
+
+W16: {
+  widget: 'activity_glucose_overlay', title: 'Activity impact on glucose', subtitle: 'Today — exercise periods',
+  voice_triggers: ['Does walking lower my sugar?', 'Show me how exercise affects my glucose'],
+  data: { glucose: dc(16,48,6.8,1.2,0.3), activityPeriods: [{start:12,end:18,label:'Morning walk'},{start:36,end:40,label:'Evening run'}], avgEffect: -1.4 },
+  render(el, d) {
+    el.innerHTML = `
+      <div class="voice-trigger"><span class="icon">🎙</span><span class="text">"Does walking lower my sugar?" · "Show how exercise affects my glucose"</span></div>
+      <div class="card">
+        <div class="card-header"><div><div class="card-title">Activity impact on glucose</div><div class="card-sub">Today · exercise periods highlighted</div></div><span class="pill pill-teal">W-16</span></div>
+        <div class="stat-grid">
+          <div class="stat-card"><div class="stat-label">Avg glucose drop</div><div class="stat-value" style="color:var(--teal)">${d.avgEffect.toFixed(1)}<span class="stat-unit"> mmol/L</span></div></div>
+          <div class="stat-card"><div class="stat-label">Exercise sessions</div><div class="stat-value">${d.activityPeriods.length}</div></div>
+        </div>
+        <div class="chart-wrap" style="height:160px"><canvas id="c16" role="img" aria-label="Glucose with activity overlay">Activity overlay</canvas></div>
+        <div class="insight insight-teal" style="margin-top:10px">Exercise consistently lowers glucose by ~${Math.abs(d.avgEffect).toFixed(1)} mmol/L on average. Post-exercise effect peaks 30–60 min after activity.</div>
+      </div>`;
+    const pts = d.glucose.map((v,i) => ({ x: i*0.5, y: Math.round(v*10)/10 }));
+    const bgAnnotations = d.activityPeriods.map(p => ({
+      type:'box', xMin:p.start*0.5, xMax:p.end*0.5, backgroundColor:'rgba(29,158,117,0.12)', borderColor:'rgba(29,158,117,0.3)', borderWidth:1
+    }));
+    activeChart = new Chart(document.getElementById('c16'), {
+      type:'line', data:{ datasets:[
+        { data:pts, borderColor:'#1D9E75', borderWidth:2, pointRadius:0, fill:true, backgroundColor:'rgba(29,158,117,0.07)', tension:0.3 }
+      ]},
+      options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{ x:{type:'linear',min:0,max:24,ticks:{callback:v=>v%6===0?v+':00':'',autoSkip:false}}, y:{min:3,max:11,ticks:{callback:v=>v.toFixed(1)}} } }
+    });
+  }
+},
+
+W18: {
+  widget: 'recovery_score', title: 'Workout recovery score', subtitle: 'Readiness for today',
+  voice_triggers: ['Am I recovered enough to exercise?', 'What is my recovery score?', 'Should I work out today?'],
+  data: { score: 71, HRV: 42, restingHR: 64, sleepScore: 74, recommendation: 'Ready for moderate exercise. Avoid high-intensity today.', level: 'moderate' },
+  render(el, d) {
+    const c = d.score>=70?'var(--teal)':d.score>=50?'var(--amber)':'var(--red)';
+    const pc = d.score>=70?'pill-teal':d.score>=50?'pill-amber':'pill-red';
+    const lvlColors = { high:'var(--teal)', moderate:'var(--amber)', low:'var(--red)' };
+    el.innerHTML = `
+      <div class="voice-trigger"><span class="icon">🎙</span><span class="text">"Am I recovered enough to exercise?" · "Should I work out today?"</span></div>
+      <div class="card">
+        <div class="card-header"><div><div class="card-title">Workout recovery</div><div class="card-sub">Today's readiness score</div></div><span class="pill ${pc}">W-18</span></div>
+        <div style="display:flex;gap:16px;align-items:center;margin-bottom:16px">
+          <div style="text-align:center;min-width:88px">
+            <div style="font-size:54px;font-weight:700;color:${c};line-height:1">${d.score}</div>
+            <div style="font-size:11px;color:var(--text3)">/100 ready</div>
+          </div>
+          <div style="flex:1">
+            <div class="factor-row"><span class="factor-label">HRV</span><div class="factor-track"><div class="factor-fill" style="width:${Math.min(100,d.HRV/60*100).toFixed(0)}%;background:var(--teal)"></div></div><span class="ctrl-val">${d.HRV} ms</span></div>
+            <div class="factor-row"><span class="factor-label">Resting HR</span><div class="factor-track"><div class="factor-fill" style="width:${Math.min(100,(90-d.restingHR)/40*100).toFixed(0)}%;background:var(--blue)"></div></div><span class="ctrl-val">${d.restingHR} bpm</span></div>
+            <div class="factor-row"><span class="factor-label">Sleep score</span><div class="factor-track"><div class="factor-fill" style="width:${d.sleepScore}%;background:var(--purple)"></div></div><span class="ctrl-val">${d.sleepScore}</span></div>
+          </div>
+        </div>
+        <div class="insight ${d.score>=70?'insight-teal':d.score>=50?'insight-amber':'insight-red'}">${d.recommendation}</div>
+      </div>`;
+  }
+},
+
+W19: {
+  widget: 'exercise_log', title: 'Exercise log timeline', subtitle: 'Last 7 days',
+  voice_triggers: ['What workouts have I done this week?', 'Show my exercise log'],
+  data: { workouts: [
+    { type:'Walk', date:'Today', duration:35, intensity:'low', glucoseEffect:-1.1, steps:4200 },
+    { type:'Cycle', date:'Yesterday', duration:45, intensity:'moderate', glucoseEffect:-2.3, steps:0 },
+    { type:'Yoga', date:'2 days ago', duration:60, intensity:'low', glucoseEffect:-0.6, steps:0 },
+    { type:'Run', date:'4 days ago', duration:30, intensity:'high', glucoseEffect:-3.1, steps:3800 },
+    { type:'Walk', date:'5 days ago', duration:25, intensity:'low', glucoseEffect:-0.9, steps:3100 }
+  ]},
+  render(el, d) {
+    const intColors = { low:'var(--teal)', moderate:'var(--amber)', high:'var(--coral)' };
+    const intPills = { low:'pill-teal', moderate:'pill-amber', high:'pill-coral' };
+    const items = d.workouts.map(w => `
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background:${intColors[w.intensity]}"></div>
+        <div style="flex:1">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span style="font-size:13px;font-weight:600;color:var(--text)">${w.type} · ${w.duration} min</span>
+            <span class="pill ${intPills[w.intensity]}">${w.intensity}</span>
+          </div>
+          <div style="font-size:12px;color:var(--text3);margin-top:2px">${w.date} · Glucose: <span style="color:var(--teal);font-weight:600">${w.glucoseEffect.toFixed(1)} mmol/L</span></div>
+        </div>
+      </div>`).join('');
+    el.innerHTML = `
+      <div class="voice-trigger"><span class="icon">🎙</span><span class="text">"What workouts have I done this week?" · "Show my exercise log"</span></div>
+      <div class="card">
+        <div class="card-header"><div><div class="card-title">Exercise log</div><div class="card-sub">Last 7 days · ${d.workouts.length} sessions</div></div><span class="pill pill-teal">W-19</span></div>
+        ${items}
+      </div>`;
+  }
+},
+
+W22: {
+  widget: 'carb_trend', title: 'Carb intake trend', subtitle: 'Last 7 days',
+  voice_triggers: ['Am I reducing carbs?', 'How are my carbs this week?', 'Show my carbohydrate trend'],
+  data: { dailyCarbs: dc(17,7,148,20,8).map(Math.round), target: 130 },
+  render(el, d) {
+    const days = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+    const over = d.dailyCarbs.filter(v=>v>d.target).length;
+    el.innerHTML = `
+      <div class="voice-trigger"><span class="icon">🎙</span><span class="text">"Am I reducing carbs?" · "How are my carbs this week?"</span></div>
+      <div class="card">
+        <div class="card-header"><div><div class="card-title">Carb intake trend</div><div class="card-sub">Last 7 days · target ${d.target}g/day</div></div><span class="pill pill-amber">W-22</span></div>
+        <div class="stat-grid">
+          <div class="stat-card"><div class="stat-label">7d average</div><div class="stat-value" style="color:${Math.round(d.dailyCarbs.reduce((a,v)=>a+v,0)/7)>d.target?'var(--red)':'var(--teal)'}">${Math.round(d.dailyCarbs.reduce((a,v)=>a+v,0)/7)}<span class="stat-unit">g</span></div></div>
+          <div class="stat-card"><div class="stat-label">Over target</div><div class="stat-value" style="color:${over>3?'var(--red)':'var(--amber)'}">${over}<span class="stat-unit"> days</span></div></div>
+          <div class="stat-card"><div class="stat-label">Target</div><div class="stat-value">${d.target}<span class="stat-unit">g</span></div></div>
+        </div>
+        <div class="chart-wrap" style="height:150px"><canvas id="c22" role="img" aria-label="Daily carb intake trend">Carb trend</canvas></div>
+      </div>`;
+    activeChart = new Chart(document.getElementById('c22'), {
+      type:'bar', data:{ labels:days, datasets:[
+        { data:d.dailyCarbs, backgroundColor:d.dailyCarbs.map(v=>v>d.target?'#D85A30cc':'#1D9E75cc'), borderRadius:5 },
+        { data:days.map(()=>d.target), type:'line', borderColor:'#EF9F27', borderDash:[5,5], borderWidth:2, pointRadius:0, fill:false }
+      ]},
+      options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{ y:{ticks:{callback:v=>v+'g'}} } }
+    });
+  }
+},
+
+W23: {
+  widget: 'food_glucose_heatmap', title: 'Food–glucose impact matrix', subtitle: 'Last 30 days',
+  voice_triggers: ['Show me my worst meals', 'What food pattern is worst for my glucose?'],
+  data: { categories: ['White rice','Bread/roti','Fruit','Legumes','Dairy','Vegetables','Processed snacks'], avgSpike:[3.8,3.1,2.9,1.4,1.2,0.8,4.2], frequency:[8,5,9,12,6,14,4] },
+  render(el, d) {
+    const maxSpike = Math.max(...d.avgSpike);
+    const rows = d.categories.map((cat,i) => {
+      const s = d.avgSpike[i], f = d.frequency[i];
+      const c = s>3?'var(--red)':s>2?'var(--amber)':'var(--teal)';
+      const pc = s>3?'pill-red':s>2?'pill-amber':'pill-teal';
+      return `<div style="display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--border)">
+        <span style="min-width:130px;font-size:13px;color:var(--text)">${cat}</span>
+        <div class="factor-track" style="flex:1"><div class="factor-fill" style="width:${(s/maxSpike*100).toFixed(0)}%;background:${c}"></div></div>
+        <span class="pill ${pc}" style="min-width:52px;text-align:center">+${s.toFixed(1)}</span>
+        <span style="font-size:11px;color:var(--text3);min-width:44px;text-align:right">${f}×/mo</span>
+      </div>`;
+    }).join('');
+    el.innerHTML = `
+      <div class="voice-trigger"><span class="icon">🎙</span><span class="text">"Show me my worst meals" · "Which food category spikes me most?"</span></div>
+      <div class="card">
+        <div class="card-header"><div><div class="card-title">Food–glucose matrix</div><div class="card-sub">Avg spike by category · last 30 days</div></div><span class="pill pill-amber">W-23</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text3);margin-bottom:8px;padding:0 2px">
+          <span>Food category</span><span style="margin-right:88px">Avg spike (mmol/L)</span>
+        </div>
+        ${rows}
+        <div class="insight insight-amber" style="margin-top:10px">Processed snacks and white rice are your highest glycaemic risk categories. Consider substituting with lower-GI alternatives.</div>
+      </div>`;
+  }
+},
+
+W25: {
+  widget: 'hba1c_trend', title: 'Estimated HbA1c trend', subtitle: 'CGM-derived estimate + lab values',
+  voice_triggers: ['What is my HbA1c likely to be?', 'Is my HbA1c improving?', 'Show my estimated HbA1c'],
+  data: { estimated: dc(18,6,7.4,0.3,0.1).reverse(), labValues:[{month:1,value:7.8},{month:4,value:7.3}], months:['Nov','Dec','Jan','Feb','Mar','Apr'], remissionTarget: 6.5 },
+  render(el, d) {
+    const latest = Math.round(d.estimated[5]*10)/10;
+    el.innerHTML = `
+      <div class="voice-trigger"><span class="icon">🎙</span><span class="text">"What is my HbA1c likely to be?" · "Is my HbA1c improving?"</span></div>
+      <div class="card">
+        <div class="card-header"><div><div class="card-title">Estimated HbA1c</div><div class="card-sub">CGM-derived estimate · 6-month view</div></div><span class="pill pill-purple">W-25</span></div>
+        <div class="stat-grid">
+          <div class="stat-card"><div class="stat-label">Current estimate</div><div class="stat-value" style="color:${latest<7?'var(--teal)':'var(--amber)'}">${latest}<span class="stat-unit">%</span></div></div>
+          <div class="stat-card"><div class="stat-label">Last lab value</div><div class="stat-value">7.3<span class="stat-unit">%</span></div></div>
+          <div class="stat-card"><div class="stat-label">Remission target</div><div class="stat-value" style="color:var(--teal)">${d.remissionTarget}<span class="stat-unit">%</span></div></div>
+        </div>
+        <div class="chart-wrap" style="height:155px"><canvas id="c25" role="img" aria-label="HbA1c trend with lab values">HbA1c</canvas></div>
+        <div class="legend-row" style="margin-top:10px">
+          <span class="leg-item"><span class="leg-dot" style="background:var(--purple)"></span>CGM estimate</span>
+          <span class="leg-item"><span class="leg-dot" style="background:var(--coral)"></span>Lab confirmed ◆</span>
+          <span class="leg-item"><span class="leg-dot" style="background:var(--teal)"></span>Remission target (6.5%)</span>
+        </div>
+      </div>`;
+    activeChart = new Chart(document.getElementById('c25'), {
+      type:'line', data:{ labels:d.months, datasets:[
+        { data:d.estimated.map(v=>Math.round(v*10)/10), borderColor:'#7F77DD', borderWidth:2, pointRadius:0, fill:true, backgroundColor:'rgba(127,119,221,0.1)', tension:0.4 },
+        { data:d.months.map((_,i)=>{const lv=d.labValues.find(l=>l.month-1===i);return lv?Math.round(lv.value*10)/10:null;}), borderColor:'#D85A30', borderWidth:0, pointRadius:8, pointStyle:'rectRot', fill:false, spanGaps:false },
+        { data:d.months.map(()=>d.remissionTarget), borderColor:'#1D9E7888', borderDash:[4,4], borderWidth:1.5, pointRadius:0, fill:false }
+      ]},
+      options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{ y:{min:5.5,max:9,ticks:{callback:v=>v.toFixed(1)+'%'}} } }
+    });
+  }
+},
+
+W26: {
+  widget: 'medical_timeline', title: 'Medical history timeline', subtitle: 'Full journey from diagnosis',
+  voice_triggers: ['Show me my diabetes journey', 'What has changed since my diagnosis?'],
+  data: { events:[
+    { date:'Jan 2022', type:'diagnosis', label:'T2D diagnosed — HbA1c 9.2%', sev:'high' },
+    { date:'Mar 2022', type:'medication', label:'Metformin 500mg started', sev:'neutral' },
+    { date:'Aug 2022', type:'lab', label:'HbA1c 8.1% — slight improvement', sev:'medium' },
+    { date:'Feb 2023', type:'lifestyle', label:'Low-carb diet started', sev:'positive' },
+    { date:'Jul 2023', type:'lab', label:'HbA1c 7.4% — significant drop', sev:'positive' },
+    { date:'Jan 2024', type:'device', label:'CGM monitoring started', sev:'neutral' },
+    { date:'Sep 2024', type:'lab', label:'HbA1c 7.1%', sev:'positive' },
+    { date:'Jan 2025', type:'lifestyle', label:'Exercise programme added', sev:'positive' },
+    { date:'Apr 2026', type:'lab', label:'HbA1c 7.0% — approaching target', sev:'positive' }
+  ]},
+  render(el, d) {
+    const sevColors = { high:'var(--red)', medium:'var(--amber)', positive:'var(--teal)', neutral:'var(--gray)' };
+    const sevPills = { high:'pill-red', medium:'pill-amber', positive:'pill-teal', neutral:'' };
+    const typeIcons = { diagnosis:'⚠', medication:'💊', lab:'🧪', lifestyle:'🏃', device:'📡' };
+    const items = d.events.map(e => `
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background:${sevColors[e.sev]}"></div>
+        <div style="flex:1">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+            <span style="font-size:13px;color:var(--text)">${typeIcons[e.type]} ${e.label}</span>
+          </div>
+          <div style="font-size:11px;color:var(--text3);margin-top:2px">${e.date}</div>
+        </div>
+      </div>`).join('');
+    el.innerHTML = `
+      <div class="voice-trigger"><span class="icon">🎙</span><span class="text">"Show me my diabetes journey" · "What has changed since my diagnosis?"</span></div>
+      <div class="card">
+        <div class="card-header"><div><div class="card-title">Medical history timeline</div><div class="card-sub">From diagnosis to now</div></div><span class="pill pill-blue">W-26</span></div>
+        ${items}
+        <div class="insight insight-teal" style="margin-top:10px">HbA1c reduced from 9.2% to 7.0% since diagnosis — a 2.2 point improvement over 4 years of sustained lifestyle change.</div>
+      </div>`;
+  }
+},
+
+W28: {
+  widget: 'medication_response', title: 'Medication response', subtitle: 'Before vs after comparison',
+  voice_triggers: ['Is my medication working?', 'How much has Metformin helped?'],
+  data: { before: dc(19,14,8.2,0.8,0.3), after: dc(20,14,6.9,0.7,0.3), effectSize: -1.3, significance: 'p < 0.01', medication: 'Metformin 1000mg', startDate: 'Mar 2022' },
+  render(el, d) {
+    const labels = Array.from({length:14},(_,i)=>`Day ${i+1}`);
+    el.innerHTML = `
+      <div class="voice-trigger"><span class="icon">🎙</span><span class="text">"Is my medication working?" · "How much has Metformin helped?"</span></div>
+      <div class="card">
+        <div class="card-header"><div><div class="card-title">Medication response</div><div class="card-sub">${d.medication} · started ${d.startDate}</div></div><span class="pill pill-teal">W-28</span></div>
+        <div class="stat-grid">
+          <div class="stat-card"><div class="stat-label">Avg glucose effect</div><div class="stat-value" style="color:var(--teal)">${d.effectSize.toFixed(1)}<span class="stat-unit"> mmol/L</span></div></div>
+          <div class="stat-card"><div class="stat-label">Statistical sig.</div><div class="stat-value" style="font-size:15px;color:var(--teal)">${d.significance}</div></div>
+        </div>
+        <div class="chart-wrap" style="height:155px"><canvas id="c28" role="img" aria-label="Glucose before and after medication">Medication response</canvas></div>
+        <div class="legend-row" style="margin-top:10px">
+          <span class="leg-item"><span class="leg-dot" style="background:var(--coral)"></span>Before medication (avg 8.2)</span>
+          <span class="leg-item"><span class="leg-dot" style="background:var(--teal)"></span>After medication (avg 6.9)</span>
+        </div>
+        <div class="insight insight-teal" style="margin-top:10px">Metformin produces a statistically significant 1.3 mmol/L reduction in average glucose. Medication response is as expected.</div>
+      </div>`;
+    activeChart = new Chart(document.getElementById('c28'), {
+      type:'line', data:{ labels, datasets:[
+        { data:d.before.map(v=>Math.round(v*10)/10), borderColor:'#D85A30', borderWidth:2, pointRadius:0, fill:false, borderDash:[5,5], tension:0.3, label:'Before' },
+        { data:d.after.map(v=>Math.round(v*10)/10), borderColor:'#1D9E75', borderWidth:2, pointRadius:0, fill:true, backgroundColor:'rgba(29,158,117,0.08)', tension:0.3, label:'After' }
+      ]},
+      options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{ x:{ticks:{maxTicksLimit:7}}, y:{min:4,max:11,ticks:{callback:v=>v.toFixed(1)}} } }
+    });
+  }
+},
+
+W34: {
+  widget: 'medication_reminder', title: 'Medication reminders', subtitle: 'Schedule and adherence',
+  voice_triggers: ['Set a reminder for my Metformin', 'Remind me to take my medication', 'How is my medication adherence?'],
+  data: { medications:[
+    { name:'Metformin 500mg', time:'8:00 AM', withMeal:true, adherence:88, streak:6 },
+    { name:'Metformin 500mg', time:'8:00 PM', withMeal:true, adherence:76, streak:3 }
+  ]},
+  render(el, d) {
+    const items = d.medications.map((m,i) => `
+      <div class="action-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+          <div>
+            <div style="font-size:13px;font-weight:600;color:var(--text)">${m.name}</div>
+            <div style="font-size:12px;color:var(--text3)">${m.time}${m.withMeal?' · with meal':''} · ${m.streak}-day streak</div>
+          </div>
+          <span class="pill ${m.adherence>=80?'pill-teal':'pill-amber'}">${m.adherence}%</span>
+        </div>
+        <div class="factor-row" style="margin-bottom:0">
+          <span class="factor-label">Adherence</span>
+          <div class="factor-track"><div class="factor-fill" style="width:${m.adherence}%;background:${m.adherence>=80?'var(--teal)':'var(--amber)'}"></div></div>
+          <span class="ctrl-val">${m.adherence}%</span>
+        </div>
+      </div>`).join('');
+    el.innerHTML = `
+      <div class="voice-trigger"><span class="icon">🎙</span><span class="text">"Remind me to take my Metformin" · "How is my medication adherence?"</span></div>
+      <div class="card">
+        <div class="card-header"><div><div class="card-title">Medication reminders</div><div class="card-sub">Current schedule and adherence</div></div><span class="pill pill-blue">W-34</span></div>
+        ${items}
+        <div class="insight insight-amber" style="margin-top:10px">Evening dose adherence (76%) is below the recommended 80% threshold. Consider linking this reminder to an existing evening habit.</div>
+        <button class="abtn primary" style="width:100%;margin-top:10px">Set / update reminder</button>
+      </div>`;
+  }
+},
+
+W35: {
+  widget: 'goal_editor', title: 'Goal setting', subtitle: 'Update personal targets',
+  voice_triggers: ['Set a new step goal', 'Update my glucose target', 'Change my sleep goal'],
+  data: { goals:[
+    { name:'Daily steps', current:7840, target:10000, unit:'steps', pct:78 },
+    { name:'Fasting glucose', current:6.8, target:5.6, unit:'mmol/L', pct:62, lowerIsBetter:true },
+    { name:'Time in range', current:68, target:70, unit:'%', pct:97 },
+    { name:'Sleep', current:6.9, target:7.5, unit:'hours', pct:92 },
+    { name:'Active minutes', current:42, target:30, unit:'min/day', pct:100 }
+  ]},
+  render(el, d) {
+    const rows = d.goals.map(g => {
+      const over = g.pct >= 100;
+      const c = over?'var(--teal)':g.pct>=70?'var(--amber)':'var(--coral)';
+      return `<div style="margin-bottom:12px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+          <span style="font-size:13px;font-weight:600;color:var(--text)">${g.name}</span>
+          <span style="font-size:12px;color:var(--text3)">${g.current} / ${g.target} ${g.unit}</span>
+        </div>
+        <div class="factor-track"><div class="factor-fill" style="width:${Math.min(100,g.pct)}%;background:${c}"></div></div>
+        <div style="font-size:11px;color:var(--text3);margin-top:3px">${over?'✓ Target reached':g.pct+'% of target'}</div>
+      </div>`;
+    }).join('');
+    el.innerHTML = `
+      <div class="voice-trigger"><span class="icon">🎙</span><span class="text">"Set a new step goal" · "Update my glucose target" · "Change my sleep goal"</span></div>
+      <div class="card">
+        <div class="card-header"><div><div class="card-title">Goal editor</div><div class="card-sub">Current targets and progress</div></div><span class="pill pill-blue">W-35</span></div>
+        ${rows}
+        <button class="abtn primary" style="width:100%;margin-top:12px">Update a goal</button>
+      </div>`;
+  }
+},
+
+};
+
+/* ── W-01 chart builder (needs separate function for interactivity) ── */
+function buildW01(d, mult) {
+  const pts = d.readings.map((v, i) => {
+    const me = d.meals.reduce((a, m) => {
+      const dt = i - m.i;
+      return dt >= 0 && dt < 10 ? a + (3 * mult * Math.exp(-dt * 0.4)) : a;
+    }, 0);
+    return { x: i * 0.5, y: Math.round((v + me) * 10) / 10 };
+  });
+  const c = document.getElementById('c01');
+  if (!c) return;
+  activeChart = new Chart(c, {
+    type: 'line',
+    data: { datasets: [
+      { data: pts, borderColor: '#1D9E75', borderWidth: 2, pointRadius: 0, fill: false, tension: 0.3 },
+      { data: [{x:0,y:10},{x:24,y:10}], borderColor: '#E24B4A66', borderWidth: 1, borderDash:[4,4], pointRadius:0, fill:false },
+      { data: [{x:0,y:3.9},{x:24,y:3.9}], borderColor: '#378ADD66', borderWidth: 1, borderDash:[4,4], pointRadius:0, fill:false }
+    ]},
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
+      scales: { x: { type:'linear', min:0, max:24, ticks:{ callback:v=>v%6===0?v+':00':'', autoSkip:false }}, y: { min:2.5, max:13, ticks:{ callback:v=>v.toFixed(1) } } } }
+  });
+}
+
+/* Init */
+go('W01');
+sendHarnessMessage({
+  type: 'voicegluco.harness.ready',
+  widgetCount: Object.keys(WIDGETS).length,
+  currentWidget: 'glucose_timeline'
+});
+</script>
+</body>
+</html>

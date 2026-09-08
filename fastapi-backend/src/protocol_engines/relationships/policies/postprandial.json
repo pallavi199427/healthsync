@@ -1,0 +1,8 @@
+{
+  "pre_window_min": 30,
+  "post_window_min": 180,
+  "return_band": {
+    "low": -5,
+    "high": 10
+  }
+}

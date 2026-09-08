@@ -1,0 +1,129 @@
+/* ── Dashboard stats strip ── */
+.ds-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.ds-card {
+  background: var(--r365-bg-surface);
+  border: 1px solid var(--r365-border);
+  border-radius: 10px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: box-shadow 0.15s, transform 0.12s;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  border-left-width: 3px;
+  border-left-style: solid;
+}
+
+.ds-card:hover {
+  box-shadow: 0 4px 16px rgba(0,0,0,0.10);
+  transform: translateY(-2px);
+}
+
+.ds-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ds-card-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ds-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ds-value {
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.5px;
+}
+
+.ds-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--r365-fg-4);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Urgent */
+.ds-urgent { border-left-color: var(--r365-critical); }
+.ds-urgent .ds-card-icon { background: var(--r365-critical-soft); color: var(--r365-critical); }
+.ds-urgent .ds-value     { color: var(--r365-critical); }
+
+/* Appointments */
+.ds-appt { border-left-color: var(--r365-info); }
+.ds-appt .ds-card-icon { background: var(--r365-info-soft); color: var(--r365-info); }
+.ds-appt .ds-value     { color: var(--r365-info); }
+
+/* Needs review */
+.ds-review { border-left-color: var(--r365-warning); }
+.ds-review .ds-card-icon { background: var(--r365-warning-soft); color: var(--r365-warning); }
+.ds-review .ds-value     { color: var(--r365-warning); }
+
+/* Medication */
+.ds-med { border-left-color: var(--r365-violet); }
+.ds-med .ds-card-icon { background: var(--r365-violet-soft); color: var(--r365-violet); }
+.ds-med .ds-value     { color: var(--r365-violet); }
+
+/* Reversal */
+.ds-reversal { border-left-color: var(--r365-brand); }
+.ds-reversal .ds-card-icon { background: var(--r365-brand-soft); color: var(--r365-brand); }
+.ds-reversal .ds-value     { color: var(--r365-brand); }
+
+/* Stable */
+.ds-stable { border-left-color: var(--r365-success); }
+.ds-stable .ds-card-icon { background: var(--r365-success-soft); color: var(--r365-success); }
+.ds-stable .ds-value     { color: var(--r365-success); }
+
+/* Total */
+.ds-total { border-left-color: var(--r365-fg-3); }
+.ds-total .ds-card-icon { background: var(--r365-bg-app); color: var(--r365-fg-2); }
+.ds-total .ds-value     { color: var(--r365-fg-1); }
+
+/* Active / focused state for clickable cards */
+.ds-card:active {
+  transform: translateY(0);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+
+/* Responsive: collapse to 4 col then 2 col */
+@media (max-width: 1200px) {
+  .ds-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  .ds-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .ds-card {
+    padding: 12px 14px;
+  }
+
+  .ds-value { font-size: 22px; }
+}

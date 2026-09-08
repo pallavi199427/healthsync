@@ -1,0 +1,21 @@
+{
+  "$id": "curve.fatpct_to_hba1c_delta.schema.json",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "required": [
+      "delta_bodyfat_pct",
+      "delta_hba1c_pct"
+    ],
+    "properties": {
+      "delta_bodyfat_pct": {
+        "type": "number"
+      },
+      "delta_hba1c_pct": {
+        "type": "number"
+      }
+    },
+    "additionalProperties": false
+  }
+}

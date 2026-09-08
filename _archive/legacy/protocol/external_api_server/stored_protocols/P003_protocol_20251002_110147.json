@@ -1,0 +1,282 @@
+{
+  "activityPlan": {
+    "dailySchedule": [
+      {
+        "exampleRoutines": [
+          {
+            "description": "Gentle stretching and joint mobility",
+            "details": {
+              "calories": 120,
+              "duration": "15 minutes"
+            },
+            "emoji": "🧘",
+            "name": "Morning Mobility Flow"
+          },
+          {
+            "description": "Basic yoga poses and breathing exercises",
+            "details": {
+              "calories": 140,
+              "duration": "20 minutes"
+            },
+            "emoji": "🌅",
+            "name": "Sunrise Yoga"
+          }
+        ],
+        "status": "completed",
+        "targets": {
+          "caloriesBurn": "100-150",
+          "duration": "15-20 minutes",
+          "intensity": "Light"
+        },
+        "timeSlot": "morning",
+        "timeWindow": "7:00 AM - 9:00 AM"
+      },
+      {
+        "exampleRoutines": [
+          {
+            "description": "Bodyweight exercises in circuit format",
+            "details": {
+              "calories": 250,
+              "duration": "40 minutes"
+            },
+            "emoji": "💪",
+            "name": "Full Body Strength Circuit"
+          },
+          {
+            "description": "Mixed pace walking routine",
+            "details": {
+              "calories": 200,
+              "duration": "30 minutes"
+            },
+            "emoji": "🚶",
+            "name": "Brisk Walking Intervals"
+          },
+          {
+            "description": "Moderate pace swimming for endurance",
+            "details": {
+              "calories": 280,
+              "duration": "35 minutes"
+            },
+            "emoji": "🏊",
+            "name": "Swimming Laps"
+          }
+        ],
+        "status": "current",
+        "targets": {
+          "caloriesBurn": "200-300",
+          "duration": "30-45 minutes",
+          "intensity": "Moderate"
+        },
+        "timeSlot": "midday",
+        "timeWindow": "12:00 PM - 3:00 PM"
+      }
+    ]
+  },
+  "macroTargets": {
+    "carb_g": 50,
+    "carb_pct": 9.1,
+    "deficit_kcal": -300,
+    "fat_g": 162.1,
+    "fat_pct": 66.2,
+    "insulin_resistance_level": "high",
+    "program_intensity": "intensive",
+    "protein_g": 136,
+    "protein_pct": 24.7,
+    "tdee": 2503,
+    "total_calories": 2203,
+    "validation": {
+      "deficit_safe": true,
+      "min_fat_applied": false,
+      "total_check": 2203
+    }
+  },
+  "mealPlan": {
+    "dailySchedule": [
+      {
+        "exampleMeals": [
+          {
+            "culturalName": "Indian Continental",
+            "description": "Balanced breakfast meeting your macro targets with indian continental preferences",
+            "emoji": "🍽️",
+            "name": "Custom Breakfast (Indian Continental)",
+            "nutritionalContent": {
+              "calories": 771,
+              "carbs": 17.5,
+              "fat": 56.7,
+              "protein": 47.6
+            }
+          }
+        ],
+        "mealType": "breakfast",
+        "nutritionalTargets": {
+          "calories": "721-821",
+          "carbs": "12.5-22.5g",
+          "fat": "51.7-61.7g",
+          "protein": "42.6-52.6g"
+        },
+        "status": "completed",
+        "timeWindow": "7:00 AM - 9:00 AM"
+      },
+      {
+        "exampleMeals": [
+          {
+            "culturalName": "Indian Continental",
+            "description": "Balanced lunch meeting your macro targets with indian continental preferences",
+            "emoji": "🍽️",
+            "name": "Custom Lunch (Indian Continental)",
+            "nutritionalContent": {
+              "calories": 881,
+              "carbs": 20,
+              "fat": 64.8,
+              "protein": 54.4
+            }
+          }
+        ],
+        "mealType": "lunch",
+        "nutritionalTargets": {
+          "calories": "831-931",
+          "carbs": "15.0-25.0g",
+          "fat": "59.8-69.8g",
+          "protein": "49.4-59.4g"
+        },
+        "status": "current",
+        "timeWindow": "2:00 PM - 3:00 PM"
+      },
+      {
+        "exampleMeals": [
+          {
+            "culturalName": "Indian Continental",
+            "description": "Balanced dinner meeting your macro targets with indian continental preferences",
+            "emoji": "🍽️",
+            "name": "Custom Dinner (Indian Continental)",
+            "nutritionalContent": {
+              "calories": 551,
+              "carbs": 12.5,
+              "fat": 40.5,
+              "protein": 34
+            }
+          }
+        ],
+        "mealType": "dinner",
+        "nutritionalTargets": {
+          "calories": "501-601",
+          "carbs": "7.5-17.5g",
+          "fat": "35.5-45.5g",
+          "protein": "29.0-39.0g"
+        },
+        "status": "upcoming",
+        "timeWindow": "7:00 PM - 9:00 PM"
+      }
+    ]
+  },
+  "medicationSchedule": {
+    "dailySchedule": [
+      {
+        "medications": [
+          {
+            "dose": "300mg",
+            "emoji": "💊",
+            "instructions": "Take on empty stomach, 45 min before breakfast",
+            "name": "R Ala",
+            "reason": "Antioxidant, insulin sensitivity, relieves neuropathy",
+            "type": "supplement"
+          }
+        ],
+        "status": "upcoming",
+        "timeDisplay": "06:00",
+        "timeSlot": "morning_fasting"
+      },
+      {
+        "medications": [
+          {
+            "dose": "1800mg_epa_dha",
+            "emoji": "🐟",
+            "instructions": "Take after breakfast",
+            "name": "Omega3",
+            "reason": "Anti-inflammatory, reduces triglycerides, improves cardiovascular health",
+            "type": "supplement"
+          },
+          {
+            "dose": "2000_iu_d3_plus_50mcg_k2",
+            "emoji": "☀",
+            "instructions": "Take with breakfast",
+            "name": "Vitamin D3 K2",
+            "reason": "Supports vascular health, reduces calcification, improves insulin sensitivity",
+            "type": "supplement"
+          }
+        ],
+        "status": "upcoming",
+        "timeDisplay": "06:45",
+        "timeSlot": "with_breakfast"
+      },
+      {
+        "medications": [
+          {
+            "dose": "300mg",
+            "emoji": "🌙",
+            "instructions": "Take before bedtime",
+            "name": "Magnesium Glycinate",
+            "reason": "Relaxes vascular smooth muscle, improves endothelial function, insulin cofactor",
+            "type": "supplement"
+          }
+        ],
+        "status": "upcoming",
+        "timeDisplay": "21:15",
+        "timeSlot": "bedtime"
+      }
+    ]
+  },
+  "patient": {
+    "age": 58,
+    "currentPhase": "Phase 1: Visceral Fat Clearance",
+    "currentWeek": 1,
+    "name": "Amit Patel",
+    "phaseGoal": "Intensive phase focused on rapid fat loss from liver and pancreas",
+    "progressPercentage": 10,
+    "weeklyTarget": "Liver/Visceral Clearance (≈12–14 weeks): Primary goal: reduce liver/visceral fat to normalize hepatic insulin sensitivity and suppress excess hepatic glucose output"
+  },
+  "protocolOverview": {
+    "currentStage": {
+      "description": "Intensive phase focused on rapid fat loss from liver and pancreas",
+      "duration": "14 weeks",
+      "expectedOutcome": "Restore pancreatic function and improve insulin sensitivity",
+      "name": "Phase 1: Visceral Fat Clearance"
+    },
+    "primaryObjective": "Achieve Type 2 Diabetes remission by significantly reducing liver and visceral fat, restoring natural blood sugar management",
+    "remissionDefinition": "HbA1c below 6.5% for at least 3 months after stopping all glucose-lowering medications",
+    "upcomingStages": [
+      {
+        "description": "Gradual calorie increase while pancreas heals and adapts",
+        "name": "Stage 2: Pancreatic Reset & Transition"
+      },
+      {
+        "description": "Sustainable lifestyle to ensure lifelong remission",
+        "name": "Stage 3: Long-Term Maintenance"
+      }
+    ]
+  },
+  "safetyProtocol": {
+    "cautionSymptoms": [
+      "Dizziness when standing",
+      "Unusual fatigue or weakness",
+      "Severe headaches",
+      "Persistent nausea"
+    ],
+    "contraindications": [
+      "History of gallstones or pancreatitis",
+      "Severe cardiovascular disease"
+    ],
+    "emergencyContact": "+91-XXX-XXXX",
+    "emergencySymptoms": [
+      "Severe abdominal pain lasting >2 hours",
+      "Jaundice (yellow skin or eyes)",
+      "Pain radiating to back or shoulder",
+      "Persistent vomiting"
+    ],
+    "protocolLimits": {
+      "maxFastingPeriod": "16 hours",
+      "minCalories": "1983/day",
+      "minProtein": "68g/day"
+    }
+  }
+}

@@ -1,0 +1,378 @@
+/* ── Patient Journey ─────────────────────────────────────────── */
+
+.pj-card {
+  background: #fff;
+  border: 1px solid #E4E7EF;
+  border-radius: 12px;
+  margin: 10px 0 0;
+  overflow: hidden;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* ── Header ─────────────────────────────────────────────────── */
+
+.pj-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  background: #fff;
+  border: none;
+  border-bottom: 1px solid #E4E7EF;
+  cursor: pointer;
+  gap: 16px;
+  transition: background 120ms;
+}
+
+.pj-header:hover {
+  background: #FAFBFD;
+}
+
+.pj-header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.pj-icon {
+  width: 24px;
+  height: 24px;
+  color: #FF5D73;
+  flex-shrink: 0;
+}
+
+.pj-header-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+}
+
+.pj-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #141B2E;
+  letter-spacing: -0.01em;
+}
+
+.pj-subtitle {
+  font-size: 12px;
+  color: #5B6478;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.pj-header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.pj-status-chip {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: #F1F5F9;
+  color: #475569;
+  font-weight: 600;
+  font-size: 12px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.pj-status-chip-done {
+  background: #E2F5F1;
+  color: #0E9C86;
+}
+
+.pj-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 0 0 currentColor;
+  animation: pj-ping 1.8s ease-out infinite;
+}
+
+@keyframes pj-ping {
+  0%   { box-shadow: 0 0 0 0 currentColor; opacity: 1; }
+  70%  { box-shadow: 0 0 0 6px transparent; opacity: 0.3; }
+  100% { box-shadow: 0 0 0 0 transparent; opacity: 0.3; }
+}
+
+.pj-chevron {
+  color: #94A3B8;
+  flex-shrink: 0;
+  transition: transform 180ms ease;
+}
+
+.pj-chevron-open {
+  transform: rotate(180deg);
+}
+
+/* ── Overall progress ───────────────────────────────────────── */
+
+.pj-progress-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  background: #F6F7FB;
+  border-bottom: 1px solid #E4E7EF;
+}
+
+.pj-progress-track {
+  flex: 1;
+  height: 5px;
+  border-radius: 999px;
+  background: #E4E7EF;
+  overflow: hidden;
+}
+
+.pj-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #3E63DD, #D98C1F, #8A4FE0, #0E9C86);
+  transition: width 300ms ease;
+}
+
+.pj-progress-label {
+  font-size: 12px;
+  color: #5B6478;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.pj-progress-label b {
+  color: #141B2E;
+  font-weight: 700;
+}
+
+/* ── Body ───────────────────────────────────────────────────── */
+
+.pj-body {
+  padding: 22px 20px 20px;
+  overflow-x: auto;
+  background: #fff;
+}
+
+/* ── Track ──────────────────────────────────────────────────── */
+
+.pj-track {
+  display: flex;
+  align-items: flex-start;
+  min-width: max-content;
+}
+
+/* ── Phase group ────────────────────────────────────────────── */
+
+.pj-phase-group {
+  display: flex;
+  align-items: flex-start;
+}
+
+.pj-phase {
+  display: flex;
+  flex-direction: column;
+  min-width: 100px;
+}
+
+.pj-phase-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  padding-left: 2px;
+}
+
+.pj-phase-bar-track {
+  height: 4px;
+  border-radius: 999px;
+  background: #E4E7EF;
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+
+.pj-phase-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 300ms ease;
+}
+
+/* ── Steps ──────────────────────────────────────────────────── */
+
+.pj-steps {
+  display: flex;
+  align-items: flex-start;
+  padding: 0 8px;
+}
+
+.pj-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 90px;
+  text-align: center;
+}
+
+/* Node + segment on same horizontal axis */
+.pj-node-row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  justify-content: center;
+}
+
+/* ── Node ───────────────────────────────────────────────────── */
+
+.pj-node {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border: 2px solid #E4E7EF;
+  transition: background 150ms, border-color 150ms, box-shadow 150ms;
+  z-index: 1;
+}
+
+/* Locked: hollow ring with inner dot */
+.pj-node.pj-locked::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #CBD5E1;
+}
+
+/* Completed / current: solid color fill (color set inline per phase) */
+.pj-node.pj-done,
+.pj-node.pj-current {
+  border-color: transparent;
+}
+
+/* Pulse ring (color set inline per phase) */
+.pj-pulse {
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  border: 2px solid;
+  animation: pj-pulse 2.2s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes pj-pulse {
+  0%   { opacity: 0.7;  transform: scale(0.8); }
+  60%  { opacity: 0;    transform: scale(1.6); }
+  100% { opacity: 0;    transform: scale(1.6); }
+}
+
+/* Intra-phase track segment */
+.pj-seg {
+  flex: 1;
+  height: 2px;
+  border-radius: 1px;
+  min-width: 16px;
+  transition: background 200ms;
+}
+
+/* ── Inter-phase connector (dashed) ────────────────────────────── */
+
+.pj-phase-connector {
+  height: 2px;
+  width: 26px;
+  margin-top: 14px;
+  flex-shrink: 0;
+  background: repeating-linear-gradient(90deg, #CBD5E1 0 4px, transparent 4px 8px);
+}
+
+/* ── Step label ─────────────────────────────────────────────── */
+
+.pj-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #94A3B8;
+  text-align: center;
+  line-height: 1.35;
+  word-break: break-word;
+  hyphens: auto;
+}
+
+.pj-label.pj-label-done {
+  color: #141B2E;
+}
+
+.pj-label.pj-label-current {
+  font-weight: 700;
+}
+
+/* ── Status badge below label ────────────────────────────────── */
+
+.pj-step-status {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: 999px;
+  letter-spacing: 0.01em;
+}
+
+.pj-status-active {
+  color: #0369A1;
+  background: #DBEAFE;
+}
+
+.pj-status-pending {
+  color: #92400E;
+  background: #FEF3C7;
+}
+
+/* ── Narrow viewport ────────────────────────────────────────── */
+
+@media (max-width: 640px) {
+  .pj-body {
+    padding: 16px 14px 16px;
+  }
+
+  .pj-phase {
+    min-width: 76px;
+  }
+
+  .pj-steps {
+    padding: 0 4px;
+  }
+
+  .pj-step {
+    width: 70px;
+    gap: 6px;
+  }
+
+  .pj-node {
+    width: 24px;
+    height: 24px;
+  }
+
+  .pj-phase-connector {
+    margin-top: 11px;
+  }
+
+  .pj-label {
+    font-size: 10.5px;
+  }
+
+  .pj-step-status {
+    font-size: 9.5px;
+  }
+}

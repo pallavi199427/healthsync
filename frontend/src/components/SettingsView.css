@@ -1,0 +1,711 @@
+/* ================================================================
+   SettingsView.css  — Clinical Light Theme (sidebar dark, content light)
+   ================================================================ */
+
+.sv-root {
+  display: flex;
+  height: 100%;
+  background: var(--r365-bg-app);
+  overflow: hidden;
+  font-family: var(--r365-font-sans);
+}
+
+/* ================================================================
+   SIDENAV — stays dark to match dashboard chrome
+   ================================================================ */
+.sv-sidenav {
+  width: 210px;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.04);
+  border-right: 1px solid rgba(255, 255, 255, 0.07);
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.sv-sidenav-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 24px 20px 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.sv-sidenav-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, var(--r365-brand), var(--r365-brand-hover));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  flex-shrink: 0;
+}
+
+.sv-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--r365-slate-100);
+  margin: 0;
+  letter-spacing: -0.2px;
+}
+
+.sv-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px 10px;
+  flex: 1;
+}
+
+.sv-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--r365-slate-400);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+  position: relative;
+}
+
+.sv-nav-item:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--r365-slate-200);
+}
+
+.sv-nav-active {
+  background: rgba(14, 165, 233, 0.12);
+  color: var(--r365-slate-100);
+  font-weight: 600;
+  border-left: 2.5px solid var(--r365-brand);
+}
+
+.sv-nav-active .sv-nav-icon {
+  color: var(--r365-brand);
+}
+
+.sv-nav-icon {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  color: var(--r365-fg-3);
+  transition: color 0.15s;
+}
+
+.sv-nav-item:hover .sv-nav-icon {
+  color: var(--r365-fg-4);
+}
+
+.sv-sidenav-footer {
+  padding: 14px 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.sv-session-info {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.sv-session-dot {
+  width: 7px;
+  height: 7px;
+  background: var(--r365-success);
+  border-radius: 50%;
+  box-shadow: 0 0 6px rgba(16, 185, 129, 0.6);
+  animation: sv-pulse 2s infinite;
+  flex-shrink: 0;
+}
+
+@keyframes sv-pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.55; }
+}
+
+.sv-session-text {
+  font-size: 11px;
+  color: var(--r365-fg-3);
+}
+
+/* ================================================================
+   CONTENT AREA — light clinical background
+   ================================================================ */
+.sv-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 36px 40px 48px;
+  background: var(--r365-bg-app);
+  scrollbar-width: thin;
+  scrollbar-color: var(--r365-slate-300) transparent;
+}
+
+.sv-content::-webkit-scrollbar       { width: 5px; }
+.sv-content::-webkit-scrollbar-track { background: transparent; }
+.sv-content::-webkit-scrollbar-thumb { background: var(--r365-slate-300); border-radius: 3px; }
+
+.sv-section {
+  max-width: 720px;
+}
+
+.sv-section--wide {
+  max-width: 960px;
+}
+
+.sv-section-header {
+  margin-bottom: 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--r365-border);
+}
+
+.sv-section-header h3 {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--r365-fg-1);
+  margin: 0 0 5px 0;
+  letter-spacing: -0.4px;
+}
+
+.sv-section-header p {
+  font-size: 13px;
+  color: var(--r365-fg-3);
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* ================================================================
+   CARDS
+   ================================================================ */
+.sv-card {
+  background: var(--r365-bg-surface);
+  border: 1px solid var(--r365-border);
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin-bottom: 16px;
+  box-shadow: var(--r365-shadow-xs);
+}
+
+.sv-card--schedule-edit {
+  padding: 20px 24px 24px;
+}
+
+.sv-card-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--r365-fg-3);
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--r365-bg-app);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+/* ================================================================
+   PROFILE TAB
+   ================================================================ */
+.sv-profile-hero {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 22px 24px;
+  background: linear-gradient(135deg, var(--r365-info-soft) 0%, #F0FDFA 100%);
+  border: 1px solid #BFDBFE;
+}
+
+.sv-avatar-wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.sv-avatar-lg {
+  width: 60px;
+  height: 60px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--r365-brand) 0%, var(--r365-brand-hover) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  box-shadow: 0 4px 16px rgba(14, 165, 233, 0.35);
+}
+
+.sv-avatar-status {
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  width: 11px;
+  height: 11px;
+  background: var(--r365-success);
+  border-radius: 50%;
+  border: 2px solid white;
+  box-shadow: 0 0 5px rgba(16, 185, 129, 0.5);
+}
+
+.sv-profile-identity {
+  flex: 1;
+}
+
+.sv-profile-name {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--r365-fg-1);
+  margin-bottom: 6px;
+  letter-spacing: -0.3px;
+}
+
+.sv-profile-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Role badges */
+.sv-role-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: capitalize;
+  letter-spacing: 0.2px;
+}
+.sv-role-doctor  { background: var(--r365-info-soft); color: var(--r365-info-deep); border: 1px solid #BFDBFE; }
+.sv-role-super   { background: var(--r365-violet-soft); color: var(--r365-violet-deep); border: 1px solid #DDD6FE; }
+.sv-role-technical { background: #FEF3C7; color: #92400E; border: 1px solid #FDE68A; }
+.sv-role-dha     { background: #CFFAFE; color: #0E7490; border: 1px solid #A5F3FC; }
+.sv-role-default { background: var(--r365-bg-app); color: var(--r365-fg-2); border: 1px solid var(--r365-border); }
+
+.sv-profile-org {
+  font-size: 12px;
+  color: var(--r365-fg-3);
+}
+
+/* Info fields */
+.sv-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.sv-field {
+  display: flex;
+  align-items: center;
+  padding: 11px 14px;
+  background: var(--r365-bg-surface);
+  border: none;
+  border-bottom: 1px solid var(--r365-bg-app);
+  transition: background 0.15s;
+}
+
+.sv-field:last-child {
+  border-bottom: none;
+}
+
+.sv-field:hover {
+  background: var(--r365-bg-subtle);
+}
+
+.sv-field-label {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--r365-fg-4);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  width: 110px;
+  flex-shrink: 0;
+}
+
+.sv-field-value {
+  font-size: 13px;
+  color: var(--r365-fg-1);
+  font-weight: 500;
+  text-transform: capitalize;
+}
+
+/* Session card */
+.sv-session-row {
+  display: flex;
+  gap: 8px;
+}
+
+.sv-session-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 10px 14px;
+  background: var(--r365-bg-subtle);
+  border-radius: 8px;
+  border: 1px solid var(--r365-bg-app);
+}
+
+.sv-session-label {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--r365-fg-4);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.sv-session-val {
+  font-size: 13px;
+  color: var(--r365-fg-1);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.sv-session-active {
+  color: var(--r365-success-deep);
+}
+
+.sv-dot-green {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--r365-success);
+  box-shadow: 0 0 4px rgba(16,185,129,0.5);
+  flex-shrink: 0;
+}
+
+/* ================================================================
+   SECURITY TAB
+   ================================================================ */
+
+.sv-pw-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.sv-pw-feedback {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: -4px;
+}
+
+.sv-form-footer {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-top: 4px;
+}
+
+.sv-form-hint {
+  font-size: 12px;
+  color: var(--r365-fg-4);
+  line-height: 1.4;
+}
+
+.sv-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sv-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sv-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--r365-fg-2);
+  letter-spacing: 0.1px;
+}
+
+.sv-input-wrap {
+  position: relative;
+}
+
+.sv-input {
+  border: 1.5px solid var(--r365-border);
+  border-radius: 8px;
+  padding: 10px 40px 10px 12px;
+  font-size: 13px;
+  color: var(--r365-fg-1);
+  background: var(--r365-bg-surface);
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  width: 100%;
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+.sv-input:focus {
+  border-color: var(--r365-border-focus);
+  box-shadow: var(--r365-shadow-focus-ring);
+}
+
+.sv-input::placeholder {
+  color: var(--r365-fg-4);
+}
+
+.sv-eye-btn {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--r365-fg-4);
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  transition: color 0.15s;
+}
+
+.sv-eye-btn:hover {
+  color: var(--r365-fg-2);
+}
+
+/* Password strength */
+.sv-strength-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.sv-strength-bar {
+  display: flex;
+  gap: 4px;
+  flex: 1;
+}
+
+.sv-strength-seg {
+  height: 4px;
+  flex: 1;
+  border-radius: 2px;
+  transition: background 0.3s;
+  background: var(--r365-border);
+}
+
+.sv-strength-label {
+  font-size: 11px;
+  font-weight: 700;
+  min-width: 65px;
+  text-align: right;
+  transition: color 0.3s;
+}
+
+/* Requirements */
+.sv-requirements {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 12px;
+  margin-top: 6px;
+}
+
+.sv-req {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  transition: color 0.2s;
+}
+
+.sv-req-met   { color: var(--r365-success-deep); }
+.sv-req-unmet { color: var(--r365-fg-4); }
+
+.sv-req-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  flex-shrink: 0;
+}
+
+.sv-match    { font-size: 11px; color: var(--r365-success-deep); margin-top: 2px; }
+.sv-mismatch { font-size: 11px; color: var(--r365-critical); margin-top: 2px; }
+
+/* Messages */
+.sv-msg {
+  font-size: 12px;
+  padding: 9px 13px;
+  border-radius: 7px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.sv-msg-ok  { background: var(--r365-success-soft); color: var(--r365-success-deep); border: 1px solid #A7F3D0; }
+.sv-msg-err { background: var(--r365-critical-soft); color: var(--r365-critical-deep); border: 1px solid var(--r365-critical); }
+
+/* Sessions table */
+.sv-sessions-table {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.sv-sessions-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 16px;
+  padding: 9px 12px;
+  border-radius: 7px;
+}
+
+.sv-sessions-head {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--r365-fg-4);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  background: var(--r365-bg-subtle);
+  border-radius: 6px;
+}
+
+.sv-sessions-row:not(.sv-sessions-head) {
+  background: var(--r365-bg-subtle);
+  border: 1px solid var(--r365-border);
+}
+
+.sv-session-device {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  color: var(--r365-fg-1);
+  font-weight: 500;
+}
+
+.sv-this-device {
+  font-size: 10px;
+  background: #CFFAFE;
+  color: #0E7490;
+  border: 1px solid #A5F3FC;
+  border-radius: 10px;
+  padding: 1px 7px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.sv-session-time {
+  font-size: 12px;
+  color: var(--r365-fg-3);
+  white-space: nowrap;
+}
+
+.sv-session-badge-active {
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--r365-success-soft);
+  color: var(--r365-success-deep);
+  border: 1px solid #A7F3D0;
+  border-radius: 10px;
+  padding: 2px 9px;
+  white-space: nowrap;
+}
+
+/* ================================================================
+   BUTTONS
+   ================================================================ */
+.sv-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 18px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, box-shadow 0.15s, opacity 0.15s;
+  border: none;
+  font-family: inherit;
+}
+
+.sv-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.sv-btn-primary {
+  background: linear-gradient(135deg, var(--r365-brand), var(--r365-brand-hover));
+  color: white;
+  align-self: flex-start;
+  box-shadow: 0 2px 10px rgba(14, 165, 233, 0.3);
+}
+
+.sv-btn-primary:hover:not(:disabled) {
+  box-shadow: 0 4px 18px rgba(14, 165, 233, 0.45);
+  opacity: 0.92;
+}
+
+.sv-btn-outline {
+  background: var(--r365-bg-surface);
+  color: var(--r365-fg-2);
+  border: 1.5px solid var(--r365-border);
+}
+
+.sv-btn-outline:hover {
+  background: var(--r365-bg-subtle);
+  border-color: var(--r365-slate-300);
+  color: var(--r365-fg-1);
+}
+
+/* ================================================================
+   SCHEDULE TAB — Placeholder
+   ================================================================ */
+.sv-schedule-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 36px 16px;
+  text-align: center;
+}
+
+.sv-schedule-placeholder-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  background: var(--r365-info-soft);
+  border: 1px solid #BFDBFE;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--r365-brand);
+}
+
+.sv-schedule-placeholder-text {
+  font-size: 13px;
+  color: var(--r365-fg-3);
+  max-width: 380px;
+  line-height: 1.65;
+  margin: 0;
+}
+
+/* ================================================================
+   Misc shared utilities
+   ================================================================ */
+.sv-desc {
+  font-size: 13px;
+  color: var(--r365-fg-3);
+  margin: 0 0 16px 0;
+  line-height: 1.6;
+}

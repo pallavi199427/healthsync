@@ -1,0 +1,249 @@
+{
+  "activities": {
+    "walking_slow": {
+      "name": "Walking (Slow pace, <3 mph)",
+      "met_value": 2.5,
+      "category": "cardio",
+      "intensity": "light",
+      "description": "Leisurely walking, strolling"
+    },
+    "walking_moderate": {
+      "name": "Walking (Moderate pace, 3-4 mph)",
+      "met_value": 3.5,
+      "category": "cardio",
+      "intensity": "moderate",
+      "description": "Purposeful walking, brisk pace"
+    },
+    "walking_brisk": {
+      "name": "Walking (Brisk pace, >4 mph)",
+      "met_value": 4.5,
+      "category": "cardio",
+      "intensity": "vigorous",
+      "description": "Fast walking, power walking"
+    },
+    "jogging": {
+      "name": "Jogging (5 mph)",
+      "met_value": 8.0,
+      "category": "cardio",
+      "intensity": "vigorous",
+      "description": "Light jogging, running"
+    },
+    "running": {
+      "name": "Running (6+ mph)",
+      "met_value": 10.0,
+      "category": "cardio",
+      "intensity": "vigorous",
+      "description": "Moderate to fast running"
+    },
+    "cycling_leisure": {
+      "name": "Cycling (Leisure, <10 mph)",
+      "met_value": 4.0,
+      "category": "cardio",
+      "intensity": "light",
+      "description": "Casual cycling, flat terrain"
+    },
+    "cycling_moderate": {
+      "name": "Cycling (Moderate, 10-12 mph)",
+      "met_value": 6.0,
+      "category": "cardio",
+      "intensity": "moderate",
+      "description": "General cycling, moderate effort"
+    },
+    "cycling_vigorous": {
+      "name": "Cycling (Vigorous, 12-14 mph)",
+      "met_value": 8.0,
+      "category": "cardio",
+      "intensity": "vigorous",
+      "description": "Fast cycling, hills"
+    },
+    "swimming_leisure": {
+      "name": "Swimming (Leisure)",
+      "met_value": 6.0,
+      "category": "cardio",
+      "intensity": "moderate",
+      "description": "Recreational swimming"
+    },
+    "swimming_laps": {
+      "name": "Swimming (Laps, vigorous)",
+      "met_value": 10.0,
+      "category": "cardio",
+      "intensity": "vigorous",
+      "description": "Swimming laps, continuous"
+    },
+    "yoga_hatha": {
+      "name": "Yoga (Hatha, gentle)",
+      "met_value": 2.5,
+      "category": "flexibility",
+      "intensity": "light",
+      "description": "Gentle yoga, stretching"
+    },
+    "yoga_vinyasa": {
+      "name": "Yoga (Vinyasa/Power)",
+      "met_value": 4.0,
+      "category": "flexibility",
+      "intensity": "moderate",
+      "description": "Dynamic yoga, flowing movements"
+    },
+    "pilates": {
+      "name": "Pilates",
+      "met_value": 3.0,
+      "category": "flexibility",
+      "intensity": "light",
+      "description": "Mat pilates, core work"
+    },
+    "strength_training_light": {
+      "name": "Strength Training (Light)",
+      "met_value": 3.5,
+      "category": "strength",
+      "intensity": "moderate",
+      "description": "Light weights, bodyweight exercises"
+    },
+    "strength_training_moderate": {
+      "name": "Strength Training (Moderate)",
+      "met_value": 5.0,
+      "category": "strength",
+      "intensity": "moderate",
+      "description": "Moderate weights, compound movements"
+    },
+    "strength_training_vigorous": {
+      "name": "Strength Training (Vigorous)",
+      "met_value": 6.0,
+      "category": "strength",
+      "intensity": "vigorous",
+      "description": "Heavy weights, intense training"
+    },
+    "dancing_general": {
+      "name": "Dancing (General)",
+      "met_value": 4.5,
+      "category": "cardio",
+      "intensity": "moderate",
+      "description": "Social dancing, folk dancing"
+    },
+    "dancing_aerobic": {
+      "name": "Dancing (Aerobic/Zumba)",
+      "met_value": 6.5,
+      "category": "cardio",
+      "intensity": "vigorous",
+      "description": "High-intensity dance workout"
+    },
+    "badminton": {
+      "name": "Badminton",
+      "met_value": 5.5,
+      "category": "sports",
+      "intensity": "moderate",
+      "description": "Recreational badminton"
+    },
+    "tennis": {
+      "name": "Tennis (Singles)",
+      "met_value": 8.0,
+      "category": "sports",
+      "intensity": "vigorous",
+      "description": "Tennis singles match"
+    },
+    "table_tennis": {
+      "name": "Table Tennis",
+      "met_value": 4.0,
+      "category": "sports",
+      "intensity": "moderate",
+      "description": "Ping pong, recreational"
+    },
+    "cricket": {
+      "name": "Cricket (Batting/Bowling)",
+      "met_value": 5.0,
+      "category": "sports",
+      "intensity": "moderate",
+      "description": "Active cricket play"
+    },
+    "gardening": {
+      "name": "Gardening (General)",
+      "met_value": 3.5,
+      "category": "lifestyle",
+      "intensity": "light",
+      "description": "Digging, planting, weeding"
+    },
+    "housework_light": {
+      "name": "Housework (Light)",
+      "met_value": 2.5,
+      "category": "lifestyle",
+      "intensity": "light",
+      "description": "Dusting, dishwashing, ironing"
+    },
+    "housework_vigorous": {
+      "name": "Housework (Vigorous)",
+      "met_value": 4.0,
+      "category": "lifestyle",
+      "intensity": "moderate",
+      "description": "Mopping, scrubbing, moving furniture"
+    },
+    "stairs_climbing": {
+      "name": "Climbing Stairs",
+      "met_value": 8.0,
+      "category": "cardio",
+      "intensity": "vigorous",
+      "description": "Walking up stairs continuously"
+    },
+    "elliptical": {
+      "name": "Elliptical Machine",
+      "met_value": 5.0,
+      "category": "cardio",
+      "intensity": "moderate",
+      "description": "Elliptical trainer, moderate pace"
+    },
+    "rowing": {
+      "name": "Rowing Machine",
+      "met_value": 7.0,
+      "category": "cardio",
+      "intensity": "vigorous",
+      "description": "Indoor rowing, moderate intensity"
+    },
+    "jumping_rope": {
+      "name": "Jumping Rope",
+      "met_value": 11.0,
+      "category": "cardio",
+      "intensity": "vigorous",
+      "description": "Skipping rope continuously"
+    },
+    "aerobics": {
+      "name": "Aerobics (General)",
+      "met_value": 6.5,
+      "category": "cardio",
+      "intensity": "vigorous",
+      "description": "Aerobic exercise class"
+    },
+    "tai_chi": {
+      "name": "Tai Chi",
+      "met_value": 3.0,
+      "category": "flexibility",
+      "intensity": "light",
+      "description": "Tai chi, qi gong"
+    },
+    "meditation_walking": {
+      "name": "Walking Meditation",
+      "met_value": 2.0,
+      "category": "flexibility",
+      "intensity": "light",
+      "description": "Slow, mindful walking"
+    }
+  },
+  "calculation_info": {
+    "formula": "Calories burned = MET × weight(kg) × duration(hours)",
+    "reference": "Ainsworth BE, et al. 2011 Compendium of Physical Activities",
+    "note": "Actual calories burned may vary based on individual factors like fitness level, age, and body composition"
+  },
+  "frequency_multipliers": {
+    "daily": 7.0,
+    "6_times_week": 6.0,
+    "5_times_week": 5.0,
+    "4_times_week": 4.0,
+    "3_times_week": 3.0,
+    "2_times_week": 2.0,
+    "once_week": 1.0
+  },
+  "category_info": {
+    "cardio": "Cardiovascular exercise - improves heart health, endurance",
+    "strength": "Resistance training - builds muscle, increases metabolism",
+    "flexibility": "Stretching and mobility - improves range of motion, reduces injury risk",
+    "sports": "Sport activities - combines cardio, strength, and agility",
+    "lifestyle": "Daily activities - contributes to overall energy expenditure"
+  }
+}

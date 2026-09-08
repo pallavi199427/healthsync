@@ -1,0 +1,395 @@
+/* ScheduleEditor — clean clinical light theme */
+
+.se-root {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Section titles ── */
+.se-section-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--r365-fg-4);
+  margin-bottom: 12px;
+}
+.se-section-title--gap {
+  margin-top: 32px;
+}
+
+/* ── Day grid ── */
+.se-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+/* ── Day card ── */
+.se-card {
+  background: var(--r365-bg-surface);
+  border: 1px solid var(--r365-border);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.se-card:hover {
+  border-color: var(--r365-slate-300);
+  box-shadow: var(--r365-shadow-md);
+}
+.se-card--off {
+  background: var(--r365-bg-subtle);
+}
+.se-card--flash {
+  border-color: var(--r365-brand);
+  box-shadow: 0 0 0 3px rgba(14,165,233,0.12);
+}
+
+/* Card header */
+.se-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--r365-bg-app);
+  background: var(--r365-bg-subtle);
+}
+.se-card--off .se-card-header {
+  background: var(--r365-bg-subtle);
+}
+
+.se-day-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--r365-fg-1);
+}
+.se-card--off .se-day-name {
+  color: var(--r365-fg-4);
+}
+
+.se-card-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Copy button */
+.se-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--r365-brand-hover);
+  background: var(--r365-brand-soft);
+  border: 1px solid #BAE6FD;
+  border-radius: 6px;
+  padding: 3px 8px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+  white-space: nowrap;
+}
+.se-copy-btn:hover {
+  background: #E0F2FE;
+  border-color: #7DD3FC;
+}
+
+/* Toggle switch */
+.se-toggle {
+  position: relative;
+  display: inline-flex;
+  cursor: pointer;
+}
+.se-toggle input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.se-toggle-track {
+  width: 32px;
+  height: 18px;
+  background: var(--r365-slate-300);
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  padding: 2px;
+  transition: background 0.2s;
+}
+.se-toggle input:checked ~ .se-toggle-track {
+  background: var(--r365-brand);
+}
+.se-toggle-thumb {
+  width: 14px;
+  height: 14px;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+  transition: transform 0.2s;
+}
+.se-toggle input:checked ~ .se-toggle-track .se-toggle-thumb {
+  transform: translateX(14px);
+}
+
+/* Card body */
+.se-card-body {
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.se-unavailable {
+  font-size: 12px;
+  color: var(--r365-fg-4);
+  margin: 0;
+  padding: 4px 0;
+}
+
+/* Time slot row */
+.se-slot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.se-time {
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+  padding: 0 8px;
+  border: 1px solid var(--r365-border);
+  border-radius: 6px;
+  font-size: 13px;
+  color: var(--r365-fg-1);
+  background: var(--r365-bg-surface);
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.se-time:focus {
+  border-color: var(--r365-border-focus);
+  box-shadow: var(--r365-shadow-focus-ring);
+}
+
+.se-slot-dash {
+  font-size: 13px;
+  color: var(--r365-fg-4);
+  flex-shrink: 0;
+}
+
+/* Remove button */
+.se-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: none;
+  background: transparent;
+  color: var(--r365-slate-300);
+  border-radius: 4px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: color 0.15s, background 0.15s;
+}
+.se-remove:hover {
+  color: var(--r365-critical);
+  background: var(--r365-critical-soft);
+}
+
+.se-remove-spacer {
+  display: inline-block;
+  width: 24px;
+  flex-shrink: 0;
+}
+
+/* Add slot button */
+.se-add-slot {
+  align-self: flex-start;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--r365-fg-3);
+  background: none;
+  border: 1.5px dashed var(--r365-slate-300);
+  border-radius: 6px;
+  padding: 5px 12px;
+  cursor: pointer;
+  width: 100%;
+  transition: color 0.15s, border-color 0.15s, background 0.15s;
+}
+.se-add-slot:hover {
+  color: var(--r365-brand);
+  border-color: var(--r365-brand);
+  background: var(--r365-brand-soft);
+}
+
+/* ── Leave form ── */
+.se-leave-form {
+  background: var(--r365-bg-subtle);
+  border: 1px solid var(--r365-border);
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.se-leave-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  align-items: end;
+}
+
+.se-field--reason {
+  grid-column: span 2;
+}
+
+.se-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.se-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--r365-fg-3);
+  letter-spacing: 0.03em;
+}
+.se-optional {
+  font-weight: 400;
+  color: var(--r365-fg-4);
+}
+
+.se-input {
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--r365-border);
+  border-radius: 6px;
+  font-size: 13px;
+  color: var(--r365-fg-1);
+  background: var(--r365-bg-surface);
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.se-input:focus {
+  border-color: var(--r365-border-focus);
+  box-shadow: var(--r365-shadow-focus-ring);
+}
+
+.se-add-leave-btn {
+  grid-column: span 2;
+  height: 36px;
+  background: var(--r365-bg-inverse);
+  color: #fff;
+  border: none;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.se-add-leave-btn:hover {
+  background: var(--r365-slate-700);
+}
+
+.se-err {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: var(--r365-critical);
+}
+
+/* ── Leave list ── */
+.se-leave-list {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.se-leave-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  background: var(--r365-warning-soft);
+  border: 1px solid #FDE68A;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.se-leave-ico {
+  color: var(--r365-warning);
+  flex-shrink: 0;
+}
+
+.se-leave-dates {
+  font-weight: 600;
+  color: var(--r365-warning-deep);
+  flex-shrink: 0;
+}
+
+.se-leave-reason {
+  color: var(--r365-warning-deep);
+  font-size: 12px;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.se-leave-item .se-remove {
+  margin-left: auto;
+}
+
+/* ── Footer ── */
+.se-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--r365-bg-app);
+  gap: 12px;
+}
+
+.se-footer-actions {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.se-save-msg {
+  font-size: 13px;
+  font-weight: 500;
+}
+.se-save-msg--ok  { color: var(--r365-success-deep); }
+.se-save-msg--err { color: var(--r365-critical); }
+
+.se-btn {
+  height: 36px;
+  padding: 0 18px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+.se-btn--ghost {
+  background: var(--r365-bg-surface);
+  border: 1px solid var(--r365-border);
+  color: var(--r365-fg-2);
+}
+.se-btn--ghost:hover {
+  background: var(--r365-bg-subtle);
+  border-color: var(--r365-slate-300);
+}
+.se-btn--primary {
+  background: var(--r365-brand);
+  border: 1px solid var(--r365-brand);
+  color: #fff;
+}
+.se-btn--primary:hover {
+  background: var(--r365-brand-hover);
+  border-color: var(--r365-brand-hover);
+}

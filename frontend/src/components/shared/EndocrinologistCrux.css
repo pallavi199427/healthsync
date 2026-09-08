@@ -1,0 +1,120 @@
+.crux-container {
+  background: var(--r365-bg-surface);
+  border: 1px solid var(--r365-border);
+  border-left: 4px solid var(--r365-brand);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-top: 16px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.crux-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 20px;
+  background: var(--r365-bg-subtle);
+  border-bottom: 1px solid var(--r365-border);
+  color: var(--r365-fg-1);
+}
+
+.crux-header h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+}
+
+.crux-header svg {
+  color: var(--r365-brand);
+}
+
+.crux-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.crux-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.crux-section h5 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--r365-fg-2);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.crux-section p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--r365-fg-1);
+}
+
+.crux-rx {
+  font-weight: 600;
+  padding: 12px;
+  background: rgba(16, 185, 129, 0.05);
+  border-left: 3px solid #10B981;
+  border-radius: 0 6px 6px 0;
+  color: var(--r365-fg-1) !important;
+}
+
+.crux-agp-findings {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.crux-finding {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border-left: 3px solid transparent;
+  background: var(--r365-bg-subtle);
+}
+
+.crux-finding-alert {
+  border-left-color: #EF4444;
+  background: rgba(239, 68, 68, 0.04);
+}
+
+.crux-finding-warning {
+  border-left-color: #F59E0B;
+  background: rgba(245, 158, 11, 0.04);
+}
+
+.crux-finding-info {
+  border-left-color: #3B82F6;
+  background: rgba(59, 130, 246, 0.04);
+}
+
+.crux-finding-text {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--r365-fg-1);
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.crux-finding-icon {
+  flex-shrink: 0;
+  font-size: 12px;
+  margin-top: 1px;
+}
+
+.crux-finding-citation {
+  margin-top: 5px;
+  font-size: 11px;
+  color: var(--r365-fg-3);
+  font-style: italic;
+  padding-left: 20px;
+}

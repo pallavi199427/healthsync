@@ -1,0 +1,329 @@
+/* Responsive Design */
+    @media (max-width: 960px) {
+      body {
+        padding: max(env(safe-area-inset-top), 16px)
+                 max(env(safe-area-inset-right), 16px)
+                 max(env(safe-area-inset-bottom), 16px)
+                 max(env(safe-area-inset-left), 16px);
+      }
+
+      .top-bar,
+      .bottom-bar {
+        padding: 16px 18px;
+      }
+
+      .metrics {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      .diagnostics-panel {
+        right: 16px;
+        top: 16px;
+        padding: 0;
+        max-width: calc(100vw - 32px);
+      }
+
+      .pip-container {
+        width: 150px;
+        height: 200px;
+        right: 16px;
+        bottom: 120px;
+      }
+
+      .info-grid {
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      }
+
+      /* Header adjustments for smaller screens */
+      .top-overlay {
+        padding: max(env(safe-area-inset-top), 10px) 16px 10px;
+        gap: 12px;
+      }
+    }
+
+    /* Extra small screens - Stack header elements */
+    @media (max-width: 420px) {
+      .top-overlay {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto;
+        gap: 8px;
+        padding: max(env(safe-area-inset-top), 8px) 12px 8px;
+      }
+
+      .header-brand {
+        grid-column: 1;
+        grid-row: 1;
+        justify-content: center;
+      }
+
+      .header-timer {
+        grid-column: 1;
+        grid-row: 2;
+        justify-content: space-between;
+        width: 100%;
+      }
+
+      .header-status {
+        position: absolute;
+        top: max(env(safe-area-inset-top), 8px);
+        right: 12px;
+      }
+
+      .brand-text {
+        font-size: 13px;
+      }
+
+      .timer-display {
+        padding: 4px 12px;
+      }
+
+      .clock-minutes,
+      .clock-seconds {
+        font-size: 16px;
+      }
+
+      .status-group {
+        gap: 4px;
+      }
+
+      .status-text,
+      .network-text {
+        font-size: 10px;
+      }
+    }
+
+    /* Portrait/Landscape Specific */
+    @media (orientation: portrait) {
+      .video-stage {
+        min-height: 100vh;
+        min-height: -webkit-fill-available;
+      }
+
+      /* WhatsApp Portrait PIP */
+      .pip-container {
+        width: 150px;
+        height: 200px;
+        bottom: 120px;
+      }
+    }
+
+    @media (orientation: landscape) {
+      .video-stage {
+        min-height: 100vh;
+        min-height: -webkit-fill-available;
+      }
+
+      /* WhatsApp Landscape PIP - Flipped dimensions */
+      .pip-container {
+        width: 180px;
+        height: 135px;
+        bottom: 24px;
+      }
+
+      /* Smaller controls in landscape */
+      .control-btn {
+        width: 48px;
+        height: 48px;
+      }
+
+      .control-btn .icon,
+      .control-btn svg {
+        width: 20px;
+        height: 20px;
+      }
+    }
+
+    /* Accessibility - High Contrast Mode */
+    @media (prefers-contrast: high) {
+      :root {
+        --border-soft: rgba(255, 255, 255, 0.4);
+        --text-muted: rgba(255, 255, 255, 0.9);
+      }
+
+      .control-btn,
+      .status-pill,
+      .network-indicator {
+        border-width: 2px;
+      }
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* Print Styles */
+    @media print {
+      .controls,
+      .diagnostics-panel,
+      .toast-container {
+        display: none !important;
+      }
+    }
+
+    /* WhatsApp-style freeze frame overlay */
+    .freeze-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      border-radius: 12px;
+      z-index: 100;
+    }
+
+    .freeze-overlay::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 12px;
+    }
+
+    .freeze-spinner {
+      width: 50px;
+      height: 50px;
+      border: 4px solid rgba(255, 255, 255, 0.3);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      z-index: 101;
+      margin-bottom: 15px;
+    }
+
+    .freeze-text {
+      color: white;
+      font-size: 16px;
+      font-weight: 600;
+      z-index: 101;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }/* ===================================================================
+       ENDING CALL STATE - Graceful Transition (WhatsApp Style)
+       =================================================================== */
+    .call-root.ending,
+    #video-grid.ending {
+      opacity: 0.3;
+      pointer-events: none;
+      transition: opacity 0.5s ease;
+      position: relative;
+    }
+
+    .call-root.ending::after,
+    #video-grid.ending::after {
+      content: 'Ending call...';
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: clamp(20px, 5vw, 28px);
+      font-weight: 700;
+      color: white;
+      z-index: 999999;
+      opacity: 1;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.9);
+      animation: fadeInScale var(--duration-normal) ease-out;
+      background: var(--bg-primary);
+      padding: 20px 40px;
+      border-radius: 16px;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(37, 211, 102, 0.2);
+    }
+
+    @keyframes fadeInScale {
+      from {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.9);
+      }
+      to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+      }
+    }
+
+    /* ===================================================================
+       RECONNECTING TOAST - WhatsApp Style
+       =================================================================== */
+
+    @keyframes slide-down-fade-in {
+      from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+      }
+    }
+
+    @keyframes slide-up-fade-out {
+      from {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+      }
+      to {
+        opacity: 0;
+        transform: translateX(-50%) translateY(-20px);
+      }
+    }
+
+    /* ===================================================================
+       CALL STATUS OVERLAYS - WhatsApp Style
+       =================================================================== */
+
+    /* Remote User Name Overlay */
+    .remote-user-name {
+      position: fixed;
+      top: 20px;
+      left: 16px;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 8px 16px;
+      border-radius: 20px;
+      color: white;
+      font-size: 16px;
+      font-weight: 600;
+      z-index: 10;
+    }
+
+    /* Call Timer */
+    .call-timer {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 8px 16px;
+      border-radius: 20px;
+      color: white;
+      font-size: 16px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      z-index: 10;
+    }
+  

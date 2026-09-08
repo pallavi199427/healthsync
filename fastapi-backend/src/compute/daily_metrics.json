@@ -1,0 +1,195 @@
+[
+  {
+    "date": "2025-08-20",
+    "date_yyyymmdd": 20250820,
+    "version": 1,
+    "metrics": {
+      "carbs_total_g": {
+        "value": 0,
+        "unit": "g"
+      },
+      "distance_total_m": {
+        "value": 120,
+        "unit": "m"
+      },
+      "energy_expended_active_kcal": {
+        "value": 24.5,
+        "unit": "kcal"
+      },
+      "energy_expended_basal_kcal": {
+        "value": 1500,
+        "unit": "kcal"
+      },
+      "energy_expended_total_kcal": {
+        "value": 1524.5,
+        "unit": "kcal"
+      },
+      "energy_intake_total_kcal": {
+        "value": 0,
+        "unit": "kcal"
+      },
+      "fat_total_g": {
+        "value": 0,
+        "unit": "g"
+      },
+      "fiber_total_g": {
+        "value": 0,
+        "unit": "g"
+      },
+      "meal_count": {
+        "value": 0,
+        "unit": "count"
+      },
+      "photo_pending_count": {
+        "value": 0,
+        "unit": null
+      },
+      "protein_total_g": {
+        "value": 0,
+        "unit": "g"
+      },
+      "sat_fat_total_g": {
+        "value": 0,
+        "unit": null
+      },
+      "steps_total": {
+        "value": 50,
+        "unit": "steps"
+      },
+      "stress_index": {
+        "value": 60,
+        "unit": "index"
+      },
+      "sugar_total_g": {
+        "value": 0,
+        "unit": "g"
+      },
+      "unsat_fat_total_g": {
+        "value": 0,
+        "unit": null
+      },
+      "recorded_at": {
+        "value": null,
+        "unit": null
+      },
+      "activity_score": {
+        "value": null,
+        "unit": null
+      },
+      "calories_spent": {
+        "value": null,
+        "unit": null
+      },
+      "hrv": {
+        "value": null,
+        "unit": "ms"
+      },
+      "rhr": {
+        "value": null,
+        "unit": "bpm"
+      },
+      "heart_rate_latest": {
+        "value": 65,
+        "unit": null
+      },
+      "hrr": {
+        "value": null,
+        "unit": null
+      },
+      "heart_rate_max": {
+        "value": 65,
+        "unit": null
+      },
+      "heart_rate_min": {
+        "value": 65,
+        "unit": null
+      },
+      "sleep_total_minutes": {
+        "value": null,
+        "unit": "minutes"
+      },
+      "sleep_deep_minutes": {
+        "value": null,
+        "unit": "minutes"
+      },
+      "sleep_light_minutes": {
+        "value": null,
+        "unit": "minutes"
+      },
+      "sleep_rem_minutes": {
+        "value": null,
+        "unit": "minutes"
+      },
+      "sleep_score": {
+        "value": null,
+        "unit": "index"
+      },
+      "systolic_bp": {
+        "value": null,
+        "unit": "mmHg"
+      },
+      "diastolic_bp": {
+        "value": null,
+        "unit": "mmHg"
+      },
+      "spo2": {
+        "value": null,
+        "unit": "%"
+      },
+      "ehba1c_value": {
+        "value": 2.15,
+        "unit": "%"
+      },
+      "glucose_value": {
+        "value": 15,
+        "unit": "mg/dL"
+      },
+      "fbs_value": {
+        "value": null,
+        "unit": "mg/dL"
+      },
+      "glucose_high": {
+        "value": {
+          "value": 15,
+          "timestamp": 1755678327
+        },
+        "unit": "mg/dL"
+      },
+      "glucose_low": {
+        "value": {
+          "value": 15,
+          "timestamp": 1755678327
+        },
+        "unit": "mg/dL"
+      },
+      "insulin_sensitivity": {
+        "value": null,
+        "unit": null
+      },
+      "insulin_production": {
+        "value": null,
+        "unit": null
+      },
+      "gss_day": {
+        "value": null,
+        "unit": null
+      },
+      "gss_night": {
+        "value": null,
+        "unit": null
+      },
+      "pai_score": {
+        "value": null,
+        "unit": null
+      },
+      "days_to_reversal": {
+        "value": null,
+        "unit": null
+      },
+      "cgm_days_left": {
+        "value": null,
+        "unit": null
+      }
+    }
+  }
+]

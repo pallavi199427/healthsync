@@ -1,0 +1,358 @@
+{
+  "intensive": {
+    "morning": [
+      {
+        "name": "Morning Mobility Flow",
+        "emoji": "🧘",
+        "description": "Gentle stretching and joint mobility",
+        "duration": "15 minutes",
+        "calories": 120,
+        "intensity": "light",
+        "targets": {
+          "duration": "15-20 minutes",
+          "intensity": "Light",
+          "caloriesBurn": "100-150"
+        }
+      },
+      {
+        "name": "Sunrise Yoga",
+        "emoji": "🌅",
+        "description": "Basic yoga poses and breathing exercises",
+        "duration": "20 minutes",
+        "calories": 140,
+        "intensity": "light",
+        "targets": {
+          "duration": "15-20 minutes",
+          "intensity": "Light",
+          "caloriesBurn": "100-150"
+        }
+      }
+    ],
+    "midday": [
+      {
+        "name": "Full Body Strength Circuit",
+        "emoji": "💪",
+        "description": "Bodyweight exercises in circuit format",
+        "duration": "40 minutes",
+        "calories": 250,
+        "intensity": "moderate",
+        "targets": {
+          "duration": "30-45 minutes",
+          "intensity": "Moderate",
+          "caloriesBurn": "200-300"
+        }
+      },
+      {
+        "name": "Brisk Walking Intervals",
+        "emoji": "🚶",
+        "description": "Mixed pace walking routine",
+        "duration": "30 minutes",
+        "calories": 200,
+        "intensity": "moderate",
+        "targets": {
+          "duration": "30-45 minutes",
+          "intensity": "Moderate",
+          "caloriesBurn": "200-300"
+        }
+      },
+      {
+        "name": "Swimming Laps",
+        "emoji": "🏊",
+        "description": "Moderate pace swimming for endurance",
+        "duration": "35 minutes",
+        "calories": 280,
+        "intensity": "moderate",
+        "targets": {
+          "duration": "30-45 minutes",
+          "intensity": "Moderate",
+          "caloriesBurn": "200-300"
+        }
+      }
+    ],
+    "evening": [
+      {
+        "name": "Post-Dinner Walk",
+        "emoji": "🌙",
+        "description": "Gentle walk to aid digestion",
+        "duration": "20 minutes",
+        "calories": 100,
+        "intensity": "light",
+        "targets": {
+          "duration": "15-25 minutes",
+          "intensity": "Light",
+          "caloriesBurn": "80-120"
+        }
+      }
+    ]
+  },
+  "moderate": {
+    "morning": [
+      {
+        "name": "Dynamic Stretching",
+        "emoji": "🤸",
+        "description": "Active warm-up and flexibility routine",
+        "duration": "12 minutes",
+        "calories": 80,
+        "intensity": "light",
+        "targets": {
+          "duration": "10-15 minutes",
+          "intensity": "Light",
+          "caloriesBurn": "60-100"
+        }
+      },
+      {
+        "name": "Tai Chi Practice",
+        "emoji": "☯️",
+        "description": "Slow, controlled movements for balance and mindfulness",
+        "duration": "15 minutes",
+        "calories": 100,
+        "intensity": "light",
+        "targets": {
+          "duration": "10-15 minutes",
+          "intensity": "Light",
+          "caloriesBurn": "60-100"
+        }
+      }
+    ],
+    "midday": [
+      {
+        "name": "Resistance Band Workout",
+        "emoji": "🏋️",
+        "description": "Full body workout using resistance bands",
+        "duration": "25 minutes",
+        "calories": 180,
+        "intensity": "moderate",
+        "targets": {
+          "duration": "20-30 minutes",
+          "intensity": "Moderate",
+          "caloriesBurn": "150-220"
+        }
+      },
+      {
+        "name": "Cycling",
+        "emoji": "🚴",
+        "description": "Steady pace cycling for cardiovascular health",
+        "duration": "30 minutes",
+        "calories": 220,
+        "intensity": "moderate",
+        "targets": {
+          "duration": "20-30 minutes",
+          "intensity": "Moderate",
+          "caloriesBurn": "150-220"
+        }
+      },
+      {
+        "name": "Water Aerobics",
+        "emoji": "💧",
+        "description": "Low-impact exercises in water",
+        "duration": "25 minutes",
+        "calories": 160,
+        "intensity": "moderate",
+        "targets": {
+          "duration": "20-30 minutes",
+          "intensity": "Moderate",
+          "caloriesBurn": "150-220"
+        }
+      }
+    ],
+    "evening": [
+      {
+        "name": "Gentle Evening Walk",
+        "emoji": "🚶",
+        "description": "Relaxed pace walk for recovery",
+        "duration": "15 minutes",
+        "calories": 70,
+        "intensity": "light",
+        "targets": {
+          "duration": "10-20 minutes",
+          "intensity": "Light",
+          "caloriesBurn": "50-90"
+        }
+      }
+    ]
+  },
+  "maintenance": {
+    "morning": [
+      {
+        "name": "Morning Meditation Walk",
+        "emoji": "🧘",
+        "description": "Mindful walking combined with breathing exercises",
+        "duration": "10 minutes",
+        "calories": 50,
+        "intensity": "light",
+        "targets": {
+          "duration": "5-15 minutes",
+          "intensity": "Light",
+          "caloriesBurn": "30-80"
+        }
+      },
+      {
+        "name": "Gentle Yoga Flow",
+        "emoji": "🌱",
+        "description": "Restorative yoga sequence",
+        "duration": "12 minutes",
+        "calories": 60,
+        "intensity": "light",
+        "targets": {
+          "duration": "5-15 minutes",
+          "intensity": "Light",
+          "caloriesBurn": "30-80"
+        }
+      }
+    ],
+    "midday": [
+      {
+        "name": "Recreational Activities",
+        "emoji": "🎾",
+        "description": "Fun activities like badminton or dancing",
+        "duration": "30 minutes",
+        "calories": 200,
+        "intensity": "moderate",
+        "targets": {
+          "duration": "20-40 minutes",
+          "intensity": "Moderate",
+          "caloriesBurn": "120-250"
+        }
+      },
+      {
+        "name": "Garden Work",
+        "emoji": "🌿",
+        "description": "Active gardening and outdoor activities",
+        "duration": "25 minutes",
+        "calories": 140,
+        "intensity": "light_moderate",
+        "targets": {
+          "duration": "20-40 minutes",
+          "intensity": "Light to Moderate",
+          "caloriesBurn": "120-250"
+        }
+      }
+    ],
+    "evening": [
+      {
+        "name": "Leisure Walk",
+        "emoji": "🌅",
+        "description": "Casual walk for enjoyment and light activity",
+        "duration": "10 minutes",
+        "calories": 40,
+        "intensity": "light",
+        "targets": {
+          "duration": "5-15 minutes",
+          "intensity": "Light",
+          "caloriesBurn": "20-70"
+        }
+      }
+    ]
+  },
+  "exercise_guidelines": {
+    "intensive_phase": {
+      "weekly_frequency": "6 days per week",
+      "rest_days": 1,
+      "progression": "gradual_increase_in_duration",
+      "focus": "consistent_daily_movement_with_moderate_intensity_sessions"
+    },
+    "moderate_phase": {
+      "weekly_frequency": "5 days per week",
+      "rest_days": 2,
+      "progression": "maintain_consistency_add_variety",
+      "focus": "sustainable_routine_building"
+    },
+    "maintenance_phase": {
+      "weekly_frequency": "4-5 days per week",
+      "rest_days": "2-3",
+      "progression": "maintain_enjoyable_activities",
+      "focus": "lifestyle_integration_and_enjoyment"
+    }
+  },
+  "safety_considerations": {
+    "general": {
+      "warm_up": "always_include_5_minute_warm_up",
+      "cool_down": "always_include_5_minute_cool_down",
+      "hydration": "maintain_adequate_fluid_intake",
+      "glucose_monitoring": "check_glucose_if_diabetic_and_exercising_over_30_minutes"
+    },
+    "diabetes_specific": {
+      "timing": "avoid_exercise_during_peak_insulin_action",
+      "hypoglycemia_prevention": "carry_quick_acting_carbs_if_needed",
+      "foot_care": "inspect_feet_daily_wear_proper_footwear",
+      "intensity_monitoring": "use_talk_test_should_be_able_to_hold_conversation"
+    },
+    "contraindications": {
+      "high_intensity": ["uncontrolled_hypertension", "recent_heart_event", "severe_neuropathy"],
+      "weight_bearing": ["severe_joint_problems", "active_foot_ulcers"],
+      "swimming": ["open_wounds", "severe_skin_conditions"]
+    }
+  },
+  "progression_guidelines": {
+    "beginner": {
+      "week_1_2": "focus_on_consistency_low_intensity",
+      "week_3_4": "gradually_increase_duration",
+      "week_5_8": "add_moderate_intensity_sessions",
+      "week_9_plus": "maintain_routine_add_variety"
+    },
+    "intermediate": {
+      "week_1_2": "establish_routine_moderate_intensity",
+      "week_3_4": "increase_session_duration",
+      "week_5_8": "add_higher_intensity_intervals",
+      "week_9_plus": "focus_on_specific_fitness_goals"
+    },
+    "advanced": {
+      "week_1_2": "maintain_current_fitness_level",
+      "week_3_4": "add_sport_specific_activities",
+      "week_5_8": "focus_on_performance_goals",
+      "week_9_plus": "long_term_athletic_development"
+    }
+  },
+  "metabolic_benefits": {
+    "glucose_control": {
+      "immediate": "muscle_glucose_uptake_during_exercise",
+      "short_term": "improved_insulin_sensitivity_24_48_hours",
+      "long_term": "enhanced_glucose_metabolism_muscle_mass_preservation"
+    },
+    "cardiovascular": {
+      "immediate": "improved_circulation_heart_rate_variability",
+      "short_term": "reduced_blood_pressure_improved_lipid_profile",
+      "long_term": "reduced_cardiovascular_disease_risk"
+    },
+    "weight_management": {
+      "immediate": "calorie_expenditure_during_activity",
+      "short_term": "elevated_metabolism_post_exercise",
+      "long_term": "preserved_lean_body_mass_improved_body_composition"
+    }
+  },
+  "timing_optimization": {
+    "morning_benefits": [
+      "consistent_routine_establishment",
+      "improved_glucose_control_throughout_day",
+      "enhanced_mood_and_energy",
+      "better_sleep_quality"
+    ],
+    "post_meal_benefits": [
+      "reduced_postprandial_glucose_spike",
+      "improved_nutrient_utilization",
+      "better_digestive_health"
+    ],
+    "evening_considerations": [
+      "avoid_high_intensity_3_hours_before_bed",
+      "gentle_activities_promote_relaxation",
+      "consistent_timing_supports_circadian_rhythm"
+    ]
+  },
+  "activity_modifications": {
+    "limited_mobility": {
+      "chair_exercises": "seated_movements_for_upper_body_and_core",
+      "pool_therapy": "water_based_exercises_for_joint_support",
+      "resistance_bands": "adaptable_strength_training"
+    },
+    "joint_issues": {
+      "low_impact": "swimming_cycling_elliptical_machines",
+      "flexibility": "yoga_tai_chi_gentle_stretching",
+      "strength": "isometric_exercises_light_weights"
+    },
+    "neuropathy": {
+      "balance_training": "standing_exercises_with_support",
+      "non_weight_bearing": "swimming_seated_exercises",
+      "foot_protection": "proper_footwear_daily_inspection"
+    }
+  }
+}

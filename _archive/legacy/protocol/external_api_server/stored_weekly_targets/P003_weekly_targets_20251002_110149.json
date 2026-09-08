@@ -1,0 +1,543 @@
+{
+  "generated_date": "2025-10-02T05:31:31.205686Z",
+  "overall_projections": {
+    "expected_hba1c_reduction": 0.33,
+    "expected_weight_loss_kg": 2.8,
+    "final_projected_hba1c_pct": 8.77,
+    "final_projected_weight_kg": 82.2,
+    "probability_remission": 0.25,
+    "safety_score": 1
+  },
+  "patient_id": "amit_patel_001",
+  "program_duration": 12,
+  "weekly_targets": [
+    {
+      "ideal_targets": {
+        "bodyfat_pct": 26.6,
+        "cv_pct": 28.6,
+        "energy_deficit_kcal": 800,
+        "fbg_mgdl": 166,
+        "glycemic_score": 60,
+        "hba1c_pct": 9.02,
+        "liver_score": 42,
+        "metabolic_score": 23,
+        "overall_score": 57,
+        "pancreatic_score": 41,
+        "safety_score": 100,
+        "stability_score": 71,
+        "tir_pct": 63.3,
+        "ttb_min": 285,
+        "weight_kg": 84.4
+      },
+      "milestones": [],
+      "monitoring": {
+        "glucose_frequency": "daily_cgm",
+        "medication_review": false,
+        "weight_check": "weekly"
+      },
+      "targets": {
+        "bodyfat_pct": 27,
+        "cv_pct": 28.9,
+        "energy_deficit_kcal": 300,
+        "fbg_mgdl": 167,
+        "glycemic_score": 56,
+        "hba1c_pct": 9.07,
+        "liver_score": 34,
+        "metabolic_score": 19,
+        "overall_score": 54,
+        "pancreatic_score": 37,
+        "safety_score": 100,
+        "stability_score": 69,
+        "tir_pct": 62.4,
+        "ttb_min": 292,
+        "weight_kg": 84.8
+      },
+      "week": 1
+    },
+    {
+      "ideal_targets": {
+        "bodyfat_pct": 25.8,
+        "cv_pct": 28.2,
+        "energy_deficit_kcal": 800,
+        "fbg_mgdl": 163,
+        "glycemic_score": 61,
+        "hba1c_pct": 8.94,
+        "liver_score": 47,
+        "metabolic_score": 26,
+        "overall_score": 59,
+        "pancreatic_score": 45,
+        "safety_score": 100,
+        "stability_score": 71,
+        "tir_pct": 64.6,
+        "ttb_min": 276,
+        "weight_kg": 83.8
+      },
+      "milestones": [],
+      "monitoring": {
+        "glucose_frequency": "daily_cgm",
+        "medication_review": false,
+        "weight_check": "weekly"
+      },
+      "targets": {
+        "bodyfat_pct": 26.8,
+        "cv_pct": 28.7,
+        "energy_deficit_kcal": 300,
+        "fbg_mgdl": 166,
+        "glycemic_score": 56,
+        "hba1c_pct": 9.05,
+        "liver_score": 37,
+        "metabolic_score": 20,
+        "overall_score": 54,
+        "pancreatic_score": 38,
+        "safety_score": 100,
+        "stability_score": 69,
+        "tir_pct": 62.9,
+        "ttb_min": 289,
+        "weight_kg": 84.5
+      },
+      "week": 2
+    },
+    {
+      "ideal_targets": {
+        "bodyfat_pct": 25.1,
+        "cv_pct": 27.8,
+        "energy_deficit_kcal": 800,
+        "fbg_mgdl": 161,
+        "glycemic_score": 61,
+        "hba1c_pct": 8.86,
+        "liver_score": 53,
+        "metabolic_score": 29,
+        "overall_score": 61,
+        "pancreatic_score": 47,
+        "safety_score": 100,
+        "stability_score": 71,
+        "tir_pct": 65.8,
+        "ttb_min": 266,
+        "weight_kg": 83.1
+      },
+      "milestones": [],
+      "monitoring": {
+        "glucose_frequency": "daily_cgm",
+        "medication_review": false,
+        "weight_check": "weekly"
+      },
+      "targets": {
+        "bodyfat_pct": 26.5,
+        "cv_pct": 28.6,
+        "energy_deficit_kcal": 300,
+        "fbg_mgdl": 166,
+        "glycemic_score": 57,
+        "hba1c_pct": 9.02,
+        "liver_score": 38,
+        "metabolic_score": 21,
+        "overall_score": 55,
+        "pancreatic_score": 38,
+        "safety_score": 100,
+        "stability_score": 69,
+        "tir_pct": 63.3,
+        "ttb_min": 286,
+        "weight_kg": 84.3
+      },
+      "week": 3
+    },
+    {
+      "ideal_targets": {
+        "bodyfat_pct": 24.4,
+        "cv_pct": 27.4,
+        "energy_deficit_kcal": 800,
+        "fbg_mgdl": 158,
+        "glycemic_score": 62,
+        "hba1c_pct": 8.78,
+        "liver_score": 68,
+        "metabolic_score": 40,
+        "overall_score": 66,
+        "pancreatic_score": 51,
+        "safety_score": 100,
+        "stability_score": 71,
+        "tir_pct": 67.1,
+        "ttb_min": 257,
+        "weight_kg": 82.5
+      },
+      "milestones": [],
+      "monitoring": {
+        "glucose_frequency": "daily_cgm",
+        "lab_tests": [
+          "hba1c",
+          "basic_metabolic_panel"
+        ],
+        "medication_review": true,
+        "weight_check": "weekly"
+      },
+      "targets": {
+        "bodyfat_pct": 26.2,
+        "cv_pct": 28.5,
+        "energy_deficit_kcal": 300,
+        "fbg_mgdl": 165,
+        "glycemic_score": 57,
+        "hba1c_pct": 8.99,
+        "liver_score": 40,
+        "metabolic_score": 22,
+        "overall_score": 55,
+        "pancreatic_score": 39,
+        "safety_score": 100,
+        "stability_score": 69,
+        "tir_pct": 63.7,
+        "ttb_min": 283,
+        "weight_kg": 84.1
+      },
+      "week": 4
+    },
+    {
+      "ideal_targets": {
+        "bodyfat_pct": 23.7,
+        "cv_pct": 27,
+        "energy_deficit_kcal": 800,
+        "fbg_mgdl": 156,
+        "glycemic_score": 63,
+        "hba1c_pct": 8.7,
+        "liver_score": 73,
+        "metabolic_score": 44,
+        "overall_score": 68,
+        "pancreatic_score": 53,
+        "safety_score": 100,
+        "stability_score": 71,
+        "tir_pct": 68.4,
+        "ttb_min": 247,
+        "weight_kg": 81.9
+      },
+      "milestones": [],
+      "monitoring": {
+        "glucose_frequency": "daily_cgm",
+        "medication_review": false,
+        "weight_check": "weekly"
+      },
+      "targets": {
+        "bodyfat_pct": 25.9,
+        "cv_pct": 28.3,
+        "energy_deficit_kcal": 300,
+        "fbg_mgdl": 164,
+        "glycemic_score": 57,
+        "hba1c_pct": 8.96,
+        "liver_score": 42,
+        "metabolic_score": 24,
+        "overall_score": 56,
+        "pancreatic_score": 40,
+        "safety_score": 100,
+        "stability_score": 69,
+        "tir_pct": 64.1,
+        "ttb_min": 280,
+        "weight_kg": 83.8
+      },
+      "week": 5
+    },
+    {
+      "ideal_targets": {
+        "bodyfat_pct": 22.9,
+        "cv_pct": 26.6,
+        "energy_deficit_kcal": 800,
+        "fbg_mgdl": 154,
+        "glycemic_score": 64,
+        "hba1c_pct": 8.62,
+        "liver_score": 78,
+        "metabolic_score": 48,
+        "overall_score": 71,
+        "pancreatic_score": 56,
+        "safety_score": 100,
+        "stability_score": 79,
+        "tir_pct": 69.7,
+        "ttb_min": 237,
+        "weight_kg": 81.3
+      },
+      "milestones": [],
+      "monitoring": {
+        "glucose_frequency": "daily_cgm",
+        "medication_review": false,
+        "weight_check": "weekly"
+      },
+      "targets": {
+        "bodyfat_pct": 25.7,
+        "cv_pct": 28.2,
+        "energy_deficit_kcal": 300,
+        "fbg_mgdl": 163,
+        "glycemic_score": 58,
+        "hba1c_pct": 8.94,
+        "liver_score": 44,
+        "metabolic_score": 25,
+        "overall_score": 57,
+        "pancreatic_score": 42,
+        "safety_score": 100,
+        "stability_score": 69,
+        "tir_pct": 64.6,
+        "ttb_min": 277,
+        "weight_kg": 83.6
+      },
+      "week": 6
+    },
+    {
+      "ideal_targets": {
+        "bodyfat_pct": 22.2,
+        "cv_pct": 26.2,
+        "energy_deficit_kcal": 800,
+        "fbg_mgdl": 151,
+        "glycemic_score": 65,
+        "hba1c_pct": 8.54,
+        "liver_score": 83,
+        "metabolic_score": 54,
+        "overall_score": 73,
+        "pancreatic_score": 58,
+        "safety_score": 100,
+        "stability_score": 79,
+        "tir_pct": 71,
+        "ttb_min": 228,
+        "weight_kg": 80.7
+      },
+      "milestones": [],
+      "monitoring": {
+        "glucose_frequency": "daily_cgm",
+        "medication_review": false,
+        "weight_check": "weekly"
+      },
+      "targets": {
+        "bodyfat_pct": 25.4,
+        "cv_pct": 28,
+        "energy_deficit_kcal": 300,
+        "fbg_mgdl": 162,
+        "glycemic_score": 58,
+        "hba1c_pct": 8.91,
+        "liver_score": 46,
+        "metabolic_score": 26,
+        "overall_score": 58,
+        "pancreatic_score": 43,
+        "safety_score": 100,
+        "stability_score": 69,
+        "tir_pct": 65,
+        "ttb_min": 273,
+        "weight_kg": 83.4
+      },
+      "week": 7
+    },
+    {
+      "ideal_targets": {
+        "bodyfat_pct": 21.5,
+        "cv_pct": 25.8,
+        "energy_deficit_kcal": 800,
+        "fbg_mgdl": 149,
+        "glycemic_score": 66,
+        "hba1c_pct": 8.46,
+        "liver_score": 83,
+        "metabolic_score": 55,
+        "overall_score": 74,
+        "pancreatic_score": 60,
+        "safety_score": 100,
+        "stability_score": 79,
+        "tir_pct": 72.2,
+        "ttb_min": 218,
+        "weight_kg": 80.1
+      },
+      "milestones": [],
+      "monitoring": {
+        "glucose_frequency": "daily_cgm",
+        "lab_tests": [
+          "hba1c",
+          "basic_metabolic_panel"
+        ],
+        "medication_review": true,
+        "weight_check": "weekly"
+      },
+      "targets": {
+        "bodyfat_pct": 25.1,
+        "cv_pct": 27.9,
+        "energy_deficit_kcal": 300,
+        "fbg_mgdl": 161,
+        "glycemic_score": 58,
+        "hba1c_pct": 8.88,
+        "liver_score": 48,
+        "metabolic_score": 27,
+        "overall_score": 58,
+        "pancreatic_score": 44,
+        "safety_score": 100,
+        "stability_score": 69,
+        "tir_pct": 65.4,
+        "ttb_min": 270,
+        "weight_kg": 83.1
+      },
+      "week": 8
+    },
+    {
+      "ideal_targets": {
+        "bodyfat_pct": 20.8,
+        "cv_pct": 25.4,
+        "energy_deficit_kcal": 800,
+        "fbg_mgdl": 146,
+        "glycemic_score": 67,
+        "hba1c_pct": 8.38,
+        "liver_score": 83,
+        "metabolic_score": 57,
+        "overall_score": 75,
+        "pancreatic_score": 61,
+        "safety_score": 100,
+        "stability_score": 79,
+        "tir_pct": 73.5,
+        "ttb_min": 209,
+        "weight_kg": 79.4
+      },
+      "milestones": [],
+      "monitoring": {
+        "glucose_frequency": "daily_cgm",
+        "medication_review": false,
+        "weight_check": "weekly"
+      },
+      "targets": {
+        "bodyfat_pct": 24.8,
+        "cv_pct": 27.8,
+        "energy_deficit_kcal": 300,
+        "fbg_mgdl": 161,
+        "glycemic_score": 58,
+        "hba1c_pct": 8.85,
+        "liver_score": 60,
+        "metabolic_score": 34,
+        "overall_score": 62,
+        "pancreatic_score": 44,
+        "safety_score": 100,
+        "stability_score": 69,
+        "tir_pct": 65.8,
+        "ttb_min": 267,
+        "weight_kg": 82.9
+      },
+      "week": 9
+    },
+    {
+      "ideal_targets": {
+        "bodyfat_pct": 20,
+        "cv_pct": 25,
+        "energy_deficit_kcal": 800,
+        "fbg_mgdl": 144,
+        "glycemic_score": 67,
+        "hba1c_pct": 8.3,
+        "liver_score": 97,
+        "metabolic_score": 70,
+        "overall_score": 79,
+        "pancreatic_score": 62,
+        "safety_score": 100,
+        "stability_score": 79,
+        "tir_pct": 74.8,
+        "ttb_min": 199,
+        "weight_kg": 78.8
+      },
+      "milestones": [],
+      "monitoring": {
+        "glucose_frequency": "daily_cgm",
+        "medication_review": false,
+        "weight_check": "weekly"
+      },
+      "targets": {
+        "bodyfat_pct": 24.6,
+        "cv_pct": 27.6,
+        "energy_deficit_kcal": 300,
+        "fbg_mgdl": 160,
+        "glycemic_score": 59,
+        "hba1c_pct": 8.83,
+        "liver_score": 61,
+        "metabolic_score": 35,
+        "overall_score": 62,
+        "pancreatic_score": 45,
+        "safety_score": 100,
+        "stability_score": 69,
+        "tir_pct": 66.3,
+        "ttb_min": 264,
+        "weight_kg": 82.7
+      },
+      "week": 10
+    },
+    {
+      "ideal_targets": {
+        "bodyfat_pct": 19.3,
+        "cv_pct": 24.6,
+        "energy_deficit_kcal": 800,
+        "fbg_mgdl": 142,
+        "glycemic_score": 68,
+        "hba1c_pct": 8.22,
+        "liver_score": 97,
+        "metabolic_score": 71,
+        "overall_score": 80,
+        "pancreatic_score": 63,
+        "safety_score": 100,
+        "stability_score": 79,
+        "tir_pct": 76.1,
+        "ttb_min": 189,
+        "weight_kg": 78.2
+      },
+      "milestones": [],
+      "monitoring": {
+        "glucose_frequency": "daily_cgm",
+        "medication_review": false,
+        "weight_check": "weekly"
+      },
+      "targets": {
+        "bodyfat_pct": 24.3,
+        "cv_pct": 27.5,
+        "energy_deficit_kcal": 300,
+        "fbg_mgdl": 159,
+        "glycemic_score": 59,
+        "hba1c_pct": 8.8,
+        "liver_score": 63,
+        "metabolic_score": 37,
+        "overall_score": 63,
+        "pancreatic_score": 47,
+        "safety_score": 100,
+        "stability_score": 69,
+        "tir_pct": 66.7,
+        "ttb_min": 261,
+        "weight_kg": 82.5
+      },
+      "week": 11
+    },
+    {
+      "ideal_targets": {
+        "bodyfat_pct": 18.6,
+        "cv_pct": 24.2,
+        "energy_deficit_kcal": 800,
+        "fbg_mgdl": 139,
+        "glycemic_score": 69,
+        "hba1c_pct": 8.14,
+        "liver_score": 97,
+        "metabolic_score": 73,
+        "overall_score": 82,
+        "pancreatic_score": 69,
+        "safety_score": 100,
+        "stability_score": 87,
+        "tir_pct": 77.4,
+        "ttb_min": 180,
+        "weight_kg": 77.6
+      },
+      "milestones": [],
+      "monitoring": {
+        "glucose_frequency": "daily_cgm",
+        "lab_tests": [
+          "hba1c",
+          "basic_metabolic_panel"
+        ],
+        "medication_review": true,
+        "weight_check": "weekly"
+      },
+      "targets": {
+        "bodyfat_pct": 24,
+        "cv_pct": 27.4,
+        "energy_deficit_kcal": 300,
+        "fbg_mgdl": 158,
+        "glycemic_score": 59,
+        "hba1c_pct": 8.77,
+        "liver_score": 66,
+        "metabolic_score": 39,
+        "overall_score": 64,
+        "pancreatic_score": 48,
+        "safety_score": 100,
+        "stability_score": 69,
+        "tir_pct": 67.1,
+        "ttb_min": 258,
+        "weight_kg": 82.2
+      },
+      "week": 12
+    }
+  ]
+}

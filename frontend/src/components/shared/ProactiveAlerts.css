@@ -1,0 +1,217 @@
+.pa-container {
+  position: relative;
+  display: inline-block;
+}
+
+.pa-bell-btn {
+  background: var(--r365-bg-surface);
+  border: 1px solid var(--r365-border);
+  color: var(--r365-fg-2);
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.2s ease;
+  margin-right: 12px;
+}
+
+.pa-bell-btn:hover {
+  background: var(--r365-bg-subtle);
+  color: var(--r365-fg-1);
+}
+
+.pa-bell-pulse {
+  animation: pa-pulse 2s infinite;
+}
+
+@keyframes pa-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
+  70% { box-shadow: 0 0 0 6px rgba(239, 68, 68, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+}
+
+.pa-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #fff;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--r365-bg-app);
+}
+
+.pa-badge-critical {
+  background: var(--r365-critical);
+}
+
+.pa-badge-warning {
+  background: var(--r365-warning);
+}
+
+.pa-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 340px;
+  background: var(--r365-bg-surface);
+  border: 1px solid var(--r365-border);
+  border-radius: 12px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: pa-slideDown 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes pa-slideDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.pa-drop-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--r365-border);
+  background: var(--r365-bg-subtle);
+}
+
+.pa-drop-header h4 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--r365-fg-1);
+}
+
+.pa-drop-count {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--r365-brand);
+  background: var(--r365-brand-soft);
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+
+.pa-alert-list {
+  max-height: 400px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.pa-empty {
+  padding: 32px 20px;
+  text-align: center;
+  color: var(--r365-fg-3);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.pa-alert-item {
+  display: flex;
+  gap: 12px;
+  padding: 16px;
+  border-bottom: 1px solid var(--r365-border);
+  transition: background 0.15s;
+  cursor: default;
+}
+
+.pa-alert-item:last-child {
+  border-bottom: none;
+}
+
+.pa-alert-item:hover {
+  background: var(--r365-bg-subtle);
+}
+
+.pa-alert-icon {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+}
+
+.pa-type-critical .pa-alert-icon {
+  background: #FEE2E2;
+  color: #EF4444;
+}
+
+.pa-type-warning .pa-alert-icon {
+  background: #FEF3C7;
+  color: #F59E0B;
+}
+
+.pa-type-info .pa-alert-icon {
+  background: #E0E7FF;
+  color: #6366F1;
+}
+
+.pa-alert-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--r365-fg-1);
+  margin-bottom: 4px;
+}
+
+.pa-alert-desc {
+  font-size: 12px;
+  color: var(--r365-fg-3);
+  line-height: 1.5;
+}
+
+.pa-alert-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.pa-alert-actions button {
+  border: 1px solid var(--r365-border);
+  background: var(--r365-bg-surface);
+  color: var(--r365-fg-2);
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 650;
+  padding: 4px 7px;
+  cursor: pointer;
+}
+
+.pa-drop-footer {
+  padding: 12px;
+  border-top: 1px solid var(--r365-border);
+  display: flex;
+  justify-content: center;
+  background: var(--r365-bg-app);
+}
+
+.pa-mark-btn {
+  background: none;
+  border: none;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--r365-fg-3);
+  cursor: pointer;
+  transition: color 0.15s;
+}
+
+.pa-mark-btn:hover {
+  color: var(--r365-fg-1);
+}

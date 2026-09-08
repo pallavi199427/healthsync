@@ -1,0 +1,57 @@
+{
+  "metrics": {
+    "fbg_mgdl": {
+      "direction": "down",
+      "target_band": {
+        "lo": 85,
+        "hi": 99
+      },
+      "scale": "prp_mad",
+      "weight": 0.25
+    },
+    "ttb_min": {
+      "direction": "down",
+      "target_band": {
+        "hi": 180
+      },
+      "scale": "prp_mad",
+      "weight": 0.25
+    },
+    "cv_pct": {
+      "direction": "down",
+      "target_band": {
+        "hi": 28
+      },
+      "scale": "prp_mad",
+      "weight": 0.2
+    },
+    "tir_pct": {
+      "direction": "up",
+      "target_band": {
+        "lo": 80
+      },
+      "scale": "prp_mad",
+      "weight": 0.2
+    },
+    "lc_z": {
+      "direction": "down",
+      "target_band": {
+        "hi": -0.5
+      },
+      "scale": "abs1",
+      "weight": 0.1
+    }
+  },
+  "aggregation": {
+    "method": "logistic",
+    "clip": 6.0
+  },
+  "blend": {
+    "overall": {
+      "interim": 0.5,
+      "final": 0.3,
+      "momentum": 0.1,
+      "adherence": 0.1
+    }
+  }
+}

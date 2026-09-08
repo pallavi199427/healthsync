@@ -1,0 +1,87 @@
+/* OLD STYLES - KEEP FOR COMPATIBILITY BUT HIDE */
+    .status-pill {
+      display: none;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: clamp(11px, 2vw, 13px);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: rgba(59, 130, 246, 0.16);
+      color: #93c5fd;
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-pill::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+      animation: breathe 2s ease-in-out infinite;
+    }
+
+    .status-pill.connected {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: rgba(16, 185, 129, 0.35);
+      color: #6ee7b7;
+    }
+
+    .status-pill.error {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+    }
+
+    .status-pill.connecting::before {
+      animation: pulse 1s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    .metrics {
+      display: flex;
+      gap: clamp(12px, 3vw, 24px);
+      align-items: flex-end;
+      flex-wrap: wrap;
+    }
+
+    .metric {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: clamp(100px, 20vw, 120px);
+    }
+
+    .metric-label {
+      font-size: clamp(9px, 1.8vw, 11px);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .metric-value {
+      font-size: clamp(18px, 4vw, 22px);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      transition: color 0.3s ease;
+    }
+
+    .metric-value.warning {
+      color: var(--warning-light);
+      animation: pulse 1s ease-in-out infinite;
+    }
+
+    .metric-value.danger {
+      color: var(--danger);
+      animation: pulse 0.5s ease-in-out infinite;
+    }
+
+    

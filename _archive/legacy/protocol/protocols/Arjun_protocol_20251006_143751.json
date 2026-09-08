@@ -1,0 +1,317 @@
+{
+  "patient": {
+    "age": 54,
+    "name": "Arjun Dhananjaya",
+    "phaseGoal": "Intensive phase focused on rapid fat loss from liver and pancreas",
+    "currentWeek": 1,
+    "currentPhase": "Phase 1: Visceral Fat Clearance",
+    "weeklyTarget": "Liver/Visceral Clearance (≈12–14 weeks): Primary goal: reduce liver/visceral fat to normalize hepatic insulin sensitivity and suppress excess hepatic glucose output",
+    "progressPercentage": 15,
+    "culturalPreferences": "western"
+  },
+  "mealPlan": {
+    "dailySchedule": [
+      {
+        "status": "completed",
+        "mealType": "breakfast",
+        "timeWindow": "8:00 AM - 9:00 AM",
+        "exampleMeals": [
+          {
+            "name": "Chicken breast with Sweet potato",
+            "emoji": "🍽️",
+            "description": "42.7g protein + Sweet potato (100g carbs) + vegetables",
+            "culturalName": "Breakfast",
+            "nutritionalContent": {
+              "fat": 44.4,
+              "carbs": 100,
+              "protein": 42.7,
+              "calories": 970
+            }
+          }
+        ],
+        "nutritionalTargets": {
+          "fat": "39.4-49.4g",
+          "carbs": "95-105g",
+          "protein": "37.7-47.7g",
+          "calories": "920-1020"
+        },
+        "meal_metadata": {
+          "is_zero_carb": false,
+          "is_primary_carb_meal": true
+        }
+      },
+      {
+        "status": "completed",
+        "mealType": "lunch",
+        "timeWindow": "1:00 PM - 2:00 PM",
+        "exampleMeals": [
+          {
+            "name": "Zero-Carb Meal",
+            "emoji": "",
+            "description": "Grilled salmon with steamed broccoli, mixed green salad with olive oil",
+            "culturalName": "Lunch",
+            "nutritionalContent": {
+              "fat": 14.7,
+              "carbs": 0,
+              "protein": 42.7,
+              "calories": 303
+            }
+          }
+        ],
+        "nutritionalTargets": {
+          "fat": "9.7-19.7g",
+          "carbs": "0-5g",
+          "protein": "37.7-47.7g",
+          "calories": "253-353"
+        },
+        "meal_metadata": {
+          "is_zero_carb": true,
+          "is_primary_carb_meal": false
+        }
+      },
+      {
+        "status": "completed",
+        "mealType": "dinner",
+        "timeWindow": "7:00 PM - 8:00 PM",
+        "exampleMeals": [
+          {
+            "name": "Zero-Carb Meal",
+            "emoji": "",
+            "description": "Grilled salmon with steamed broccoli, mixed green salad with olive oil",
+            "culturalName": "Dinner",
+            "nutritionalContent": {
+              "fat": 14.7,
+              "carbs": 0,
+              "protein": 42.7,
+              "calories": 303
+            }
+          }
+        ],
+        "nutritionalTargets": {
+          "fat": "9.7-19.7g",
+          "carbs": "0-5g",
+          "protein": "37.7-47.7g",
+          "calories": "253-353"
+        },
+        "meal_metadata": {
+          "is_zero_carb": true,
+          "is_primary_carb_meal": false
+        }
+      }
+    ],
+    "meal_planning_strategy": {
+      "meal_count": 3,
+      "carb_strategy": "aggressive",
+      "fasting_hours": 12,
+      "eating_window_hours": 12,
+      "strategy_description": "ALL daily carbs concentrated in ONE selected meal only"
+    }
+  },
+  "mealPlanningConfig": {
+    "meal_count": 3,
+    "carb_strategy": "aggressive",
+    "selected_meal_for_carbs": 1,
+    "meal_names": [
+      "Breakfast",
+      "Lunch",
+      "Dinner"
+    ]
+  },
+  "activityPlan": {
+    "dailySchedule": []
+  },
+  "safetyProtocol": {
+    "protocolLimits": {
+      "minProtein": "64g/day",
+      "minCalories": "1418/day",
+      "maxFastingPeriod": "16 hours"
+    },
+    "cautionSymptoms": [
+      "Persistent nausea",
+      "Unusual fatigue or weakness",
+      "Dizziness when standing",
+      "Severe headaches"
+    ],
+    "emergencyContact": "+91-XXX-XXXX",
+    "contraindications": [
+      "History of gallstones or pancreatitis",
+      "Severe cardiovascular disease"
+    ],
+    "emergencySymptoms": [
+      "Severe abdominal pain lasting >2 hours",
+      "Jaundice (yellow skin or eyes)",
+      "Pain radiating to back or shoulder",
+      "Persistent vomiting"
+    ]
+  },
+  "medicationSchedule": {
+    "dailySchedule": [
+      {
+        "status": "upcoming",
+        "timeSlot": "morning",
+        "timeWindow": "7:30 AM - 8:30 AM",
+        "timeOfDay": "morning",
+        "medications": [
+          {
+            "name": "melmet",
+            "dose": "500mg",
+            "type": "prescription",
+            "emoji": "💊",
+            "reason": "Medication",
+            "instructions": "Take 1 tablet with breakfast"
+          }
+        ]
+      },
+      {
+        "status": "upcoming",
+        "timeSlot": "morning",
+        "timeWindow": "7:30 AM - 8:30 AM",
+        "timeOfDay": "morning",
+        "medications": [
+          {
+            "name": "udapa ",
+            "dose": "5mg",
+            "type": "prescription",
+            "emoji": "💊",
+            "reason": "Medication",
+            "instructions": "Take 1 tablet with breakfast"
+          }
+        ]
+      },
+      {
+        "status": "upcoming",
+        "timeSlot": "afternoon",
+        "timeWindow": "1:15 PM - 2:15 PM",
+        "timeOfDay": "afternoon",
+        "medications": [
+          {
+            "name": "vobose ",
+            "dose": "0.2",
+            "type": "prescription",
+            "emoji": "💊",
+            "reason": "Medication",
+            "instructions": "Take 1 tablet with lunch"
+          }
+        ]
+      },
+      {
+        "status": "upcoming",
+        "timeSlot": "afternoon",
+        "timeWindow": "1:15 PM - 2:15 PM",
+        "timeOfDay": "afternoon",
+        "medications": [
+          {
+            "name": "melmet",
+            "dose": "2 × 500mg",
+            "type": "prescription",
+            "emoji": "💊",
+            "reason": "Medication",
+            "instructions": "Take 2 tablets with lunch"
+          }
+        ]
+      },
+      {
+        "status": "upcoming",
+        "timeSlot": "night",
+        "timeWindow": "7:00 PM - 8:00 PM",
+        "timeOfDay": "night",
+        "medications": [
+          {
+            "name": "deplatt",
+            "dose": "75",
+            "type": "prescription",
+            "emoji": "💊",
+            "reason": "Medication",
+            "instructions": "Take 1 tablet with dinner"
+          }
+        ]
+      },
+      {
+        "status": "upcoming",
+        "timeSlot": "night",
+        "timeWindow": "7:00 PM - 8:00 PM",
+        "timeOfDay": "night",
+        "medications": [
+          {
+            "name": "rosuvas ",
+            "dose": "5mg",
+            "type": "prescription",
+            "emoji": "💊",
+            "reason": "Medication",
+            "instructions": "Take 1 tablet with dinner"
+          }
+        ]
+      },
+      {
+        "status": "upcoming",
+        "timeSlot": "night",
+        "timeWindow": "7:00 PM - 8:00 PM",
+        "timeOfDay": "night",
+        "medications": [
+          {
+            "name": "melmet",
+            "dose": "500mg",
+            "type": "prescription",
+            "emoji": "💊",
+            "reason": "Medication",
+            "instructions": "Take 1 tablet with dinner"
+          }
+        ]
+      },
+      {
+        "status": "upcoming",
+        "timeSlot": "night",
+        "timeWindow": "7:00 PM - 8:00 PM",
+        "timeOfDay": "night",
+        "medications": [
+          {
+            "name": "udapa ",
+            "dose": "5mg",
+            "type": "prescription",
+            "emoji": "💊",
+            "reason": "Medication",
+            "instructions": "Take 1 tablet with dinner"
+          }
+        ]
+      }
+    ]
+  },
+  "protocolOverview": {
+    "currentStage": {
+      "name": "Phase 1: Visceral Fat Clearance",
+      "duration": "12 weeks",
+      "description": "Intensive phase focused on rapid fat loss from liver and pancreas",
+      "expectedOutcome": "Restore pancreatic function and improve insulin sensitivity"
+    },
+    "upcomingStages": [
+      {
+        "name": "Stage 2: Pancreatic Reset & Transition",
+        "description": "Gradual calorie increase while pancreas heals and adapts"
+      },
+      {
+        "name": "Stage 3: Long-Term Maintenance",
+        "description": "Sustainable lifestyle to ensure lifelong remission"
+      }
+    ],
+    "primaryObjective": "Achieve Type 2 Diabetes remission by significantly reducing liver and visceral fat, restoring natural blood sugar management",
+    "remissionDefinition": "HbA1c below 6.5% for at least 3 months after stopping all glucose-lowering medications"
+  },
+  "macroTargets": {
+    "total_calories": 1576,
+    "protein_g": 128.0,
+    "carb_g": 100,
+    "fat_g": 73.8,
+    "protein_pct": 32.5,
+    "carb_pct": 25.4,
+    "fat_pct": 42.1,
+    "tdee": 2476,
+    "deficit_kcal": -900,
+    "insulin_resistance_level": "moderate",
+    "program_intensity": "intensive",
+    "validation": {
+      "deficit_safe": true,
+      "min_fat_applied": false,
+      "total_check": 1576
+    }
+  }
+}

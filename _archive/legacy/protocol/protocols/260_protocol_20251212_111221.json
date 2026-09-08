@@ -1,0 +1,201 @@
+{
+  "patient": {
+    "age": 27,
+    "name": "Asma  Siddiqua",
+    "phaseGoal": "Maintenance phase for long-term remission",
+    "currentWeek": 1,
+    "currentPhase": "Phase 1: Remission Maintenance",
+    "weeklyTarget": "Remission Maintenance (ongoing): Sustain metabolic improvements and prevent recurrence",
+    "progressPercentage": 35,
+    "dietPreferences": [
+      "vegetarian"
+    ]
+  },
+  "mealPlan": {
+    "dailySchedule": [
+      {
+        "status": "completed",
+        "mealType": "breakfast",
+        "timeWindow": "8:00 AM - 9:00 AM",
+        "exampleMeals": [
+          {
+            "name": "Zero-Carb Meal",
+            "emoji": "",
+            "description": "Grilled salmon with steamed broccoli, mixed green salad with olive oil",
+            "culturalName": "Breakfast",
+            "nutritionalContent": {
+              "fat": 33.0,
+              "carbs": 0,
+              "protein": 51.2,
+              "calories": 502
+            }
+          }
+        ],
+        "nutritionalTargets": {
+          "fat": "28.0-38.0g",
+          "carbs": "0-5g",
+          "protein": "46.2-56.2g",
+          "calories": "452-552"
+        },
+        "meal_metadata": {
+          "is_zero_carb": true,
+          "is_primary_carb_meal": false
+        }
+      },
+      {
+        "status": "completed",
+        "mealType": "dinner",
+        "timeWindow": "7:00 PM - 8:00 PM",
+        "exampleMeals": [
+          {
+            "name": "Salmon with Quinoa",
+            "emoji": "🍽️",
+            "description": "51.2g protein + Quinoa (50.0g carbs) + vegetables",
+            "culturalName": "Dinner",
+            "nutritionalContent": {
+              "fat": 42.9,
+              "carbs": 50.0,
+              "protein": 51.2,
+              "calories": 791
+            }
+          }
+        ],
+        "nutritionalTargets": {
+          "fat": "37.9-47.9g",
+          "carbs": "45.0-55.0g",
+          "protein": "46.2-56.2g",
+          "calories": "741-841"
+        },
+        "meal_metadata": {
+          "is_zero_carb": false,
+          "is_primary_carb_meal": false
+        }
+      }
+    ],
+    "meal_planning_strategy": {
+      "meal_count": 2,
+      "carb_strategy": "moderate",
+      "fasting_hours": 16,
+      "eating_window_hours": 8,
+      "strategy_description": "Skip carbs in ONE meal, distribute remaining carbs across other meals"
+    }
+  },
+  "mealPlanningConfig": {
+    "meal_count": 2,
+    "carb_strategy": "moderate",
+    "selected_meal_for_carbs": 1,
+    "meal_names": [
+      "Breakfast",
+      "Dinner"
+    ],
+    "two_meal_choice": "breakfast_dinner"
+  },
+  "activityPlan": {
+    "dailySchedule": [
+      {
+        "status": "completed",
+        "targets": {
+          "duration": "39 minutes",
+          "intensity": "Vigorous",
+          "caloriesBurn": "317"
+        },
+        "timeSlot": "afternoon",
+        "timeWindow": "3:15 PM - 4:15 PM",
+        "exampleRoutines": [
+          {
+            "name": "Aerobics (General)",
+            "emoji": "💃",
+            "details": {
+              "calories": 317,
+              "duration": "39 minutes"
+            },
+            "description": "Vigorous intensity aerobics (general)"
+          }
+        ]
+      }
+    ]
+  },
+  "safetyProtocol": {
+    "protocolLimits": {
+      "minProtein": "60g/day",
+      "minCalories": "1163/day",
+      "maxFastingPeriod": "16 hours"
+    },
+    "cautionSymptoms": [
+      "Persistent nausea",
+      "Dizziness when standing",
+      "Severe headaches",
+      "Unusual fatigue or weakness"
+    ],
+    "emergencyContact": "+91-XXX-XXXX",
+    "contraindications": [
+      "eGFR < 60 mL/min or Creatinine > 1.4",
+      "History of gallstones or pancreatitis",
+      "Severe cardiovascular disease"
+    ],
+    "emergencySymptoms": [
+      "Severe abdominal pain lasting >2 hours",
+      "Jaundice (yellow skin or eyes)",
+      "Pain radiating to back or shoulder",
+      "Persistent vomiting"
+    ]
+  },
+  "medicationSchedule": {
+    "dailySchedule": [
+      {
+        "status": "upcoming",
+        "timeSlot": "morning",
+        "timeWindow": "8:00 AM - 9:00 AM",
+        "timeOfDay": "morning",
+        "medications": [
+          {
+            "name": "B12 Insufficient",
+            "dose": "1000 mcg",
+            "type": "supplement",
+            "emoji": "🟡",
+            "reason": "Supplement",
+            "instructions": "Take with breakfast"
+          }
+        ]
+      }
+    ]
+  },
+  "protocolOverview": {
+    "currentStage": {
+      "name": "Phase 1: Remission Maintenance",
+      "duration": "17 weeks",
+      "description": "Maintenance phase for long-term remission",
+      "expectedOutcome": "Maintain diabetes remission long-term"
+    },
+    "upcomingStages": [
+      {
+        "name": "Stage 2: Pancreatic Reset & Transition",
+        "description": "Gradual calorie increase while pancreas heals and adapts"
+      },
+      {
+        "name": "Stage 3: Long-Term Maintenance",
+        "description": "Sustainable lifestyle to ensure lifelong remission"
+      }
+    ],
+    "primaryObjective": "Achieve Type 2 Diabetes remission by significantly reducing liver and visceral fat, restoring natural blood sugar management",
+    "remissionDefinition": "HbA1c below 6.5% for at least 3 months after stopping all glucose-lowering medications"
+  },
+  "macroTargets": {
+    "total_calories": 1292,
+    "protein_g": 102.4,
+    "carb_g": 50,
+    "fat_g": 75.9,
+    "protein_pct": 31.7,
+    "carb_pct": 15.5,
+    "fat_pct": 52.8,
+    "tdee": 2402,
+    "deficit_kcal": -1110,
+    "insulin_resistance_level": "low",
+    "program_intensity": "maintenance",
+    "validation": {
+      "deficit_safe": true,
+      "min_fat_applied": false,
+      "total_check": 1292
+    }
+  }
+}

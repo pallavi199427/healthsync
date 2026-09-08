@@ -1,0 +1,341 @@
+{
+  "medication_adjustment_triggers": {
+    "metformin_reduction": {
+      "triggers": [
+        {
+          "condition": "hba1c_improvement_gt",
+          "threshold": 0.5,
+          "timeframe_weeks": 4,
+          "action": "consider_25_percent_dose_reduction"
+        },
+        {
+          "condition": "fbg_below",
+          "threshold": 110,
+          "consecutive_days": 7,
+          "action": "consider_dose_reduction"
+        },
+        {
+          "condition": "hypoglycemia_episodes",
+          "threshold": 2,
+          "timeframe_weeks": 1,
+          "action": "immediate_dose_reduction_or_discontinuation"
+        }
+      ]
+    },
+    "insulin_adjustment": {
+      "triggers": [
+        {
+          "condition": "weight_loss_percent",
+          "threshold": 5,
+          "action": "review_and_reduce_doses"
+        },
+        {
+          "condition": "time_below_70_percent",
+          "threshold": 4,
+          "action": "immediate_dose_reduction"
+        },
+        {
+          "condition": "dawn_phenomenon_improvement",
+          "threshold": 20,
+          "action": "consider_basal_insulin_reduction"
+        }
+      ]
+    },
+    "general_medication_review": {
+      "scheduled_reviews": {
+        "week_4": "first_response_assessment",
+        "week_8": "mid_program_optimization",
+        "week_12": "program_completion_evaluation"
+      },
+      "triggered_reviews": [
+        {
+          "condition": "glucose_improvement_rapid",
+          "definition": "mean_glucose_drop_gt_30_mg_dl_in_2_weeks",
+          "action": "unscheduled_medication_review"
+        },
+        {
+          "condition": "sustained_glucose_control",
+          "definition": "time_in_range_above_80_percent_for_4_weeks",
+          "action": "consider_medication_tapering"
+        }
+      ]
+    }
+  },
+  "phase_transition_triggers": {
+    "intensive_to_moderate": {
+      "minimum_duration_weeks": 8,
+      "criteria_required": 2,
+      "criteria_options": [
+        {
+          "type": "hba1c_improvement",
+          "threshold": 0.8,
+          "description": "HbA1c improved by at least 0.8%"
+        },
+        {
+          "type": "weight_loss",
+          "threshold": 6,
+          "description": "Weight loss of at least 6 kg"
+        },
+        {
+          "type": "glucose_control",
+          "threshold": 75,
+          "metric": "time_in_range_percent",
+          "description": "Time in range above 75%"
+        },
+        {
+          "type": "medication_reduction",
+          "description": "Successfully reduced diabetes medications"
+        }
+      ],
+      "transition_protocol": {
+        "calorie_increase": 200,
+        "carb_increase": 30,
+        "monitoring_frequency": "reduce_to_biweekly",
+        "exercise_intensity": "allow_increase"
+      }
+    },
+    "moderate_to_maintenance": {
+      "minimum_duration_weeks": 12,
+      "criteria_required": 3,
+      "criteria_options": [
+        {
+          "type": "hba1c_remission",
+          "threshold": 6.5,
+          "duration_weeks": 12,
+          "description": "HbA1c below 6.5% for 12+ weeks"
+        },
+        {
+          "type": "medication_minimal",
+          "description": "Off or minimal diabetes medications"
+        },
+        {
+          "type": "weight_stable",
+          "variation_kg": 2,
+          "duration_weeks": 4,
+          "description": "Weight stable within 2kg for 4+ weeks"
+        },
+        {
+          "type": "glucose_stability",
+          "cv_threshold": 25,
+          "tir_threshold": 80,
+          "description": "CV <25% and TIR >80%"
+        }
+      ],
+      "transition_protocol": {
+        "calorie_normalization": "tdee_minus_0_to_300",
+        "carb_liberalization": "increase_to_150g_daily",
+        "monitoring_frequency": "monthly",
+        "lifestyle_focus": "long_term_sustainability"
+      }
+    }
+  },
+  "safety_intervention_triggers": {
+    "immediate_intervention": [
+      {
+        "condition": "severe_hypoglycemia",
+        "definition": "glucose_below_54_with_symptoms",
+        "action": "emergency_protocol_medication_review"
+      },
+      {
+        "condition": "rapid_weight_loss",
+        "definition": "weight_loss_gt_2kg_per_week_for_2_weeks",
+        "action": "increase_calories_pause_deficit"
+      },
+      {
+        "condition": "persistent_symptoms",
+        "definition": "nausea_vomiting_weakness_gt_48_hours",
+        "action": "medical_evaluation_program_pause"
+      }
+    ],
+    "urgent_consultation": [
+      {
+        "condition": "excessive_weight_loss_rate",
+        "definition": "weight_loss_gt_1_5kg_per_week_for_3_weeks",
+        "action": "reduce_deficit_increase_monitoring"
+      },
+      {
+        "condition": "medication_side_effects",
+        "definition": "persistent_gi_symptoms_or_other_concerning_effects",
+        "action": "medication_review_and_adjustment"
+      },
+      {
+        "condition": "psychological_concerns",
+        "definition": "signs_of_eating_disorder_or_unhealthy_relationship_with_food",
+        "action": "mental_health_referral_program_modification"
+      }
+    ],
+    "routine_monitoring_escalation": [
+      {
+        "condition": "plateau_in_progress",
+        "definition": "no_improvement_in_key_metrics_for_4_weeks",
+        "action": "review_adherence_adjust_protocol"
+      },
+      {
+        "condition": "medication_non_response",
+        "definition": "minimal_glucose_improvement_despite_weight_loss",
+        "action": "endocrinology_consultation"
+      }
+    ]
+  },
+  "monitoring_escalation_triggers": {
+    "increase_to_weekly": [
+      {
+        "condition": "age_above_70",
+        "rationale": "increased_risk_profile"
+      },
+      {
+        "condition": "kidney_function_decline",
+        "definition": "egfr_drop_gt_10_percent",
+        "rationale": "medication_safety_monitoring"
+      },
+      {
+        "condition": "multiple_comorbidities",
+        "definition": "3_or_more_chronic_conditions",
+        "rationale": "complex_medical_management"
+      }
+    ],
+    "increase_to_daily": [
+      {
+        "condition": "insulin_users",
+        "rationale": "hypoglycemia_risk_with_weight_loss"
+      },
+      {
+        "condition": "history_of_severe_hypoglycemia",
+        "rationale": "prevent_recurrent_episodes"
+      },
+      {
+        "condition": "living_alone_with_limited_support",
+        "rationale": "safety_monitoring"
+      }
+    ]
+  },
+  "success_milestones": {
+    "early_wins": {
+      "week_2": [
+        {
+          "metric": "energy_levels",
+          "improvement": "subjective_increase",
+          "significance": "early_motivation_boost"
+        },
+        {
+          "metric": "sleep_quality",
+          "improvement": "better_sleep_reported",
+          "significance": "metabolic_improvement_indicator"
+        }
+      ],
+      "week_4": [
+        {
+          "metric": "weight_loss",
+          "target": "2_4_kg",
+          "significance": "on_track_for_goals"
+        },
+        {
+          "metric": "glucose_patterns",
+          "improvement": "reduced_post_meal_spikes",
+          "significance": "dietary_intervention_working"
+        }
+      ]
+    },
+    "intermediate_milestones": {
+      "week_8": [
+        {
+          "metric": "hba1c_improvement",
+          "target": "0_5_percent_or_more",
+          "significance": "significant_metabolic_improvement"
+        },
+        {
+          "metric": "medication_reduction",
+          "target": "at_least_one_medication_reduced_or_stopped",
+          "significance": "clinical_progress"
+        }
+      ],
+      "week_12": [
+        {
+          "metric": "weight_loss_total",
+          "target": "7_10_percent_body_weight",
+          "significance": "clinically_meaningful_weight_loss"
+        },
+        {
+          "metric": "glucose_control",
+          "target": "time_in_range_above_75_percent",
+          "significance": "excellent_glucose_management"
+        }
+      ]
+    },
+    "remission_indicators": {
+      "week_16_plus": [
+        {
+          "metric": "hba1c_sustained",
+          "target": "below_6_5_percent_for_12_weeks",
+          "significance": "diabetes_remission_criteria"
+        },
+        {
+          "metric": "medication_free",
+          "target": "off_all_glucose_lowering_medications",
+          "significance": "complete_remission"
+        },
+        {
+          "metric": "lifestyle_sustainability",
+          "target": "maintaining_habits_without_intensive_monitoring",
+          "significance": "long_term_success_indicator"
+        }
+      ]
+    }
+  },
+  "clinical_decision_support": {
+    "red_flags": [
+      {
+        "condition": "weight_loss_plateau_with_continued_restriction",
+        "action": "evaluate_for_metabolic_adaptation_consider_diet_break"
+      },
+      {
+        "condition": "glucose_levels_not_improving_despite_weight_loss",
+        "action": "investigate_other_causes_consider_specialist_referral"
+      },
+      {
+        "condition": "patient_becoming_obsessive_about_numbers",
+        "action": "focus_on_overall_wellbeing_consider_mental_health_support"
+      }
+    ],
+    "green_flags": [
+      {
+        "condition": "steady_progress_in_all_metrics",
+        "action": "continue_current_protocol_provide_positive_reinforcement"
+      },
+      {
+        "condition": "patient_expressing_increased_energy_and_wellbeing",
+        "action": "celebrate_non_scale_victories_maintain_motivation"
+      },
+      {
+        "condition": "successful_medication_reductions_without_glucose_deterioration",
+        "action": "continue_gradual_tapering_plan_for_maintenance_phase"
+      }
+    ]
+  },
+  "adherence_support_triggers": {
+    "low_adherence_indicators": [
+      {
+        "condition": "missed_multiple_monitoring_check_ins",
+        "action": "increase_support_frequency_address_barriers"
+      },
+      {
+        "condition": "plateau_in_weight_loss_early_in_program",
+        "action": "review_dietary_adherence_provide_additional_education"
+      },
+      {
+        "condition": "patient_expressing_difficulty_with_meal_plans",
+        "action": "customize_meal_options_provide_cooking_support"
+      }
+    ],
+    "high_adherence_indicators": [
+      {
+        "condition": "consistent_monitoring_and_reporting",
+        "action": "acknowledge_commitment_maintain_current_support_level"
+      },
+      {
+        "condition": "proactive_questions_and_engagement",
+        "action": "provide_advanced_education_consider_peer_mentoring_role"
+      }
+    ]
+  }
+}

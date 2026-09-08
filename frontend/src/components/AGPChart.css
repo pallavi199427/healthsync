@@ -1,0 +1,197 @@
+.agp-chart-container {
+  width: 100%;
+  background: var(--r365-bg-surface);
+  border-radius: var(--r365-radius-md);
+  padding: var(--spacing-lg);
+  box-shadow: var(--r365-shadow-xs);
+}
+
+.agp-chart-header {
+  margin-bottom: var(--spacing-md);
+}
+
+.agp-header-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.agp-chart-header h3 {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  color: var(--r365-fg-1);
+  margin-bottom: var(--spacing-xs);
+}
+
+.agp-description {
+  font-size: var(--text-sm);
+  color: var(--r365-fg-3);
+  margin: 0;
+}
+
+.agp-data-quality {
+  font-size: 11px;
+  color: var(--r365-fg-3);
+  margin: 6px 0 0 0;
+  font-style: italic;
+}
+
+.agp-gmi-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: linear-gradient(135deg, #1E40AF 0%, #3B82F6 100%);
+  color: white;
+  border-radius: 10px;
+  padding: 8px 14px;
+  min-width: 72px;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+}
+
+.agp-gmi-label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.agp-gmi-value {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.agp-gmi-sub {
+  font-size: 9px;
+  opacity: 0.75;
+  white-space: nowrap;
+}
+
+.agp-chart {
+  display: block;
+}
+
+.agp-chart-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  color: var(--r365-fg-3);
+  font-size: var(--text-base);
+  background: var(--r365-bg-subtle);
+  border-radius: var(--r365-radius-md);
+}
+
+/* AGP bands */
+.agp-band-outer {
+  transition: opacity 0.3s ease;
+}
+
+.agp-band-iqr {
+  transition: opacity 0.3s ease;
+}
+
+.agp-median-line {
+  transition: stroke-width 0.3s ease;
+}
+
+/* Grid styling */
+.agp-chart .grid line {
+  stroke: var(--r365-border);
+  stroke-opacity: 0.3;
+}
+
+.agp-chart .grid path {
+  stroke-width: 0;
+}
+
+/* Axis styling */
+.agp-chart .domain {
+  stroke: var(--r365-border);
+}
+
+.agp-chart .tick line {
+  stroke: var(--r365-border);
+}
+
+.agp-chart .tick text {
+  fill: var(--r365-fg-2);
+}
+
+/* Legend */
+.agp-legend {
+  background: rgba(255, 255, 255, 0.9);
+  padding: var(--spacing-sm);
+  border-radius: var(--r365-radius-xs);
+}
+
+/* Tooltip styling */
+.agp-chart-tooltip {
+  position: fixed;
+  background: rgba(0, 0, 0, 0.92);
+  color: white;
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 12px;
+  pointer-events: none;
+  z-index: 10000;
+  line-height: 1.5;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  min-width: 160px;
+}
+
+.agp-chart-tooltip .tooltip-time {
+  font-weight: 700;
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 13px;
+}
+
+.agp-chart-tooltip .tooltip-values {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.agp-chart-tooltip .tooltip-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.agp-chart-tooltip .tooltip-row-median {
+  font-weight: 600;
+  padding-bottom: 4px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.agp-chart-tooltip .tooltip-row-light {
+  opacity: 0.7;
+  font-size: 11px;
+}
+
+.agp-chart-tooltip .tooltip-label {
+  opacity: 0.9;
+}
+
+.agp-chart-tooltip .tooltip-value {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Crosshair styling */
+.agp-chart .crosshair line {
+  stroke: var(--r365-fg-3);
+  stroke-width: 1;
+  stroke-dasharray: 3, 3;
+}
+
+.agp-chart .crosshair circle {
+  transition: r 0.1s ease;
+}

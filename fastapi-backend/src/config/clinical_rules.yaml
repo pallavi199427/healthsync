@@ -1,0 +1,78 @@
+# ============================================================
+# CLINICAL RULES CONFIGURATION
+# Edit this file to adjust thresholds. No Python code changes needed.
+# Last reviewed: 2026-04-30  |  Reviewer: Clinical Lead
+# ============================================================
+
+data_sufficiency:
+  cgm_min_days_for_evaluable: 14        # CGM days needed before eHbA1c/TIR are computed
+  cgm_min_readings_per_day: 8           # min readings to count a day as proper CGM coverage
+  cgm_no_data_grace_period_days: 30     # grace days in Phase 2+ before LAGGING for no CGM
+  lab_hba1c_staleness_days: 90          # lab result older than this → fall back to GMI
+
+phase_deadlines:
+  phase_1:
+    warning_days: 30
+    hard_days: 45
+  phase_2:
+    warning_days: 180
+    hard_days: 240
+  phase_3:
+    warning_days: 365
+    hard_days: 425
+  phase_4:
+    warning_days: 9999   # maintenance — no hard deadline
+    hard_days: 9999
+
+phase_criteria:
+  phase_2_unlock:
+    weight_loss_pct: 5.0                  # % of baseline weight that must be lost
+    hba1c_drop_min: 1.0                   # minimum HbA1c percentage-point drop from baseline
+    tir_min_pct: 75                       # minimum Time In Range %
+    tir_waived_if_below_evaluable: true   # if CGM data insufficient, skip TIR gate
+  phase_3_unlock:
+    vfa_must_reach_threshold: true        # VFA must be <= healthy_vfa_threshold_cm2 in targets
+    weight_regression_max_kg: 2.0         # max allowed weight regain from Phase 2 minimum
+    medications_tapered_required: true    # manual flag must be set by doctor
+  phase_4_unlock:
+    lab_hba1c_target: 6.5                 # absolute HbA1c target (<6.5%)
+    gmi_accepted_for_discharge: false     # ALWAYS require real lab draw for Phase 4 exit
+
+tir_definition:
+  low_mgdl: 70
+  high_mgdl: 180    # change to 140 for tighter metabolic reversal standard if needed
+
+gmi_formula:
+  # GMI (%) = intercept + coefficient * mean_glucose_mmol_L
+  # Source: Bergenstal et al. 2018 (validated for T2D populations)
+  intercept: 3.31
+  coefficient: 0.02392
+  glucose_conversion_factor: 18.0182    # mg/dL → mmol/L
+
+scoring:
+  base_scores:
+    phase_1: 0
+    phase_2: 25
+    phase_3: 50
+    phase_4: 75
+  intra_phase_max_pts:
+    weight: 10
+    hba1c: 10
+    tir: 5    # always 0 if data_tier is COLD_START or PARTIAL
+  penalties:
+    lagging: -5
+    stalled: -5
+
+# When a patient earns FAST_TRACK: criteria met in less than X% of the phase deadline
+fast_track_criteria:
+  phase_2_early_completion_pct: 50    # hit Phase 2 unlock before 50% of 240-day window
+  phase_3_early_completion_pct: 50
+  # Phase 1 and 4 have no FAST_TRACK (1 = baseline only, 4 = maintenance)
+
+# VFA population reference ranges for pre-filling the Baseline Confirm Modal
+# Source: Goel et al. (Indian demographic cohort, validated 2021)
+vfa_healthy_thresholds_cm2:
+  male: 100
+  female: 80
+  # Doctor can override per-patient in the confirm-baseline modal;
+  # these are the defaults that pre-fill the field

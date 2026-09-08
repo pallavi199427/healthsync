@@ -1,0 +1,193 @@
+{
+  "medication_triggered": {
+    "metformin": {
+      "b12_methylcobalamin": {
+        "dose": "1000mcg",
+        "timing": "morning",
+        "duration": "ongoing_while_on_metformin",
+        "rationale": "Metformin can reduce B12 absorption, leading to deficiency over time",
+        "evidence_level": "strong",
+        "monitoring": ["b12_levels_every_6_months"]
+      }
+    },
+    "statins": {
+      "coq10": {
+        "dose": "100mg",
+        "timing": "with_dinner",
+        "duration": "ongoing_while_on_statin",
+        "rationale": "Statins can deplete CoQ10, potentially causing muscle symptoms",
+        "evidence_level": "moderate",
+        "monitoring": ["muscle_symptoms", "cpk_if_symptoms"]
+      }
+    },
+    "ppi": {
+      "b12_methylcobalamin": {
+        "dose": "1000mcg",
+        "timing": "morning",
+        "duration": "ongoing_while_on_ppi",
+        "rationale": "PPIs reduce stomach acid needed for B12 absorption",
+        "evidence_level": "moderate",
+        "monitoring": ["b12_levels_annually"]
+      }
+    }
+  },
+  "metabolic_optimization": {
+    "omega3": {
+      "trigger_tg_threshold": 150,
+      "dose": "1800mg_epa_dha",
+      "timing": "with_breakfast",
+      "duration": "ongoing",
+      "rationale": "Omega-3 fatty acids help reduce triglycerides and inflammation",
+      "evidence_level": "strong",
+      "monitoring": ["triglyceride_levels", "bleeding_if_on_anticoagulants"]
+    },
+    "r_ala": {
+      "trigger_hba1c_threshold": 6.5,
+      "dose": "300mg",
+      "timing": "morning_fasting",
+      "duration": "ongoing",
+      "rationale": "R-ALA improves glucose uptake and provides antioxidant protection",
+      "evidence_level": "moderate",
+      "monitoring": ["glucose_patterns", "hypoglycemia_symptoms"]
+    }
+  },
+  "deficiency_based": {
+    "vitamin_d3_k2": {
+      "doses": {
+        "deficient": "5000_iu_d3_plus_100mcg_k2",
+        "insufficient": "2000_iu_d3_plus_50mcg_k2",
+        "maintenance": "1000_iu_d3_plus_25mcg_k2"
+      },
+      "timing": "with_breakfast",
+      "duration": "12_weeks_then_retest",
+      "rationale": "Vitamin D deficiency is common and affects insulin sensitivity. K2 prevents calcium misallocation",
+      "evidence_level": "strong",
+      "monitoring": ["vitamin_d_levels_after_12_weeks", "calcium_levels"]
+    },
+    "magnesium_glycinate": {
+      "dose": "300mg",
+      "timing": "bedtime",
+      "duration": "ongoing",
+      "rationale": "Magnesium deficiency is common in diabetes and affects insulin function. Glycinate form is well-absorbed and promotes sleep",
+      "evidence_level": "moderate",
+      "monitoring": ["sleep_quality", "muscle_cramps", "blood_pressure"]
+    },
+    "b12_methylcobalamin": {
+      "doses": {
+        "deficient": "2000mcg",
+        "low_normal": "1000mcg",
+        "maintenance": "500mcg"
+      },
+      "timing": "morning",
+      "duration": "8_weeks_then_maintenance",
+      "rationale": "B12 deficiency affects energy metabolism and nerve function",
+      "evidence_level": "strong",
+      "monitoring": ["b12_levels_after_8_weeks", "energy_levels", "neuropathy_symptoms"]
+    }
+  },
+  "safety_contraindications": {
+    "kidney_function": {
+      "magnesium_glycinate": {
+        "contraindicated_below_egfr": 30,
+        "reduce_dose_below_egfr": 45,
+        "reduced_dose": "150mg",
+        "rationale": "Magnesium accumulation risk with poor kidney function"
+      }
+    },
+    "drug_interactions": {
+      "omega3": {
+        "warfarin": {
+          "severity": "monitor",
+          "effect": "increased_bleeding_risk",
+          "action": "monitor_inr_more_frequently"
+        },
+        "clopidogrel": {
+          "severity": "monitor",
+          "effect": "increased_bleeding_risk",
+          "action": "watch_for_bleeding_signs"
+        }
+      },
+      "vitamin_d3": {
+        "thiazide_diuretics": {
+          "severity": "monitor",
+          "effect": "hypercalcemia_risk",
+          "action": "monitor_calcium_levels"
+        }
+      },
+      "magnesium_glycinate": {
+        "quinolone_antibiotics": {
+          "severity": "separate",
+          "effect": "reduced_antibiotic_absorption",
+          "action": "separate_by_2_hours"
+        },
+        "tetracycline_antibiotics": {
+          "severity": "separate",
+          "effect": "reduced_antibiotic_absorption",
+          "action": "separate_by_2_hours"
+        }
+      }
+    }
+  },
+  "personalized_dosing": {
+    "vitamin_d3_k2": {
+      "weight_based": {
+        "low_weight_threshold": 50,
+        "high_weight_threshold": 100,
+        "low_weight_dose": "reduce_by_25_percent",
+        "high_weight_dose": "increase_by_25_percent"
+      }
+    },
+    "magnesium_glycinate": {
+      "age_based": {
+        "elderly_threshold": 70,
+        "elderly_dose": "200mg",
+        "rationale": "Reduced dose for elderly due to kidney function decline"
+      }
+    }
+  },
+  "timing_optimization": {
+    "morning_fasting": {
+      "supplements": ["r_ala"],
+      "window": "30_to_60_minutes_before_breakfast",
+      "rationale": "Best absorption on empty stomach"
+    },
+    "with_breakfast": {
+      "supplements": ["omega3", "vitamin_d3_k2", "b12_methylcobalamin"],
+      "rationale": "Fat-soluble vitamins need dietary fat for absorption"
+    },
+    "afternoon": {
+      "supplements": [],
+      "timing": "1_to_3_pm",
+      "rationale": "Neutral timing for supplements without specific requirements"
+    },
+    "with_dinner": {
+      "supplements": ["coq10"],
+      "rationale": "Take with largest meal for best absorption"
+    },
+    "bedtime": {
+      "supplements": ["magnesium_glycinate"],
+      "timing": "30_to_60_minutes_before_sleep",
+      "rationale": "Promotes relaxation and sleep quality"
+    }
+  },
+  "evidence_levels": {
+    "strong": "Multiple high-quality RCTs with consistent results",
+    "moderate": "Some RCTs or strong observational evidence",
+    "weak": "Limited or conflicting evidence",
+    "expert_opinion": "Based on clinical experience and biological plausibility"
+  },
+  "monitoring_frequencies": {
+    "vitamin_d_levels": "every_12_weeks_during_correction_then_annually",
+    "b12_levels": "every_6_months_if_on_metformin_or_ppi",
+    "triglyceride_levels": "every_3_months_during_omega3_therapy",
+    "calcium_levels": "every_6_months_if_on_high_dose_vitamin_d",
+    "kidney_function": "every_6_months_if_taking_magnesium_with_reduced_egfr"
+  },
+  "clinical_notes": {
+    "general_approach": "Conservative, evidence-based supplementation targeting specific deficiencies and medication-induced depletions",
+    "safety_first": "All recommendations include appropriate contraindication checking and monitoring",
+    "individualization": "Dosing can be adjusted based on patient factors and response",
+    "medical_supervision": "Supplement protocols should be reviewed with healthcare provider",
+    "quality_matters": "Recommend pharmaceutical-grade supplements when available"
+  }
+}

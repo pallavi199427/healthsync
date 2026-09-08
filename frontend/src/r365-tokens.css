@@ -1,0 +1,167 @@
+/* Revival365 Design System — Colors & Type
+ * Source: frontend/src/App.css + component CSS (PatientSelection, Login, DashboardStats)
+ * Brand: Revival365 — Clinical Intelligence Dashboard for diabetes care teams
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;600&display=swap');
+
+:root {
+  /* ─── BRAND ─── */
+  --r365-brand:         #0EA5E9;  /* Sky-500 — primary brand, links, focus */
+  --r365-brand-hover:   #0284C7;  /* Sky-600 */
+  --r365-brand-active:  #0369A1;  /* Sky-700 */
+  --r365-brand-soft:    #E0F2FE;  /* Sky-100 — soft fills, hover bg */
+  --r365-ink:           #0A1628;  /* Deep navy — sidebar, dark canvas */
+
+  /* ─── SEMANTIC (HEALTH) ─── */
+  --r365-critical:      #EF4444;  /* Red-500 — critical alerts, dips */
+  --r365-critical-deep: #991B1B;  /* Red-900 — critical text on light */
+  --r365-critical-soft: #FEE2E2;  /* Red-100 — critical pill bg */
+
+  --r365-warning:       #F59E0B;  /* Amber-500 — needs-review */
+  --r365-warning-deep:  #92400E;
+  --r365-warning-soft:  #FEF3C7;
+
+  --r365-success:       #10B981;  /* Emerald-500 — in-range, stable */
+  --r365-success-deep:  #065F46;
+  --r365-success-soft:  #D1FAE5;
+
+  --r365-info:          #3B82F6;  /* Blue-500 — appointments */
+  --r365-info-deep:     #1E40AF;
+  --r365-info-soft:     #DBEAFE;
+
+  --r365-violet:        #8B5CF6;  /* Violet-500 — medication */
+  --r365-violet-deep:   #5B21B6;
+  --r365-violet-soft:   #EDE9FE;
+
+  /* ─── GLUCOSE-RANGE (CGM) ─── */
+  --r365-glucose-low:    #DC2626;  /* TBR  — hypoglycemia */
+  --r365-glucose-normal: #10B981;  /* TIR  — in range */
+  --r365-glucose-high:   #D97706;  /* TAR  — hyperglycemia */
+  --r365-glucose-severe: #A71D2A;  /* Severe hypo <54 mg/dL */
+
+  /* ─── NEUTRALS (Slate scale) ─── */
+  --r365-slate-950: #0A1628;  /* Sidebar canvas */
+  --r365-slate-900: #0F172A;  /* Headings */
+  --r365-slate-800: #1E293B;
+  --r365-slate-700: #334155;  /* Body */
+  --r365-slate-600: #475569;
+  --r365-slate-500: #64748B;  /* Secondary text */
+  --r365-slate-400: #94A3B8;  /* Tertiary text, icons */
+  --r365-slate-300: #CBD5E1;  /* Dot separators */
+  --r365-slate-200: #E2E8F0;  /* Borders */
+  --r365-slate-100: #F1F5F9;  /* Surface-2 */
+  --r365-slate-50:  #F8FAFC;  /* Surface-1 */
+  --r365-white:     #FFFFFF;  /* Card surface */
+
+  /* ─── SURFACES (semantic aliases) ─── */
+  --r365-bg-app:       #F1F5F9;  /* App shell */
+  --r365-bg-surface:   #FFFFFF;  /* Cards */
+  --r365-bg-subtle:    #F8FAFC;  /* Table stripe, hover */
+  --r365-bg-inverse:   #0A1628;  /* Dark sidebar / login-left */
+
+  --r365-border:       #E2E8F0;
+  --r365-border-soft:  #F1F5F9;
+  --r365-border-focus: #0EA5E9;
+
+  --r365-fg-1:   #0F172A;  /* Primary text */
+  --r365-fg-2:   #334155;  /* Body text */
+  --r365-fg-3:   #64748B;  /* Secondary */
+  --r365-fg-4:   #94A3B8;  /* Placeholder / label */
+  --r365-fg-on-dark: #E2E8F0;
+  --r365-fg-on-dark-dim: #64748B;
+
+  /* ─── TYPE ─── */
+  --r365-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --r365-font-mono: 'Roboto Mono', 'Courier New', monospace;
+
+  --r365-text-xs:   10px;
+  --r365-text-sm:   12px;
+  --r365-text-base: 13px;
+  --r365-text-md:   14px;
+  --r365-text-lg:   16px;
+  --r365-text-xl:   18px;
+  --r365-text-2xl:  24px;
+  --r365-text-3xl:  28px;
+  --r365-text-4xl:  32px;
+  --r365-text-hero: 48px;
+
+  --r365-weight-normal:   400;
+  --r365-weight-medium:   500;
+  --r365-weight-semibold: 600;
+  --r365-weight-bold:     700;
+  --r365-weight-black:    800;
+
+  --r365-leading-tight:   1.2;
+  --r365-leading-normal:  1.5;
+  --r365-leading-relaxed: 1.75;
+
+  --r365-tracking-tight:  -0.4px;
+  --r365-tracking-normal: 0;
+  --r365-tracking-wide:   0.4px;  /* uppercase labels */
+
+  /* ─── SPACING (4px base) ─── */
+  --r365-space-1:  4px;
+  --r365-space-2:  8px;
+  --r365-space-3:  12px;
+  --r365-space-4:  16px;
+  --r365-space-5:  20px;
+  --r365-space-6:  24px;
+  --r365-space-8:  32px;
+  --r365-space-10: 40px;
+  --r365-space-12: 48px;
+
+  /* ─── RADIUS ─── */
+  --r365-radius-xs:   4px;   /* pills, chips */
+  --r365-radius-sm:   6px;   /* small buttons */
+  --r365-radius-md:   8px;   /* inputs, buttons, icons */
+  --r365-radius-lg:   10px;  /* cards */
+  --r365-radius-xl:   12px;  /* stat cards */
+  --r365-radius-2xl:  16px;  /* major containers */
+  --r365-radius-pill: 20px;  /* status pills */
+  --r365-radius-full: 9999px;
+
+  /* ─── SHADOWS ─── */
+  --r365-shadow-xs: 0 1px 2px rgba(0,0,0,0.04);
+  --r365-shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+  --r365-shadow-md: 0 2px 12px rgba(14,165,233,0.12);    /* brand hover */
+  --r365-shadow-lg: 0 4px 16px rgba(0,0,0,0.10);
+  --r365-shadow-xl: 0 8px 24px rgba(0,0,0,0.40);         /* gear menu */
+  --r365-shadow-focus-ring: 0 0 0 3px rgba(14,165,233,0.12);
+  --r365-shadow-brand-btn: 0 2px 8px rgba(14,165,233,0.30);
+
+  /* ─── MOTION ─── */
+  --r365-timing-fast: 120ms;
+  --r365-timing-base: 150ms;
+  --r365-timing-slow: 200ms;
+  --r365-ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --r365-ease-out:      cubic-bezier(0, 0, 0.2, 1);
+}
+
+/* ═══════════════════════════════════════════════
+   SEMANTIC TYPE CLASSES
+   ═══════════════════════════════════════════════ */
+
+.r365-h1 { font: 700 28px/1.2 var(--r365-font-sans); letter-spacing: -0.4px; color: var(--r365-fg-1); margin: 0; }
+.r365-h2 { font: 700 18px/1.25 var(--r365-font-sans); letter-spacing: -0.3px; color: var(--r365-fg-1); margin: 0; }
+.r365-h3 { font: 600 14px/1.4 var(--r365-font-sans); color: var(--r365-fg-1); margin: 0; }
+.r365-subtitle { font: 500 12px/1.5 var(--r365-font-sans); color: var(--r365-fg-3); }
+.r365-body { font: 400 13px/1.5 var(--r365-font-sans); color: var(--r365-fg-2); }
+.r365-caption { font: 500 12px/1.5 var(--r365-font-sans); color: var(--r365-fg-3); }
+.r365-label {
+  font: 600 11px/1 var(--r365-font-sans);
+  color: var(--r365-fg-4);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+.r365-mono { font: 500 12px/1.4 var(--r365-font-mono); color: var(--r365-fg-2); }
+.r365-metric-value {
+  font: 800 28px/1 var(--r365-font-sans);
+  letter-spacing: -0.5px;
+  color: var(--r365-fg-1);
+}
+.r365-metric-hero {
+  font: 700 48px/1.1 var(--r365-font-sans);
+  letter-spacing: -0.5px;
+  color: var(--r365-fg-1);
+}

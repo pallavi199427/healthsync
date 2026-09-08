@@ -1,0 +1,255 @@
+{
+  "patient_id": "priya_sharma_001",
+  "program_duration": 12,
+  "generated_date": "2025-09-30T07:41:32.576038Z",
+  "weekly_targets": [
+    {
+      "week": 1,
+      "targets": {
+        "weight_kg": 78.6,
+        "bodyfat_pct": 37.6,
+        "hba1c_pct": 7.72,
+        "fbg_mgdl": 143.0,
+        "tir_pct": 63.3,
+        "cv_pct": 28.6,
+        "ttb_min": 285.0
+      },
+      "milestones": [],
+      "monitoring": {
+        "glucose_frequency": "daily_cgm",
+        "weight_check": "weekly",
+        "medication_review": false
+      }
+    },
+    {
+      "week": 2,
+      "targets": {
+        "weight_kg": 79.2,
+        "bodyfat_pct": 36.8,
+        "hba1c_pct": 7.64,
+        "fbg_mgdl": 140.0,
+        "tir_pct": 64.5,
+        "cv_pct": 28.2,
+        "ttb_min": 276.0
+      },
+      "milestones": [],
+      "monitoring": {
+        "glucose_frequency": "daily_cgm",
+        "weight_check": "weekly",
+        "medication_review": false
+      }
+    },
+    {
+      "week": 3,
+      "targets": {
+        "weight_kg": 79.9,
+        "bodyfat_pct": 36.0,
+        "hba1c_pct": 7.56,
+        "fbg_mgdl": 138.0,
+        "tir_pct": 65.8,
+        "cv_pct": 27.8,
+        "ttb_min": 266.0
+      },
+      "milestones": [],
+      "monitoring": {
+        "glucose_frequency": "daily_cgm",
+        "weight_check": "weekly",
+        "medication_review": false
+      }
+    },
+    {
+      "week": 4,
+      "targets": {
+        "weight_kg": 80.5,
+        "bodyfat_pct": 35.2,
+        "hba1c_pct": 7.48,
+        "fbg_mgdl": 135.0,
+        "tir_pct": 67.1,
+        "cv_pct": 27.4,
+        "ttb_min": 257.0
+      },
+      "milestones": [],
+      "monitoring": {
+        "glucose_frequency": "daily_cgm",
+        "weight_check": "weekly",
+        "medication_review": true,
+        "lab_tests": [
+          "hba1c",
+          "basic_metabolic_panel"
+        ]
+      }
+    },
+    {
+      "week": 5,
+      "targets": {
+        "weight_kg": 81.1,
+        "bodyfat_pct": 34.4,
+        "hba1c_pct": 7.4,
+        "fbg_mgdl": 133.0,
+        "tir_pct": 68.3,
+        "cv_pct": 27.0,
+        "ttb_min": 247.0
+      },
+      "milestones": [],
+      "monitoring": {
+        "glucose_frequency": "daily_cgm",
+        "weight_check": "weekly",
+        "medication_review": false
+      }
+    },
+    {
+      "week": 6,
+      "targets": {
+        "weight_kg": 81.7,
+        "bodyfat_pct": 33.6,
+        "hba1c_pct": 7.32,
+        "fbg_mgdl": 131.0,
+        "tir_pct": 69.6,
+        "cv_pct": 26.6,
+        "ttb_min": 238.0
+      },
+      "milestones": [],
+      "monitoring": {
+        "glucose_frequency": "daily_cgm",
+        "weight_check": "weekly",
+        "medication_review": false
+      }
+    },
+    {
+      "week": 7,
+      "targets": {
+        "weight_kg": 82.3,
+        "bodyfat_pct": 32.9,
+        "hba1c_pct": 7.25,
+        "fbg_mgdl": 128.0,
+        "tir_pct": 70.9,
+        "cv_pct": 26.2,
+        "ttb_min": 228.0
+      },
+      "milestones": [],
+      "monitoring": {
+        "glucose_frequency": "daily_cgm",
+        "weight_check": "weekly",
+        "medication_review": false
+      }
+    },
+    {
+      "week": 8,
+      "targets": {
+        "weight_kg": 82.9,
+        "bodyfat_pct": 32.1,
+        "hba1c_pct": 7.17,
+        "fbg_mgdl": 126.0,
+        "tir_pct": 72.1,
+        "cv_pct": 25.8,
+        "ttb_min": 219.0
+      },
+      "milestones": [
+        {
+          "type": "medication_review",
+          "description": "Consider medication dose reduction due to glucose improvement",
+          "trigger": "HbA1c improved by 0.6% or FBG improved by 19 mg/dL"
+        }
+      ],
+      "monitoring": {
+        "glucose_frequency": "daily_cgm",
+        "weight_check": "weekly",
+        "medication_review": true,
+        "lab_tests": [
+          "hba1c",
+          "basic_metabolic_panel"
+        ]
+      }
+    },
+    {
+      "week": 9,
+      "targets": {
+        "weight_kg": 83.6,
+        "bodyfat_pct": 31.3,
+        "hba1c_pct": 7.09,
+        "fbg_mgdl": 124.0,
+        "tir_pct": 73.4,
+        "cv_pct": 25.4,
+        "ttb_min": 209.0
+      },
+      "milestones": [],
+      "monitoring": {
+        "glucose_frequency": "daily_cgm",
+        "weight_check": "weekly",
+        "medication_review": false
+      }
+    },
+    {
+      "week": 10,
+      "targets": {
+        "weight_kg": 84.2,
+        "bodyfat_pct": 30.5,
+        "hba1c_pct": 7.01,
+        "fbg_mgdl": 121.0,
+        "tir_pct": 74.7,
+        "cv_pct": 25.0,
+        "ttb_min": 200.0
+      },
+      "milestones": [],
+      "monitoring": {
+        "glucose_frequency": "daily_cgm",
+        "weight_check": "weekly",
+        "medication_review": false
+      }
+    },
+    {
+      "week": 11,
+      "targets": {
+        "weight_kg": 84.8,
+        "bodyfat_pct": 29.7,
+        "hba1c_pct": 6.93,
+        "fbg_mgdl": 119.0,
+        "tir_pct": 75.9,
+        "cv_pct": 24.6,
+        "ttb_min": 190.0
+      },
+      "milestones": [],
+      "monitoring": {
+        "glucose_frequency": "daily_cgm",
+        "weight_check": "weekly",
+        "medication_review": false
+      }
+    },
+    {
+      "week": 12,
+      "targets": {
+        "weight_kg": 85.4,
+        "bodyfat_pct": 28.9,
+        "hba1c_pct": 6.85,
+        "fbg_mgdl": 116.0,
+        "tir_pct": 77.2,
+        "cv_pct": 24.2,
+        "ttb_min": 181.0
+      },
+      "milestones": [
+        {
+          "type": "medication_review",
+          "description": "Consider medication dose reduction due to glucose improvement",
+          "trigger": "HbA1c improved by 1.0% or FBG improved by 29 mg/dL"
+        }
+      ],
+      "monitoring": {
+        "glucose_frequency": "daily_cgm",
+        "weight_check": "weekly",
+        "medication_review": true,
+        "lab_tests": [
+          "hba1c",
+          "basic_metabolic_panel"
+        ]
+      }
+    }
+  ],
+  "overall_projections": {
+    "expected_weight_loss_kg": -7.4,
+    "expected_hba1c_reduction": 0.95,
+    "probability_remission": 0.5,
+    "safety_score": 1.0,
+    "final_projected_weight_kg": 85.4,
+    "final_projected_hba1c_pct": 6.85
+  }
+}

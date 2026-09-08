@@ -1,0 +1,7 @@
+{
+  "overnight": {
+    "start": "02:00",
+    "end": "05:00",
+    "tz": "Asia/Kolkata"
+  }
+}

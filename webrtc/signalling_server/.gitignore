@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+
+# Certificates and keys
+certs/
+*.p8
+*.pem
+*.key
+*.crt
+*service-account*.json
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.claude/
+
+# ICE/TURN Configuration (contains credentials)
+iceConfig.json

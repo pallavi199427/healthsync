@@ -1,0 +1,223 @@
+{
+  "user": {
+    "name": "Demo Patient",
+    "program_day": 42,
+    "phase": "Intensive",
+    "phase_description": "High-compliance caloric deficit with CGM-guided meal timing. Target: visceral fat reduction and HbA1c normalization."
+  },
+  "dates": [
+    "2026-03-06", "2026-03-13", "2026-03-20", "2026-03-27",
+    "2026-04-03", "2026-04-10", "2026-04-16"
+  ],
+  "weekly_change_description": "Strong week — Time in Range improved by 8%, fasting glucose trending down. Weight stable, visceral fat reduced.",
+  "glucose_dynamics": {
+    "hba1c": {
+      "label": "HbA1c",
+      "unit": "%",
+      "current": 6.8,
+      "weekly_delta": -0.2,
+      "trend": "down",
+      "values": [7.8, 7.5, 7.3, 7.1, 6.9, 7.0, 6.8],
+      "explanation": "Estimated 3-month average blood glucose. Target < 6.5% for remission."
+    },
+    "tir": {
+      "label": "Time in Range",
+      "unit": "%",
+      "current": 74,
+      "weekly_delta": 8,
+      "trend": "up",
+      "values": [45, 52, 58, 63, 68, 66, 74],
+      "explanation": "% of CGM readings between 70–180 mg/dL. Target ≥ 70% for good control."
+    },
+    "avg_glucose": {
+      "label": "Average Glucose",
+      "unit": "mg/dL",
+      "current": 138,
+      "weekly_delta": -9,
+      "trend": "down",
+      "values": [182, 172, 165, 158, 150, 147, 138],
+      "explanation": "Mean CGM reading over the week. Reflects overall glycemic load."
+    },
+    "fasting_glucose": {
+      "label": "Fasting Glucose",
+      "unit": "mg/dL",
+      "current": 112,
+      "weekly_delta": -6,
+      "trend": "down",
+      "values": [148, 140, 132, 128, 120, 118, 112],
+      "explanation": "Morning glucose before first meal. Target < 100 mg/dL for normalization."
+    },
+    "cv": {
+      "label": "CV%",
+      "unit": "%",
+      "current": 22,
+      "weekly_delta": -3,
+      "trend": "down",
+      "values": [34, 32, 30, 28, 26, 25, 22],
+      "explanation": "Coefficient of variation — glucose variability. Target < 36% for stable control."
+    },
+    "dawn_effect": {
+      "label": "Dawn Effect",
+      "unit": "mg/dL",
+      "current": 18,
+      "weekly_delta": -4,
+      "trend": "down",
+      "values": [35, 32, 28, 25, 22, 22, 18],
+      "explanation": "Morning glucose rise (3am→7am). Driven by cortisol. Target < 20 mg/dL."
+    }
+  },
+  "body_composition": {
+    "weight": {
+      "label": "Weight",
+      "unit": "kg",
+      "current": 88.4,
+      "weekly_delta": -0.6,
+      "trend": "down",
+      "values": [92.1, 91.5, 90.8, 90.2, 89.5, 89.0, 88.4],
+      "explanation": "Total body weight. Gradual loss driven by caloric deficit and fat mobilization."
+    },
+    "visceral_fat": {
+      "label": "Visceral Fat",
+      "unit": "cm²",
+      "current": 148,
+      "weekly_delta": -8,
+      "trend": "down",
+      "values": [195, 188, 180, 172, 162, 156, 148],
+      "explanation": "Intra-abdominal fat area (VFA). Most critical metabolic marker. Target < 100 cm²."
+    },
+    "muscle_mass": {
+      "label": "Muscle Mass",
+      "unit": "kg",
+      "current": 34.2,
+      "weekly_delta": 0.3,
+      "trend": "stable",
+      "values": [33.5, 33.6, 33.8, 33.9, 34.0, 33.9, 34.2],
+      "explanation": "Lean muscle tissue. Preserved or growing indicates fat-selective weight loss."
+    }
+  },
+  "metabolic_fuel": {
+    "calories": {
+      "label": "Daily Calories",
+      "unit": "kcal",
+      "current": 1520,
+      "weekly_delta": -30,
+      "trend": "stable",
+      "values": [1800, 1750, 1700, 1650, 1600, 1550, 1520],
+      "explanation": "Average daily caloric intake. Protocol target: 400–600 kcal below TDEE."
+    },
+    "protein": {
+      "label": "Protein",
+      "unit": "g/day",
+      "current": 112,
+      "weekly_delta": 5,
+      "trend": "up",
+      "values": [88, 92, 98, 102, 108, 107, 112],
+      "explanation": "Daily protein intake. Target ≥ 1.2g/kg body weight to preserve muscle."
+    },
+    "ketones": {
+      "label": "Ketones",
+      "unit": "mmol/L",
+      "current": 0.8,
+      "weekly_delta": 0.2,
+      "trend": "up",
+      "values": [0.1, 0.2, 0.3, 0.4, 0.6, 0.6, 0.8],
+      "explanation": "Blood ketone level. 0.5–3.0 mmol/L indicates nutritional ketosis — fat burning state."
+    },
+    "cumulative_deficit": {
+      "label": "Cumulative Deficit",
+      "unit": "kcal",
+      "current": 18200,
+      "weekly_delta": 2100,
+      "trend": "up",
+      "values": [0, 3500, 7000, 10500, 14000, 16100, 18200],
+      "explanation": "Total caloric deficit since program start. ~7700 kcal ≈ 1 kg of fat lost."
+    }
+  },
+  "medications": [
+    {
+      "name": "Metformin",
+      "baseline_dose": "2000 mg/day",
+      "current_dose": "1000 mg/day",
+      "reduction_percent": 50,
+      "status": "reduced"
+    },
+    {
+      "name": "Glipizide",
+      "baseline_dose": "10 mg/day",
+      "current_dose": "5 mg/day",
+      "reduction_percent": 50,
+      "status": "reduced"
+    },
+    {
+      "name": "Lisinopril",
+      "baseline_dose": "10 mg/day",
+      "current_dose": "10 mg/day",
+      "reduction_percent": 0,
+      "status": "stable"
+    }
+  ],
+  "next_steps": [
+    {
+      "urgency": "high",
+      "action": "Review fasting glucose trend — consider adjusting meal timing to further reduce dawn effect."
+    },
+    {
+      "urgency": "medium",
+      "action": "Increase daily protein to 120g/day to support continued fat loss while preserving muscle."
+    },
+    {
+      "urgency": "medium",
+      "action": "Schedule body composition re-measurement — VFA approaching the 140 cm² milestone."
+    },
+    {
+      "urgency": "low",
+      "action": "Patient eligible for phase transition review at Day 56 — prepare protocol adjustment."
+    }
+  ],
+  "reversal_score": {
+    "total": 68,
+    "glycemic": { "score": 26, "max": 40 },
+    "weight_loss": { "score": 18, "max": 30 },
+    "medication": { "score": 15, "max": 15 },
+    "cgm_quality": { "score": 9, "max": 15 },
+    "band": "moderate",
+    "band_label": "Moderate Progress"
+  },
+  "timeline": [
+    {
+      "date": "2026-03-06",
+      "type": "milestone",
+      "description": "Program started — Intensive Phase begins"
+    },
+    {
+      "date": "2026-03-15",
+      "type": "medication_change",
+      "description": "Glipizide reduced from 10mg to 5mg/day"
+    },
+    {
+      "date": "2026-03-22",
+      "type": "biomarker",
+      "description": "First week with TIR > 60%"
+    },
+    {
+      "date": "2026-03-29",
+      "type": "medication_change",
+      "description": "Metformin reduced from 2000mg to 1000mg/day"
+    },
+    {
+      "date": "2026-04-05",
+      "type": "milestone",
+      "description": "5 kg weight lost since program start"
+    },
+    {
+      "date": "2026-04-10",
+      "type": "biomarker",
+      "description": "TIR exceeded 70% for the first time"
+    },
+    {
+      "date": "2026-04-16",
+      "type": "prediction",
+      "description": "Projected HbA1c < 6.5% (remission threshold) within 3 weeks at current rate"
+    }
+  ]
+}

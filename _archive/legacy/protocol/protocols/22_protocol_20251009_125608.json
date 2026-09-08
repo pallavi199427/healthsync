@@ -1,0 +1,175 @@
+{
+  "patient": {
+    "age": 30,
+    "name": "Pallavi",
+    "phaseGoal": "Moderate phase for steady metabolic improvement",
+    "currentWeek": 1,
+    "currentPhase": "Phase 1: Metabolic Optimization",
+    "weeklyTarget": "Metabolic Stabilization (≈8–12 weeks): Optimize insulin sensitivity while maintaining sustainable weight loss",
+    "progressPercentage": 35,
+    "culturalPreferences": "western"
+  },
+  "mealPlan": {
+    "dailySchedule": [
+      {
+        "status": "completed",
+        "mealType": "first_meal",
+        "timeWindow": "9:00 AM - 10:00 AM",
+        "exampleMeals": [
+          {
+            "name": "Zero-Carb Meal",
+            "emoji": "",
+            "description": "Grilled salmon with steamed broccoli, mixed green salad with olive oil",
+            "culturalName": "First Meal",
+            "nutritionalContent": {
+              "fat": 14.7,
+              "carbs": 0,
+              "protein": 34.8,
+              "calories": 272
+            }
+          }
+        ],
+        "nutritionalTargets": {
+          "fat": "9.7-19.7g",
+          "carbs": "0-5g",
+          "protein": "29.8-39.8g",
+          "calories": "222-322"
+        },
+        "meal_metadata": {
+          "is_zero_carb": true,
+          "is_primary_carb_meal": false
+        }
+      },
+      {
+        "status": "completed",
+        "mealType": "second_meal",
+        "timeWindow": "6:00 PM - 7:00 PM",
+        "exampleMeals": [
+          {
+            "name": "Salmon with Quinoa",
+            "emoji": "🍽️",
+            "description": "34.8g protein + Quinoa (50g carbs) + vegetables",
+            "culturalName": "Second Meal",
+            "nutritionalContent": {
+              "fat": 21.0,
+              "carbs": 50,
+              "protein": 34.8,
+              "calories": 528
+            }
+          }
+        ],
+        "nutritionalTargets": {
+          "fat": "16.0-26.0g",
+          "carbs": "45-55g",
+          "protein": "29.8-39.8g",
+          "calories": "478-578"
+        },
+        "meal_metadata": {
+          "is_zero_carb": false,
+          "is_primary_carb_meal": true
+        }
+      }
+    ],
+    "meal_planning_strategy": {
+      "meal_count": 2,
+      "carb_strategy": "aggressive",
+      "fasting_hours": 16,
+      "eating_window_hours": 8,
+      "strategy_description": "ALL daily carbs concentrated in ONE selected meal only"
+    }
+  },
+  "mealPlanningConfig": {
+    "meal_count": 2,
+    "carb_strategy": "aggressive",
+    "selected_meal_for_carbs": 2,
+    "meal_names": [
+      "First Meal",
+      "Second Meal"
+    ]
+  },
+  "activityPlan": {
+    "dailySchedule": []
+  },
+  "safetyProtocol": {
+    "protocolLimits": {
+      "minProtein": "60g/day",
+      "minCalories": "800/day",
+      "maxFastingPeriod": "16 hours"
+    },
+    "cautionSymptoms": [
+      "Severe headaches",
+      "Dizziness when standing",
+      "Unusual fatigue or weakness",
+      "Persistent nausea"
+    ],
+    "emergencyContact": "+91-XXX-XXXX",
+    "contraindications": [
+      "History of gallstones or pancreatitis",
+      "Severe cardiovascular disease"
+    ],
+    "emergencySymptoms": [
+      "Severe abdominal pain lasting >2 hours",
+      "Jaundice (yellow skin or eyes)",
+      "Pain radiating to back or shoulder",
+      "Persistent vomiting"
+    ]
+  },
+  "medicationSchedule": {
+    "dailySchedule": [
+      {
+        "status": "upcoming",
+        "timeSlot": "morning",
+        "timeWindow": "9:00 AM - 10:00 AM",
+        "timeOfDay": "morning",
+        "medications": [
+          {
+            "name": "B12 Deficiency",
+            "dose": "2000 mcg",
+            "type": "supplement",
+            "emoji": "🟡",
+            "reason": "Supplement",
+            "instructions": "Take with breakfast"
+          }
+        ]
+      }
+    ]
+  },
+  "protocolOverview": {
+    "currentStage": {
+      "name": "Phase 1: Metabolic Optimization",
+      "duration": "17 weeks",
+      "description": "Moderate phase for steady metabolic improvement",
+      "expectedOutcome": "Achieve stable glucose control and continued fat loss"
+    },
+    "upcomingStages": [
+      {
+        "name": "Stage 2: Pancreatic Reset & Transition",
+        "description": "Gradual calorie increase while pancreas heals and adapts"
+      },
+      {
+        "name": "Stage 3: Long-Term Maintenance",
+        "description": "Sustainable lifestyle to ensure lifelong remission"
+      }
+    ],
+    "primaryObjective": "Achieve Type 2 Diabetes remission by significantly reducing liver and visceral fat, restoring natural blood sugar management",
+    "remissionDefinition": "HbA1c below 6.5% for at least 3 months after stopping all glucose-lowering medications"
+  },
+  "macroTargets": {
+    "total_calories": 800,
+    "protein_g": 69.6,
+    "carb_g": 50,
+    "fat_g": 35.7,
+    "protein_pct": 34.8,
+    "carb_pct": 25.0,
+    "fat_pct": 40.2,
+    "tdee": 1553,
+    "deficit_kcal": -940,
+    "insulin_resistance_level": "low",
+    "program_intensity": "moderate",
+    "validation": {
+      "deficit_safe": true,
+      "min_fat_applied": false,
+      "total_check": 800
+    }
+  }
+}

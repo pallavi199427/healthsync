@@ -1,0 +1,335 @@
+{
+  "south_indian_vegetarian": {
+    "breakfast": [
+      {
+        "name": "High-Protein Drumstick (Moringa) Sambar with Barnyard Millet Rice",
+        "emoji": "🍲",
+        "description": "A wholesome, tangy lentil-based stew with drumsticks, served with low-GI barnyard millet rice. High in plant-based protein, fiber, and essential minerals, promoting digestive health and steady energy.",
+        "cultural_name": "South Indian Vegetarian",
+        "protein": 45,
+        "carbs": 55,
+        "fat": 18,
+        "calories": 530
+      },
+      {
+        "name": "Sprouted Moong Dal Pesarattu with Coconut Chutney",
+        "emoji": "🥞",
+        "description": "Protein-rich crepe made from sprouted green gram with coconut chutney. Excellent source of complete protein and probiotics for gut health.",
+        "cultural_name": "South Indian Vegetarian",
+        "protein": 42,
+        "carbs": 48,
+        "fat": 20,
+        "calories": 510
+      },
+      {
+        "name": "Quinoa Upma with Mixed Vegetables and Nuts",
+        "emoji": "🥗",
+        "description": "Modern adaptation using quinoa instead of semolina, loaded with vegetables and nuts for complete nutrition and sustained energy.",
+        "cultural_name": "South Indian Vegetarian",
+        "protein": 38,
+        "carbs": 52,
+        "fat": 22,
+        "calories": 520
+      }
+    ],
+    "lunch": [
+      {
+        "name": "High-Protein Sambar with Cauliflower Rice",
+        "emoji": "🍛",
+        "description": "Extra dal sambar served with cauliflower rice for lower carbs and higher protein. Rich in plant-based protein and fiber.",
+        "cultural_name": "South Indian Vegetarian",
+        "protein": 35,
+        "carbs": 28,
+        "fat": 18,
+        "calories": 450
+      },
+      {
+        "name": "Paneer and Vegetable Curry with Finger Millet Roti",
+        "emoji": "🧀",
+        "description": "Protein-rich paneer curry with mixed vegetables, served with nutrient-dense finger millet flatbread.",
+        "cultural_name": "South Indian Vegetarian",
+        "protein": 38,
+        "carbs": 32,
+        "fat": 20,
+        "calories": 480
+      },
+      {
+        "name": "Mixed Dal with Palak and Brown Rice",
+        "emoji": "🥬",
+        "description": "Combination of three lentils with spinach, served with small portion of brown rice. High in iron, protein, and complex carbs.",
+        "cultural_name": "South Indian Vegetarian",
+        "protein": 33,
+        "carbs": 35,
+        "fat": 16,
+        "calories": 440
+      }
+    ],
+    "dinner": [
+      {
+        "name": "Cabbage Poriyal with High-Protein Sambar",
+        "emoji": "🥬",
+        "description": "Simple cabbage stir-fry with extra dal sambar. Light, fiber-rich, and easy to digest for evening meal.",
+        "cultural_name": "South Indian Vegetarian",
+        "protein": 30,
+        "carbs": 12,
+        "fat": 15,
+        "calories": 350
+      },
+      {
+        "name": "Tofu and Vegetable Stir-fry with Coconut",
+        "emoji": "🥥",
+        "description": "Silken tofu with mixed vegetables in coconut-based preparation. High protein, low carb dinner option.",
+        "cultural_name": "South Indian Vegetarian",
+        "protein": 28,
+        "carbs": 15,
+        "fat": 18,
+        "calories": 370
+      },
+      {
+        "name": "Egg Curry with Cauliflower Rice",
+        "emoji": "🥚",
+        "description": "South Indian style egg curry with cauliflower rice. Complete protein with minimal carbohydrates.",
+        "cultural_name": "South Indian Vegetarian",
+        "protein": 32,
+        "carbs": 10,
+        "fat": 16,
+        "calories": 360
+      }
+    ]
+  },
+  "north_indian_non_vegetarian": {
+    "breakfast": [
+      {
+        "name": "Chicken and Vegetable Scramble with Whole Wheat Paratha",
+        "emoji": "🍳",
+        "description": "High-protein scramble with lean chicken and vegetables, served with small whole wheat flatbread.",
+        "cultural_name": "North Indian Non-Vegetarian",
+        "protein": 48,
+        "carbs": 45,
+        "fat": 22,
+        "calories": 540
+      },
+      {
+        "name": "Fish Curry with Quinoa",
+        "emoji": "🐟",
+        "description": "Bengali-style fish curry adapted with quinoa instead of rice. High in omega-3 and complete protein.",
+        "cultural_name": "North Indian Non-Vegetarian",
+        "protein": 45,
+        "carbs": 40,
+        "fat": 25,
+        "calories": 530
+      },
+      {
+        "name": "Egg Bhurji with Multigrain Roti",
+        "emoji": "🍳",
+        "description": "Spiced scrambled eggs with vegetables, served with fiber-rich multigrain flatbread.",
+        "cultural_name": "North Indian Non-Vegetarian",
+        "protein": 42,
+        "carbs": 38,
+        "fat": 24,
+        "calories": 520
+      }
+    ],
+    "lunch": [
+      {
+        "name": "Murg Saagwala with Cauliflower Rice",
+        "emoji": "🍗",
+        "description": "Tender chicken in spinach gravy with cauliflower rice. High protein, low carb, nutrient-dense meal.",
+        "cultural_name": "North Indian Non-Vegetarian",
+        "protein": 40,
+        "carbs": 20,
+        "fat": 18,
+        "calories": 450
+      },
+      {
+        "name": "Tandoori Fish with Mixed Vegetable Salad",
+        "emoji": "🐟",
+        "description": "Grilled fish with Indian spices, served with fresh mixed vegetable salad and mint chutney.",
+        "cultural_name": "North Indian Non-Vegetarian",
+        "protein": 38,
+        "carbs": 15,
+        "fat": 20,
+        "calories": 420
+      },
+      {
+        "name": "Keema with Bell Peppers and Small Roti",
+        "emoji": "🥩",
+        "description": "Lean minced meat with bell peppers, served with small whole wheat flatbread.",
+        "cultural_name": "North Indian Non-Vegetarian",
+        "protein": 42,
+        "carbs": 25,
+        "fat": 22,
+        "calories": 480
+      }
+    ],
+    "dinner": [
+      {
+        "name": "Banjara Chicken Kebab with Grilled Vegetables",
+        "emoji": "🍢",
+        "description": "Spiced grilled chicken with assorted grilled vegetables. High protein, low carb evening meal.",
+        "cultural_name": "North Indian Non-Vegetarian",
+        "protein": 35,
+        "carbs": 12,
+        "fat": 15,
+        "calories": 350
+      },
+      {
+        "name": "Fish Tikka with Cucumber Raita",
+        "emoji": "🐟",
+        "description": "Tandoori-style fish with cooling cucumber yogurt sauce. Light, protein-rich dinner.",
+        "cultural_name": "North Indian Non-Vegetarian",
+        "protein": 32,
+        "carbs": 8,
+        "fat": 16,
+        "calories": 340
+      },
+      {
+        "name": "Chicken Soup with Vegetables",
+        "emoji": "🍲",
+        "description": "Clear chicken soup loaded with vegetables. Easy to digest, warming, and nutritious.",
+        "cultural_name": "North Indian Non-Vegetarian",
+        "protein": 28,
+        "carbs": 10,
+        "fat": 12,
+        "calories": 320
+      }
+    ]
+  },
+  "indian_continental": {
+    "breakfast": [
+      {
+        "name": "Protein Pancakes with Greek Yogurt",
+        "emoji": "🥞",
+        "description": "High-protein pancakes made with protein powder, served with Greek yogurt and berries.",
+        "cultural_name": "Indian-Continental",
+        "protein": 45,
+        "carbs": 42,
+        "fat": 20,
+        "calories": 520
+      },
+      {
+        "name": "Chicken and Broccoli Stir-fry with Quinoa",
+        "emoji": "🥦",
+        "description": "Lean chicken with broccoli in Indian spices, served with quinoa. Complete nutrition in one bowl.",
+        "cultural_name": "Indian-Continental",
+        "protein": 48,
+        "carbs": 40,
+        "fat": 18,
+        "calories": 510
+      },
+      {
+        "name": "Masala Omelette with Avocado Toast",
+        "emoji": "🥑",
+        "description": "Spiced Indian omelette with avocado on multigrain toast. Perfect balance of protein and healthy fats.",
+        "cultural_name": "Indian-Continental",
+        "protein": 42,
+        "carbs": 35,
+        "fat": 25,
+        "calories": 530
+      }
+    ],
+    "lunch": [
+      {
+        "name": "Grilled Chicken Salad with Indian Dressing",
+        "emoji": "🥗",
+        "description": "Mixed greens with grilled chicken and yogurt-based Indian spice dressing. Fresh and satisfying.",
+        "cultural_name": "Indian-Continental",
+        "protein": 38,
+        "carbs": 18,
+        "fat": 20,
+        "calories": 430
+      },
+      {
+        "name": "Lentil and Vegetable Patties with Beetroot Raita",
+        "emoji": "🍔",
+        "description": "Protein-rich patties made from mixed lentils, served with colorful beetroot yogurt sauce.",
+        "cultural_name": "Indian-Continental",
+        "protein": 35,
+        "carbs": 28,
+        "fat": 18,
+        "calories": 450
+      },
+      {
+        "name": "Quinoa Bowl with Paneer and Vegetables",
+        "emoji": "🍲",
+        "description": "Nutrient-dense quinoa bowl with cubed paneer and roasted vegetables in Indian spices.",
+        "cultural_name": "Indian-Continental",
+        "protein": 36,
+        "carbs": 32,
+        "fat": 19,
+        "calories": 460
+      }
+    ],
+    "dinner": [
+      {
+        "name": "Grilled Fish with Steamed Vegetables and Herb Sauce",
+        "emoji": "🐟",
+        "description": "Perfectly grilled fish with steamed seasonal vegetables and fresh herb sauce. Light and nutritious.",
+        "cultural_name": "Indian-Continental",
+        "protein": 32,
+        "carbs": 12,
+        "fat": 15,
+        "calories": 350
+      },
+      {
+        "name": "Turkey Meatballs in Tomato Curry",
+        "emoji": "🍲",
+        "description": "Lean turkey meatballs in spiced tomato sauce. High protein, low carb fusion dinner.",
+        "cultural_name": "Indian-Continental",
+        "protein": 34,
+        "carbs": 10,
+        "fat": 16,
+        "calories": 360
+      },
+      {
+        "name": "Cottage Cheese Steak with Mushrooms",
+        "emoji": "🧀",
+        "description": "Grilled cottage cheese steaks with sauteed mushrooms. Vegetarian protein powerhouse.",
+        "cultural_name": "Indian-Continental",
+        "protein": 30,
+        "carbs": 8,
+        "fat": 18,
+        "calories": 340
+      }
+    ]
+  },
+  "template_guidelines": {
+    "protein_targets": {
+      "breakfast": "40-50g",
+      "lunch": "30-45g", 
+      "dinner": "25-35g"
+    },
+    "carb_limits": {
+      "breakfast": "40-60g",
+      "lunch": "15-35g",
+      "dinner": "8-15g"
+    },
+    "preparation_notes": {
+      "cooking_methods": ["steamed", "grilled", "stir_fried", "baked"],
+      "oil_usage": "minimal_healthy_oils",
+      "spice_level": "moderate_for_digestibility",
+      "portion_control": "emphasize_protein_and_vegetables"
+    },
+    "cultural_authenticity": {
+      "south_indian_vegetarian": "traditional_preparations_with_nutritional_optimization",
+      "north_indian_non_vegetarian": "classic_dishes_adapted_for_macro_targets",
+      "indian_continental": "fusion_approach_maintaining_indian_flavors"
+    }
+  },
+  "nutritional_notes": {
+    "protein_sources": {
+      "vegetarian": ["lentils", "paneer", "tofu", "quinoa", "eggs"],
+      "non_vegetarian": ["chicken", "fish", "turkey", "eggs", "lean_meat"]
+    },
+    "carb_sources": {
+      "preferred": ["quinoa", "millet", "cauliflower_rice", "vegetables"],
+      "limited": ["brown_rice", "whole_wheat", "sweet_potato"],
+      "avoid": ["white_rice", "refined_flour", "sugar"]
+    },
+    "fat_sources": {
+      "healthy": ["coconut", "nuts", "seeds", "olive_oil", "avocado"],
+      "moderate": ["paneer", "eggs", "fish_oils"],
+      "limit": ["deep_fried", "processed_oils", "excessive_dairy"]
+    }
+  }
+}

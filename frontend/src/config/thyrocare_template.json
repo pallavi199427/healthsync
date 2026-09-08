@@ -1,0 +1,890 @@
+[
+  {
+    "code": "HBA",
+    "description": "HbA1c",
+    "normal_range": "< 5.7",
+    "units": "%",
+    "category": "DIABETES",
+    "profile_code": "OTHER TESTS"
+  },
+  {
+    "code": "ESR",
+    "description": "ERYTHROCYTE SEDIMENTATION RATE (ESR)",
+    "normal_range": "0 - 20",
+    "units": "mm / hr",
+    "category": "OTHER COUNTS",
+    "profile_code": "OTHER TESTS"
+  },
+  {
+    "code": "ABAS",
+    "description": "BASOPHILS - ABSOLUTE COUNT",
+    "normal_range": "0.02 - 0.1",
+    "units": "X 10\u00b3 / \u00b5L",
+    "category": "COMPLETE HEMOGRAM",
+    "profile_code": "HEMO6"
+  },
+  {
+    "code": "AEOS",
+    "description": "EOSINOPHILS - ABSOLUTE COUNT",
+    "normal_range": "0.02 - 0.5",
+    "units": "X 10\u00b3 / \u00b5L",
+    "category": "COMPLETE HEMOGRAM",
+    "profile_code": "HEMO6"
+  },
+  {
+    "code": "ALYM",
+    "description": "LYMPHOCYTES - ABSOLUTE COUNT",
+    "normal_range": "1.0-3.0",
+    "units": "X 10\u00b3 / \u00b5L",
+    "category": "COMPLETE HEMOGRAM",
+    "profile_code": "HEMO6"
+  },
+  {
+    "code": "AMON",
+    "description": "MONOCYTES - ABSOLUTE COUNT",
+    "normal_range": "0.2 - 1.0",
+    "units": "X 10\u00b3 / \u00b5L",
+    "category": "COMPLETE HEMOGRAM",
+    "profile_code": "HEMO6"
+  },
+  {
+    "code": "ANEU",
+    "description": "NEUTROPHILS - ABSOLUTE COUNT",
+    "normal_range": "2.0-7.0",
+    "units": "X 10\u00b3 / \u00b5L",
+    "category": "COMPLETE HEMOGRAM",
+    "profile_code": "HEMO6"
+  },
+  {
+    "code": "BASO",
+    "description": "BASOPHILS",
+    "normal_range": "0-2",
+    "units": "%",
+    "category": "COMPLETE HEMOGRAM",
+    "profile_code": "HEMO6"
+  },
+  {
+    "code": "EOS",
+    "description": "EOSINOPHILS",
+    "normal_range": "1-6",
+    "units": "%",
+    "category": "COMPLETE HEMOGRAM",
+    "profile_code": "HEMO6"
+  },
+  {
+    "code": "HB",
+    "description": "HEMOGLOBIN",
+    "normal_range": "12.0-15.0",
+    "units": "g/dL",
+    "category": "COMPLETE HEMOGRAM",
+    "profile_code": "HEMO6"
+  },
+  {
+    "code": "IG",
+    "description": "IMMATURE GRANULOCYTES(IG)",
+    "normal_range": "0.0-0.3",
+    "units": "X 10\u00b3 / \u00b5L",
+    "category": "COMPLETE HEMOGRAM",
+    "profile_code": "HEMO6"
+  },
+  {
+    "code": "IG%",
+    "description": "IMMATURE GRANULOCYTE PERCENTAGE(IG%)",
+    "normal_range": "0.0-0.4",
+    "units": "%",
+    "category": "COMPLETE HEMOGRAM",
+    "profile_code": "HEMO6"
+  },
+  {
+    "code": "LEUC",
+    "description": "TOTAL LEUCOCYTES COUNT (WBC)",
+    "normal_range": "4.0 - 10.0",
+    "units": "X 10\u00b3 / \u00b5L",
+    "category": "COMPLETE HEMOGRAM",
+    "profile_code": "HEMO6"
+  },
+  {
+    "code": "LYMPH",
+    "description": "LYMPHOCYTE",
+    "normal_range": "20-40",
+    "units": "%",
+    "category": "COMPLETE HEMOGRAM",
+    "profile_code": "HEMO6"
+  },
+  {
+    "code": "MCH",
+    "description": "MEAN CORPUSCULAR HEMOGLOBIN(MCH)",
+    "normal_range": "27.0-32.0",
+    "units": "pq",
+    "category": "COMPLETE HEMOGRAM",
+    "profile_code": "HEMO6"
+  },
+  {
+    "code": "MCHC",
+    "description": "MEAN CORP.HEMO.CONC(MCHC)",
+    "normal_range": "31.5-34.5",
+    "units": "g/dL",
+    "category": "COMPLETE HEMOGRAM",
+    "profile_code": "HEMO6"
+  },
+  {
+    "code": "MCV",
+    "description": "MEAN CORPUSCULAR VOLUME(MCV)",
+    "normal_range": "83.0-101.0",
+    "units": "fL",
+    "category": "COMPLETE HEMOGRAM",
+    "profile_code": "HEMO6"
+  },
+  {
+    "code": "MONO",
+    "description": "MONOCYTES",
+    "normal_range": "2-10",
+    "units": "%",
+    "category": "COMPLETE HEMOGRAM",
+    "profile_code": "HEMO6"
+  },
+  {
+    "code": "MPV",
+    "description": "MEAN PLATELET VOLUME(MPV)",
+    "normal_range": "6.5-12",
+    "units": "fL",
+    "category": "COMPLETE HEMOGRAM",
+    "profile_code": "HEMO6"
+  },
+  {
+    "code": "NEUT",
+    "description": "NEUTROPHILS",
+    "normal_range": "40-80",
+    "units": "%",
+    "category": "COMPLETE HEMOGRAM",
+    "profile_code": "HEMO6"
+  },
+  {
+    "code": "NRBC",
+    "description": "NUCLEATED RED BLOOD CELLS",
+    "normal_range": "0.0-0.5",
+    "units": "X 10\u00b3 / \u00b5L",
+    "category": "COMPLETE HEMOGRAM",
+    "profile_code": "HEMO6"
+  },
+  {
+    "code": "NRBC%",
+    "description": "NUCLEATED RED BLOOD CELLS %",
+    "normal_range": "0.0-5.0",
+    "units": "%",
+    "category": "COMPLETE HEMOGRAM",
+    "profile_code": "HEMO6"
+  },
+  {
+    "code": "PCT",
+    "description": "PLATELETCRIT(PCT)",
+    "normal_range": "0.19-0.39",
+    "units": "%",
+    "category": "COMPLETE HEMOGRAM",
+    "profile_code": "HEMO6"
+  },
+  {
+    "code": "PCV",
+    "description": "HEMATOCRIT(PCV)",
+    "normal_range": "36.0-46.0",
+    "units": "%",
+    "category": "COMPLETE HEMOGRAM",
+    "profile_code": "HEMO6"
+  },
+  {
+    "code": "PDW",
+    "description": "PLATELET DISTRIBUTION WIDTH(PDW)",
+    "normal_range": "9.6-15.2",
+    "units": "fL",
+    "category": "COMPLETE HEMOGRAM",
+    "profile_code": "HEMO6"
+  },
+  {
+    "code": "PLCR",
+    "description": "PLATELET TO LARGE CELL RATIO(PLCR)",
+    "normal_range": "19.7-42.4",
+    "units": "%",
+    "category": "COMPLETE HEMOGRAM",
+    "profile_code": "HEMO6"
+  },
+  {
+    "code": "PLT",
+    "description": "PLATELET COUNT",
+    "normal_range": "150-410",
+    "units": "X 10\u00b3 / \u00b5L",
+    "category": "COMPLETE HEMOGRAM",
+    "profile_code": "HEMO6"
+  },
+  {
+    "code": "RBC",
+    "description": "TOTAL RBC",
+    "normal_range": "3.8-4.8",
+    "units": "X 10^6/\u00b5L",
+    "category": "COMPLETE HEMOGRAM",
+    "profile_code": "HEMO6"
+  },
+  {
+    "code": "RDCV",
+    "description": "RED CELL DISTRIBUTION WIDTH (RDW-CV)",
+    "normal_range": "11.6-14.0",
+    "units": "%",
+    "category": "COMPLETE HEMOGRAM",
+    "profile_code": "HEMO6"
+  },
+  {
+    "code": "RDWSD",
+    "description": "RED CELL DISTRIBUTION WIDTH - SD(RDW-SD)",
+    "normal_range": "39.0-46.0",
+    "units": "fL",
+    "category": "COMPLETE HEMOGRAM",
+    "profile_code": "HEMO6"
+  },
+  {
+    "code": "ABG",
+    "description": "AVERAGE BLOOD GLUCOSE (ABG)",
+    "normal_range": "90-120",
+    "units": "mg/dL",
+    "category": "DIABETES",
+    "profile_code": "OTHER TESTS"
+  },
+  {
+    "code": "CPEP",
+    "description": "C-PEPTIDE",
+    "normal_range": "1.10 \u2013 4.40",
+    "units": "ng/mL",
+    "category": "DIABETES",
+    "profile_code": "OTHER TESTS"
+  },
+  {
+    "code": "FTES",
+    "description": "FREE TESTOSTERONE",
+    "normal_range": "< 2.85",
+    "units": "pg/mL",
+    "category": "INFERTILITY",
+    "profile_code": "OTHER TESTS"
+  },
+  {
+    "code": "HOMO",
+    "description": "HOMOCYSTEINE",
+    "normal_range": "<15",
+    "units": "\u00b5mol/L",
+    "category": "CARDIAC RISK MARKERS",
+    "profile_code": "OTHER TESTS"
+  },
+  {
+    "code": "VITDC",
+    "description": "25-OH VITAMIN D (TOTAL)",
+    "normal_range": "30-100",
+    "units": "ng/mL",
+    "category": "VITAMIN",
+    "profile_code": "OTHER TESTS"
+  },
+  {
+    "code": "E2",
+    "description": "ESTRADIOL/OESTROGEN (E2)",
+    "normal_range": "Males : 11 - 44 pg/mL \n\nNormal Menstruating Females ;\nFollicular Phase      : 21 - 251 pg/mL \nMid-Cycle Phase     : 38 - 649 pg/mL \nLuteal Phase\t        : 21 - 312 pg/mL \n\nPostmenopausal \nFemales not on HRT: < 10 - 28 pg/mL\nFemale on HRT     : < 10 - 144 pg/mL\n\nClinical Significance: During the early follicular phase, The Estradiol level is relatively constant and low. By day seven, The dominant follicle is established and the Estradiol level rises significantly. The elevated Estradiol level suppresses the FSH level by negative feedback on the Hypothalamus and Pituitary gland and triggers a rapid rise of LH. Elevated Estradiol levels in females may also result from primary or secondary ovarian hyperfunction. Very high Estradiol levels are found during the induction of ovulation for assisted reproduction therapy or in pregnancy. Decreased Estradiol levels in females may result from either the lack of ovarian synthesis or a lesion in the Hypothalamus-Pituitary Axis. \n\nSpecification: Precision: Intra assay (%CV): 6.4, Inter assay (%CV):7.4,Sensitivity: <=10 pg/mL.\n\nKit Validation References: Muse K, Wilson EA. Monitoring ovulation induction: use of biochemical and biophysical parameters. Sem Reproduct Endocrinol 1986;4(3):301-9\n",
+    "units": "pg/mL",
+    "category": "PREGNANCY",
+    "profile_code": "OTHER TESTS"
+  },
+  {
+    "code": "HSCRP",
+    "description": "HIGH SENSITIVITY C-REACTIVE PROTEIN (HS-CRP)",
+    "normal_range": "< 3",
+    "units": "mg/L",
+    "category": "CARDIAC RISK MARKERS",
+    "profile_code": "OTHER TESTS"
+  },
+  {
+    "code": "APOB",
+    "description": "APOLIPOPROTEIN - B (APO-B)",
+    "normal_range": "53 - 138",
+    "units": "mg/dL",
+    "category": "CARDIAC RISK MARKERS",
+    "profile_code": "OTHER TESTS"
+  },
+  {
+    "code": "FERR",
+    "description": "FERRITIN",
+    "normal_range": "4.63 - 204.00",
+    "units": "ng/mL",
+    "category": "IRON DEFICIENCY",
+    "profile_code": "OTHER TESTS"
+  },
+  {
+    "code": "VITB",
+    "description": "VITAMIN B-12",
+    "normal_range": "197-771",
+    "units": "pg/mL",
+    "category": "VITAMIN",
+    "profile_code": "OTHER TESTS"
+  },
+  {
+    "code": "INSFA",
+    "description": "INSULIN - FASTING",
+    "normal_range": "1.9-23",
+    "units": "\u00b5U/mL",
+    "category": "DIABETES",
+    "profile_code": "OTHER TESTS"
+  },
+  {
+    "code": "LASE",
+    "description": "LIPASE",
+    "normal_range": "5.6 - 51.3",
+    "units": "U/L",
+    "category": "PANCREATIC",
+    "profile_code": "OTHER TESTS"
+  },
+  {
+    "code": "AMYL",
+    "description": "AMYLASE",
+    "normal_range": "28 - 100",
+    "units": "U/L",
+    "category": "PANCREATIC",
+    "profile_code": "OTHER TESTS"
+  },
+  {
+    "code": "TIBC",
+    "description": "TOTAL IRON BINDING CAPACITY (TIBC)",
+    "normal_range": "215-535",
+    "units": "\u00b5g/dL",
+    "category": "IRON DEFICIENCY",
+    "profile_code": "IRON DEFICIENCY PROFILE"
+  },
+  {
+    "code": "LDL",
+    "description": "LDL CHOLESTEROL - DIRECT",
+    "normal_range": "< 100",
+    "units": "mg/dL",
+    "category": "LIPID",
+    "profile_code": "LIPID PROFILE"
+  },
+  {
+    "code": "SEGB",
+    "description": "SERUM GLOBULIN",
+    "normal_range": "2.5-3.4",
+    "units": "gm/dL",
+    "category": "LIVER",
+    "profile_code": "LIVER FUNCTION TESTS"
+  },
+  {
+    "code": "UI_BC",
+    "description": "UNSAT.IRON-BINDING CAPACITY(UIBC)",
+    "normal_range": "162 - 368",
+    "units": "\u00b5g/dL",
+    "category": "IRON DEFICIENCY",
+    "profile_code": "IRON DEFICIENCY PROFILE"
+  },
+  {
+    "code": "MG",
+    "description": "MAGNESIUM",
+    "normal_range": "1.90 - 3.10",
+    "units": "mg/dL",
+    "category": "METABOLIC",
+    "profile_code": "OTHER TESTS"
+  },
+  {
+    "code": "LDH",
+    "description": "LACTATE DEHYDROGENASE (LDH)",
+    "normal_range": "120-250",
+    "units": "U/L",
+    "category": "CARDIAC RISK MARKERS",
+    "profile_code": "OTHER TESTS"
+  },
+  {
+    "code": "PHOS",
+    "description": "PHOSPHOROUS",
+    "normal_range": "2.4 - 5.1",
+    "units": "mg/dL",
+    "category": "ARTHRITIS",
+    "profile_code": "OTHER TESTS"
+  },
+  {
+    "code": "GGT",
+    "description": "GAMMA GLUTAMYL TRANSFERASE (GGT)",
+    "normal_range": "< 38",
+    "units": "U/L",
+    "category": "LIVER",
+    "profile_code": "LIVER FUNCTION TESTS"
+  },
+  {
+    "code": "FT3",
+    "description": "FREE TRIIODOTHYRONINE (FT3)",
+    "normal_range": "2.0-4.4",
+    "units": "pg/mL",
+    "category": "THYROID",
+    "profile_code": "FT3-FT4-USTSH"
+  },
+  {
+    "code": "FT4",
+    "description": "FREE THYROXINE (FT4)",
+    "normal_range": "0.93-1.7",
+    "units": "ng/dL",
+    "category": "THYROID",
+    "profile_code": "FT3-FT4-USTSH"
+  },
+  {
+    "code": "CHL",
+    "description": "CHLORIDE",
+    "normal_range": "98 - 107",
+    "units": "mmol/L",
+    "category": "ELECTROLYTES",
+    "profile_code": "SERUM ELECTROLYTES"
+  },
+  {
+    "code": "POT",
+    "description": "POTASSIUM",
+    "normal_range": "3.5 - 5.1",
+    "units": "mmol/L",
+    "category": "ELECTROLYTES",
+    "profile_code": "SERUM ELECTROLYTES"
+  },
+  {
+    "code": "SOD",
+    "description": "SODIUM",
+    "normal_range": "136 - 145",
+    "units": "mmol/L",
+    "category": "ELECTROLYTES",
+    "profile_code": "SERUM ELECTROLYTES"
+  },
+  {
+    "code": "BUN",
+    "description": "BLOOD UREA NITROGEN (BUN)",
+    "normal_range": "7.94 - 20.07",
+    "units": "mg/dL",
+    "category": "RENAL",
+    "profile_code": "KIDPRO"
+  },
+  {
+    "code": "CALC",
+    "description": "CALCIUM",
+    "normal_range": "8.8-10.6",
+    "units": "mg/dL",
+    "category": "RENAL",
+    "profile_code": "KIDPRO"
+  },
+  {
+    "code": "SCRE",
+    "description": "CREATININE - SERUM",
+    "normal_range": "0.55-1.02",
+    "units": "mg/dL",
+    "category": "RENAL",
+    "profile_code": "KIDPRO"
+  },
+  {
+    "code": "IRON",
+    "description": "IRON",
+    "normal_range": "50 - 170",
+    "units": "\u00b5g/dL",
+    "category": "IRON DEFICIENCY",
+    "profile_code": "IRON DEFICIENCY PROFILE"
+  },
+  {
+    "code": "ALKP",
+    "description": "ALKALINE PHOSPHATASE",
+    "normal_range": "45-129",
+    "units": "U/L",
+    "category": "LIVER",
+    "profile_code": "LIVER FUNCTION TESTS"
+  },
+  {
+    "code": "BILD",
+    "description": "BILIRUBIN -DIRECT",
+    "normal_range": "< 0.3",
+    "units": "mg/dL",
+    "category": "LIVER",
+    "profile_code": "LIVER FUNCTION TESTS"
+  },
+  {
+    "code": "CHOL",
+    "description": "TOTAL CHOLESTEROL",
+    "normal_range": "< 200",
+    "units": "mg/dL",
+    "category": "LIPID",
+    "profile_code": "LIPID PROFILE"
+  },
+  {
+    "code": "HCHO",
+    "description": "HDL CHOLESTEROL - DIRECT",
+    "normal_range": "40-60",
+    "units": "mg/dL",
+    "category": "LIPID",
+    "profile_code": "LIPID PROFILE"
+  },
+  {
+    "code": "TRIG",
+    "description": "TRIGLYCERIDES",
+    "normal_range": "< 150",
+    "units": "mg/dL",
+    "category": "LIPID",
+    "profile_code": "LIPID PROFILE"
+  },
+  {
+    "code": "SGOT",
+    "description": "ASPARTATE AMINOTRANSFERASE (SGOT )",
+    "normal_range": "< 31",
+    "units": "U/L",
+    "category": "LIVER",
+    "profile_code": "LIVER FUNCTION TESTS"
+  },
+  {
+    "code": "SGPT",
+    "description": "ALANINE TRANSAMINASE (SGPT)",
+    "normal_range": "< 34",
+    "units": "U/L",
+    "category": "LIVER",
+    "profile_code": "LIVER FUNCTION TESTS"
+  },
+  {
+    "code": "PROT",
+    "description": "PROTEIN - TOTAL",
+    "normal_range": "5.7-8.2",
+    "units": "gm/dL",
+    "category": "LIVER",
+    "profile_code": "LIVER FUNCTION TESTS"
+  },
+  {
+    "code": "SALB",
+    "description": "ALBUMIN - SERUM",
+    "normal_range": "3.2-4.8",
+    "units": "gm/dL",
+    "category": "LIVER",
+    "profile_code": "LIVER FUNCTION TESTS"
+  },
+  {
+    "code": "BILT",
+    "description": "BILIRUBIN - TOTAL",
+    "normal_range": "0.3-1.2",
+    "units": "mg/dL",
+    "category": "LIVER",
+    "profile_code": "LIVER FUNCTION TESTS"
+  },
+  {
+    "code": "URIC",
+    "description": "URIC ACID",
+    "normal_range": "3.2 - 6.1",
+    "units": "mg/dL",
+    "category": "RENAL",
+    "profile_code": "KIDPRO"
+  },
+  {
+    "code": "USTSH",
+    "description": "TSH - ULTRASENSITIVE",
+    "normal_range": "0.54-5.30",
+    "units": "\u00b5IU/mL",
+    "category": "THYROID",
+    "profile_code": "FT3-FT4-USTSH"
+  },
+  {
+    "code": "%TSA",
+    "description": "% TRANSFERRIN SATURATION",
+    "normal_range": "13 - 45",
+    "units": "%",
+    "category": "IRON DEFICIENCY",
+    "profile_code": "IRON DEFICIENCY PROFILE"
+  },
+  {
+    "code": "UR/CR",
+    "description": "UREA / SR.CREATININE RATIO",
+    "normal_range": "< 52",
+    "units": "Ratio",
+    "category": "RENAL",
+    "profile_code": "KIDPRO"
+  },
+  {
+    "code": "UREAC",
+    "description": "UREA (CALCULATED)",
+    "normal_range": "Adult : 17-43",
+    "units": "mg/dL",
+    "category": "RENAL",
+    "profile_code": "KIDPRO"
+  },
+  {
+    "code": "B/CR",
+    "description": "BUN / SR.CREATININE RATIO",
+    "normal_range": "9:1-23:1",
+    "units": "Ratio",
+    "category": "RENAL",
+    "profile_code": "KIDPRO"
+  },
+  {
+    "code": "LDL/",
+    "description": "LDL / HDL RATIO",
+    "normal_range": "1.5-3.5",
+    "units": "Ratio",
+    "category": "LIPID",
+    "profile_code": "LIPID PROFILE"
+  },
+  {
+    "code": "NHDL",
+    "description": "NON-HDL CHOLESTEROL",
+    "normal_range": "< 160",
+    "units": "mg/dL",
+    "category": "LIPID",
+    "profile_code": "LIPID PROFILE"
+  },
+  {
+    "code": "TC/H",
+    "description": "TC/ HDL CHOLESTEROL RATIO",
+    "normal_range": "3 - 5",
+    "units": "Ratio",
+    "category": "LIPID",
+    "profile_code": "LIPID PROFILE"
+  },
+  {
+    "code": "TRI/H",
+    "description": "TRIG / HDL RATIO",
+    "normal_range": "< 3.12",
+    "units": "Ratio",
+    "category": "LIPID",
+    "profile_code": "LIPID PROFILE"
+  },
+  {
+    "code": "EGFR",
+    "description": "EST. GLOMERULAR FILTRATION RATE (eGFR)",
+    "normal_range": ">= 90",
+    "units": "mL/min/1.73 m2",
+    "category": "RENAL",
+    "profile_code": "OTHER TESTS"
+  },
+  {
+    "code": "VLDL",
+    "description": "VLDL CHOLESTEROL",
+    "normal_range": "5 - 40",
+    "units": "mg/dL",
+    "category": "LIPID",
+    "profile_code": "LIPID PROFILE"
+  },
+  {
+    "code": "A/GR",
+    "description": "SERUM ALB/GLOBULIN RATIO",
+    "normal_range": "0.9 - 2",
+    "units": "Ratio",
+    "category": "LIVER",
+    "profile_code": "LIVER FUNCTION TESTS"
+  },
+  {
+    "code": "HD/LD",
+    "description": "HDL / LDL RATIO",
+    "normal_range": "> 0.40",
+    "units": "Ratio",
+    "category": "LIPID",
+    "profile_code": "LIPID PROFILE"
+  },
+  {
+    "code": "BILI",
+    "description": "BILIRUBIN (INDIRECT)",
+    "normal_range": "0-0.9",
+    "units": "mg/dL",
+    "category": "LIVER",
+    "profile_code": "LIVER FUNCTION TESTS"
+  },
+  {
+    "code": "OT/PT",
+    "description": "SGOT / SGPT RATIO",
+    "normal_range": "< 2",
+    "units": "Ratio",
+    "category": "LIVER",
+    "profile_code": "LIVER FUNCTION TESTS"
+  },
+  {
+    "code": "FBS",
+    "description": "FASTING BLOOD SUGAR(GLUCOSE)",
+    "normal_range": "70-100",
+    "units": "mg/dL",
+    "category": "DIABETES",
+    "profile_code": "OTHER TESTS"
+  },
+  {
+    "code": "ULEST",
+    "description": "LEUCOCYTE ESTERASE",
+    "normal_range": "Absent",
+    "units": "-",
+    "category": "COMPLETE URINE ANALYSIS",
+    "profile_code": "COMPLETE URINE ANALYSIS"
+  },
+  {
+    "code": "ULEUC",
+    "description": "URINARY LEUCOCYTES (PUS CELLS)",
+    "normal_range": "0-5",
+    "units": "cells/HPF",
+    "category": "COMPLETE URINE ANALYSIS",
+    "profile_code": "COMPLETE URINE ANALYSIS"
+  },
+  {
+    "code": "UMUC",
+    "description": "MUCUS",
+    "normal_range": "Absent",
+    "units": "-",
+    "category": "COMPLETE URINE ANALYSIS",
+    "profile_code": "COMPLETE URINE ANALYSIS"
+  },
+  {
+    "code": "UNIT",
+    "description": "NITRITE",
+    "normal_range": "Absent",
+    "units": "-",
+    "category": "COMPLETE URINE ANALYSIS",
+    "profile_code": "COMPLETE URINE ANALYSIS"
+  },
+  {
+    "code": "UPAR",
+    "description": "PARASITE",
+    "normal_range": "Absent",
+    "units": "-",
+    "category": "COMPLETE URINE ANALYSIS",
+    "profile_code": "COMPLETE URINE ANALYSIS"
+  },
+  {
+    "code": "UPH",
+    "description": "PH",
+    "normal_range": "5-8",
+    "units": "-",
+    "category": "COMPLETE URINE ANALYSIS",
+    "profile_code": "COMPLETE URINE ANALYSIS"
+  },
+  {
+    "code": "UPROT",
+    "description": "URINARY PROTEIN",
+    "normal_range": "Absent",
+    "units": "mg/dL",
+    "category": "COMPLETE URINE ANALYSIS",
+    "profile_code": "COMPLETE URINE ANALYSIS"
+  },
+  {
+    "code": "URBC",
+    "description": "RED BLOOD CELLS",
+    "normal_range": "0-5",
+    "units": "cells/HPF",
+    "category": "COMPLETE URINE ANALYSIS",
+    "profile_code": "COMPLETE URINE ANALYSIS"
+  },
+  {
+    "code": "UVOL",
+    "description": "VOLUME",
+    "normal_range": "-",
+    "units": "mL",
+    "category": "COMPLETE URINE ANALYSIS",
+    "profile_code": "COMPLETE URINE ANALYSIS"
+  },
+  {
+    "code": "UYST",
+    "description": "YEAST",
+    "normal_range": "Absent",
+    "units": "-",
+    "category": "COMPLETE URINE ANALYSIS",
+    "profile_code": "COMPLETE URINE ANALYSIS"
+  },
+  {
+    "code": "SPGR",
+    "description": "SPECIFIC GRAVITY",
+    "normal_range": "1.003-1.030",
+    "units": "-",
+    "category": "COMPLETE URINE ANALYSIS",
+    "profile_code": "COMPLETE URINE ANALYSIS"
+  },
+  {
+    "code": "UAPPE",
+    "description": "APPEARANCE",
+    "normal_range": "Clear",
+    "units": "-",
+    "category": "COMPLETE URINE ANALYSIS",
+    "profile_code": "COMPLETE URINE ANALYSIS"
+  },
+  {
+    "code": "UBACT",
+    "description": "BACTERIA",
+    "normal_range": "Absent",
+    "units": "-",
+    "category": "COMPLETE URINE ANALYSIS",
+    "profile_code": "COMPLETE URINE ANALYSIS"
+  },
+  {
+    "code": "UBIL",
+    "description": "URINARY BILIRUBIN",
+    "normal_range": "Absent",
+    "units": "mg/dL",
+    "category": "COMPLETE URINE ANALYSIS",
+    "profile_code": "COMPLETE URINE ANALYSIS"
+  },
+  {
+    "code": "UBLD",
+    "description": "URINE BLOOD",
+    "normal_range": "Absent",
+    "units": "-",
+    "category": "COMPLETE URINE ANALYSIS",
+    "profile_code": "COMPLETE URINE ANALYSIS"
+  },
+  {
+    "code": "UBNGN",
+    "description": "UROBILINOGEN",
+    "normal_range": "<=0.2",
+    "units": "mg/dL",
+    "category": "COMPLETE URINE ANALYSIS",
+    "profile_code": "COMPLETE URINE ANALYSIS"
+  },
+  {
+    "code": "UBPIG",
+    "description": "BILE PIGMENT",
+    "normal_range": "Absent",
+    "units": "-",
+    "category": "COMPLETE URINE ANALYSIS",
+    "profile_code": "COMPLETE URINE ANALYSIS"
+  },
+  {
+    "code": "UBSAL",
+    "description": "BILE SALT",
+    "normal_range": "Absent",
+    "units": "-",
+    "category": "COMPLETE URINE ANALYSIS",
+    "profile_code": "COMPLETE URINE ANALYSIS"
+  },
+  {
+    "code": "UCAST",
+    "description": "CASTS",
+    "normal_range": "Absent",
+    "units": "-",
+    "category": "COMPLETE URINE ANALYSIS",
+    "profile_code": "COMPLETE URINE ANALYSIS"
+  },
+  {
+    "code": "UCOLO",
+    "description": "COLOUR",
+    "normal_range": "Pale Yellow",
+    "units": "-",
+    "category": "COMPLETE URINE ANALYSIS",
+    "profile_code": "COMPLETE URINE ANALYSIS"
+  },
+  {
+    "code": "UCRYS",
+    "description": "CRYSTALS",
+    "normal_range": "Absent",
+    "units": "-",
+    "category": "COMPLETE URINE ANALYSIS",
+    "profile_code": "COMPLETE URINE ANALYSIS"
+  },
+  {
+    "code": "UEPIT",
+    "description": "EPITHELIAL CELLS",
+    "normal_range": "0-5",
+    "units": "cells/HPF",
+    "category": "COMPLETE URINE ANALYSIS",
+    "profile_code": "COMPLETE URINE ANALYSIS"
+  },
+  {
+    "code": "UGLU",
+    "description": "URINARY GLUCOSE",
+    "normal_range": "Absent",
+    "units": "mg/dL",
+    "category": "COMPLETE URINE ANALYSIS",
+    "profile_code": "COMPLETE URINE ANALYSIS"
+  },
+  {
+    "code": "UKET",
+    "description": "URINE KETONE",
+    "normal_range": "Absent",
+    "units": "mg/dL",
+    "category": "COMPLETE URINE ANALYSIS",
+    "profile_code": "COMPLETE URINE ANALYSIS"
+  }
+]

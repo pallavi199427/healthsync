@@ -1,0 +1,126 @@
+.daily-metrics-summary {
+  background: var(--r365-bg-surface);
+  border-radius: 12px;
+  padding: 24px;
+  margin: 20px 0;
+  box-shadow: var(--r365-shadow-md);
+}
+
+.daily-metrics-summary.loading {
+  min-height: 120px;
+}
+
+.daily-metrics-summary.error {
+  background: var(--r365-critical-soft);
+  border: 1px solid var(--r365-critical);
+}
+
+.error-message {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--r365-critical-deep);
+  font-size: 14px;
+  justify-content: center;
+  padding: 12px;
+}
+
+.error-icon {
+  font-size: 20px;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+@media (max-width: 768px) {
+  .metrics-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.metric-card {
+  background: var(--r365-brand);
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.metric-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--r365-shadow-md);
+}
+
+.metric-card.skeleton {
+  background: var(--r365-bg-subtle);
+  pointer-events: none;
+}
+
+.metric-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.9);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.metric-value {
+  font-size: 28px;
+  font-weight: 700;
+  color: white;
+  line-height: 1.2;
+}
+
+/* Skeleton loading styles */
+.skeleton-text {
+  background: linear-gradient(90deg, var(--r365-border) 25%, var(--r365-bg-app) 50%, var(--r365-border) 75%);
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s ease-in-out infinite;
+  border-radius: 4px;
+  height: 20px;
+}
+
+.metric-card.skeleton .metric-label {
+  width: 60%;
+  height: 16px;
+  background: linear-gradient(90deg, var(--r365-border) 25%, var(--r365-bg-app) 50%, var(--r365-border) 75%);
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s ease-in-out infinite;
+  border-radius: 4px;
+}
+
+.metric-card.skeleton .metric-value {
+  width: 80%;
+  height: 32px;
+  background: linear-gradient(90deg, var(--r365-border) 25%, var(--r365-bg-app) 50%, var(--r365-border) 75%);
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s ease-in-out infinite;
+  border-radius: 4px;
+}
+
+@keyframes skeleton-loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Different accent colors for each metric card */
+.metric-card:nth-child(1) {
+  background: var(--r365-brand);
+}
+
+.metric-card:nth-child(2) {
+  background: var(--r365-violet);
+}
+
+.metric-card:nth-child(3) {
+  background: var(--r365-info);
+}

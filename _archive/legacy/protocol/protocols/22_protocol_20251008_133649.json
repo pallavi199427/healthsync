@@ -1,0 +1,230 @@
+{
+  "patient": {
+    "age": 30,
+    "name": "Pallavi",
+    "phaseGoal": "Intensive phase focused on rapid fat loss from liver and pancreas",
+    "currentWeek": 1,
+    "currentPhase": "Phase 1: Visceral Fat Clearance",
+    "weeklyTarget": "Liver/Visceral Clearance (≈12–14 weeks): Primary goal: reduce liver/visceral fat to normalize hepatic insulin sensitivity and suppress excess hepatic glucose output",
+    "progressPercentage": 35,
+    "culturalPreferences": [
+      "north_indian_non_vegetarian",
+      "indian_continental"
+    ]
+  },
+  "mealPlan": {
+    "dailySchedule": [
+      {
+        "status": "completed",
+        "mealType": "breakfast",
+        "timeWindow": "8:00 AM - 9:00 AM",
+        "exampleMeals": [
+          {
+            "name": "Chicken breast with Sweet potato",
+            "emoji": "🍽️",
+            "description": "30.9g protein + Sweet potato (16.7g carbs) + vegetables",
+            "culturalName": "Breakfast",
+            "nutritionalContent": {
+              "fat": 8.5,
+              "carbs": 16.7,
+              "protein": 30.9,
+              "calories": 267
+            }
+          }
+        ],
+        "nutritionalTargets": {
+          "fat": "3.5-13.5g",
+          "carbs": "11.7-21.7g",
+          "protein": "25.9-35.9g",
+          "calories": "217-317"
+        },
+        "meal_metadata": {
+          "is_zero_carb": false,
+          "is_primary_carb_meal": false
+        }
+      },
+      {
+        "status": "completed",
+        "mealType": "lunch",
+        "timeWindow": "1:00 PM - 2:00 PM",
+        "exampleMeals": [
+          {
+            "name": "Salmon with Quinoa",
+            "emoji": "🍽️",
+            "description": "30.9g protein + Quinoa (16.7g carbs) + vegetables",
+            "culturalName": "Lunch",
+            "nutritionalContent": {
+              "fat": 8.5,
+              "carbs": 16.7,
+              "protein": 30.9,
+              "calories": 267
+            }
+          }
+        ],
+        "nutritionalTargets": {
+          "fat": "3.5-13.5g",
+          "carbs": "11.7-21.7g",
+          "protein": "25.9-35.9g",
+          "calories": "217-317"
+        },
+        "meal_metadata": {
+          "is_zero_carb": false,
+          "is_primary_carb_meal": false
+        }
+      },
+      {
+        "status": "completed",
+        "mealType": "dinner",
+        "timeWindow": "7:00 PM - 8:00 PM",
+        "exampleMeals": [
+          {
+            "name": "Eggs with Oats",
+            "emoji": "🍽️",
+            "description": "30.9g protein + Oats (16.7g carbs) + vegetables",
+            "culturalName": "Dinner",
+            "nutritionalContent": {
+              "fat": 8.5,
+              "carbs": 16.7,
+              "protein": 30.9,
+              "calories": 267
+            }
+          }
+        ],
+        "nutritionalTargets": {
+          "fat": "3.5-13.5g",
+          "carbs": "11.7-21.7g",
+          "protein": "25.9-35.9g",
+          "calories": "217-317"
+        },
+        "meal_metadata": {
+          "is_zero_carb": false,
+          "is_primary_carb_meal": false
+        }
+      }
+    ],
+    "meal_planning_strategy": {
+      "meal_count": 3,
+      "carb_strategy": "distributed",
+      "fasting_hours": 12,
+      "eating_window_hours": 12,
+      "strategy_description": "Carbs evenly distributed across ALL meals"
+    }
+  },
+  "mealPlanningConfig": {
+    "meal_count": 3,
+    "carb_strategy": "distributed",
+    "selected_meal_for_carbs": null,
+    "meal_names": [
+      "Breakfast",
+      "Lunch",
+      "Dinner"
+    ]
+  },
+  "activityPlan": {
+    "dailySchedule": [
+      {
+        "status": "completed",
+        "targets": {
+          "duration": "30 minutes",
+          "intensity": "Moderate",
+          "caloriesBurn": "174"
+        },
+        "timeSlot": "afternoon",
+        "timeWindow": "4:00 PM - 5:00 PM",
+        "exampleRoutines": [
+          {
+            "name": "Swimming (Leisure)",
+            "emoji": "🏃",
+            "details": {
+              "calories": 174,
+              "duration": "30 minutes"
+            },
+            "description": "Moderate intensity swimming (leisure)"
+          }
+        ]
+      }
+    ]
+  },
+  "safetyProtocol": {
+    "protocolLimits": {
+      "minProtein": "60g/day",
+      "minCalories": "800/day",
+      "maxFastingPeriod": "16 hours"
+    },
+    "cautionSymptoms": [
+      "Dizziness when standing",
+      "Unusual fatigue or weakness",
+      "Severe headaches",
+      "Persistent nausea"
+    ],
+    "emergencyContact": "+91-XXX-XXXX",
+    "contraindications": [
+      "History of gallstones or pancreatitis",
+      "Severe cardiovascular disease"
+    ],
+    "emergencySymptoms": [
+      "Severe abdominal pain lasting >2 hours",
+      "Jaundice (yellow skin or eyes)",
+      "Pain radiating to back or shoulder",
+      "Persistent vomiting"
+    ]
+  },
+  "medicationSchedule": {
+    "dailySchedule": [
+      {
+        "status": "upcoming",
+        "timeSlot": "morning",
+        "timeWindow": "7:30 AM - 8:30 AM",
+        "timeOfDay": "morning",
+        "medications": [
+          {
+            "name": "B12 Deficiency",
+            "dose": "2000 mcg",
+            "type": "supplement",
+            "emoji": "🟡",
+            "reason": "Supplement",
+            "instructions": "Take with breakfast"
+          }
+        ]
+      }
+    ]
+  },
+  "protocolOverview": {
+    "currentStage": {
+      "name": "Phase 1: Visceral Fat Clearance",
+      "duration": "12 weeks",
+      "description": "Intensive phase focused on rapid fat loss from liver and pancreas",
+      "expectedOutcome": "Restore pancreatic function and improve insulin sensitivity"
+    },
+    "upcomingStages": [
+      {
+        "name": "Stage 2: Pancreatic Reset & Transition",
+        "description": "Gradual calorie increase while pancreas heals and adapts"
+      },
+      {
+        "name": "Stage 3: Long-Term Maintenance",
+        "description": "Sustainable lifestyle to ensure lifelong remission"
+      }
+    ],
+    "primaryObjective": "Achieve Type 2 Diabetes remission by significantly reducing liver and visceral fat, restoring natural blood sugar management",
+    "remissionDefinition": "HbA1c below 6.5% for at least 3 months after stopping all glucose-lowering medications"
+  },
+  "macroTargets": {
+    "total_calories": 800,
+    "protein_g": 92.8,
+    "carb_g": 50,
+    "fat_g": 25.4,
+    "protein_pct": 46.4,
+    "carb_pct": 25.0,
+    "fat_pct": 28.6,
+    "tdee": 1627,
+    "deficit_kcal": -940,
+    "insulin_resistance_level": "low",
+    "program_intensity": "intensive",
+    "validation": {
+      "deficit_safe": true,
+      "min_fat_applied": false,
+      "total_check": 800
+    }
+  }
+}

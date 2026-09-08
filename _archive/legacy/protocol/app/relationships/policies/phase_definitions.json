@@ -1,0 +1,209 @@
+{
+  "phases": {
+    "intensive": {
+      "name": "Visceral Fat Clearance",
+      "description": "Intensive phase focused on rapid fat loss from liver and pancreas",
+      "weekly_target": "Liver/Visceral Clearance (≈12–14 weeks): Primary goal: reduce liver/visceral fat to normalize hepatic insulin sensitivity and suppress excess hepatic glucose output",
+      "duration_weeks": 14,
+      "expected_outcome": "Restore pancreatic function and improve insulin sensitivity",
+      "deficit_range": {
+        "min_kcal": -400,
+        "max_kcal": -900
+      },
+      "macro_preferences": {
+        "protein_emphasis": "high",
+        "carb_restriction": "strict", 
+        "fat_flexibility": "moderate"
+      },
+      "monitoring_frequency": "weekly",
+      "triggers": {
+        "hba1c_above": 7.5,
+        "bodyfat_above": 30,
+        "insulin_resistance": "high"
+      }
+    },
+    "moderate": {
+      "name": "Metabolic Optimization",
+      "description": "Moderate phase for steady metabolic improvement",
+      "weekly_target": "Metabolic Stabilization (≈8–12 weeks): Optimize insulin sensitivity while maintaining sustainable weight loss",
+      "duration_weeks": 12,
+      "expected_outcome": "Achieve stable glucose control and continued fat loss",
+      "deficit_range": {
+        "min_kcal": -300,
+        "max_kcal": -600
+      },
+      "macro_preferences": {
+        "protein_emphasis": "moderate",
+        "carb_restriction": "moderate",
+        "fat_flexibility": "high"
+      },
+      "monitoring_frequency": "biweekly",
+      "triggers": {
+        "hba1c_between": [6.5, 7.5],
+        "bodyfat_between": [25, 30],
+        "insulin_resistance": "moderate"
+      }
+    },
+    "maintenance": {
+      "name": "Remission Maintenance",
+      "description": "Maintenance phase for long-term remission",
+      "weekly_target": "Remission Maintenance (ongoing): Sustain metabolic improvements and prevent recurrence",
+      "duration_weeks": null,
+      "expected_outcome": "Maintain diabetes remission long-term",
+      "deficit_range": {
+        "min_kcal": 0,
+        "max_kcal": -300
+      },
+      "macro_preferences": {
+        "protein_emphasis": "moderate",
+        "carb_restriction": "mild",
+        "fat_flexibility": "high"
+      },
+      "monitoring_frequency": "monthly",
+      "triggers": {
+        "hba1c_below": 6.5,
+        "bodyfat_below": 25,
+        "insulin_resistance": "low"
+      }
+    }
+  },
+  "phase_transitions": {
+    "intensive_to_moderate": {
+      "criteria": {
+        "hba1c_improvement": 0.5,
+        "weight_loss_kg": 5,
+        "weeks_minimum": 8
+      },
+      "transition_protocol": {
+        "calorie_increase": 200,
+        "carb_increase": 30,
+        "monitoring_adjustment": "reduce_frequency"
+      }
+    },
+    "moderate_to_maintenance": {
+      "criteria": {
+        "hba1c_below": 6.5,
+        "stable_weight": 4,
+        "weeks_minimum": 12
+      },
+      "transition_protocol": {
+        "calorie_normalize": true,
+        "carb_liberalize": true,
+        "medication_review": "initiate_tapering"
+      }
+    }
+  },
+  "phase_characteristics": {
+    "intensive": {
+      "meal_frequency": "3_main_meals",
+      "snacking": "discouraged",
+      "fasting_window": "12_16_hours",
+      "exercise_intensity": "moderate",
+      "stress_management": "critical"
+    },
+    "moderate": {
+      "meal_frequency": "3_main_plus_optional_snack",
+      "snacking": "limited_healthy_options",
+      "fasting_window": "12_14_hours",
+      "exercise_intensity": "moderate_to_high",
+      "stress_management": "important"
+    },
+    "maintenance": {
+      "meal_frequency": "flexible",
+      "snacking": "mindful_portions",
+      "fasting_window": "optional",
+      "exercise_intensity": "varied",
+      "stress_management": "ongoing"
+    }
+  },
+  "success_milestones": {
+    "intensive_phase": [
+      {
+        "week": 4,
+        "targets": {
+          "weight_loss_kg": 3,
+          "hba1c_reduction": 0.3,
+          "fasting_glucose_improvement": 15
+        }
+      },
+      {
+        "week": 8,
+        "targets": {
+          "weight_loss_kg": 6,
+          "hba1c_reduction": 0.6,
+          "fasting_glucose_improvement": 25
+        }
+      },
+      {
+        "week": 12,
+        "targets": {
+          "weight_loss_kg": 8,
+          "hba1c_reduction": 0.9,
+          "fasting_glucose_improvement": 35
+        }
+      }
+    ],
+    "moderate_phase": [
+      {
+        "week": 4,
+        "targets": {
+          "weight_loss_kg": 2,
+          "hba1c_reduction": 0.2,
+          "glucose_stability": "improved"
+        }
+      },
+      {
+        "week": 8,
+        "targets": {
+          "weight_loss_kg": 4,
+          "hba1c_reduction": 0.4,
+          "medication_reduction": "possible"
+        }
+      }
+    ]
+  },
+  "safety_considerations": {
+    "intensive_phase": {
+      "maximum_deficit": -900,
+      "minimum_protein_gkg": 1.6,
+      "required_monitoring": ["glucose", "ketones", "electrolytes"],
+      "contraindications": ["pregnancy", "eating_disorder_history", "severe_kidney_disease"]
+    },
+    "moderate_phase": {
+      "maximum_deficit": -600,
+      "minimum_protein_gkg": 1.2,
+      "required_monitoring": ["glucose", "weight"],
+      "contraindications": ["pregnancy", "severe_medical_conditions"]
+    },
+    "maintenance_phase": {
+      "maximum_deficit": -300,
+      "minimum_protein_gkg": 1.0,
+      "required_monitoring": ["quarterly_hba1c"],
+      "contraindications": ["active_eating_disorder"]
+    }
+  },
+  "medication_management": {
+    "intensive_phase": {
+      "review_frequency": "every_2_weeks",
+      "adjustment_triggers": ["glucose_improvement", "weight_loss_rate"],
+      "tapering_readiness": "after_4_weeks_improvement"
+    },
+    "moderate_phase": {
+      "review_frequency": "monthly",
+      "adjustment_triggers": ["stable_glucose_control"],
+      "tapering_readiness": "after_8_weeks_stability"
+    },
+    "maintenance_phase": {
+      "review_frequency": "quarterly",
+      "adjustment_triggers": ["hba1c_remission_criteria"],
+      "discontinuation_consideration": "after_3_months_remission"
+    }
+  },
+  "clinical_notes": {
+    "phase_selection": "Phase should be determined by baseline metabolic severity and patient safety profile",
+    "individualization": "Phase duration may vary based on individual response and adherence",
+    "flexibility": "Phases can be modified based on patient progress and tolerance",
+    "supervision": "Intensive phase requires close medical supervision",
+    "sustainability": "Focus on long-term lifestyle changes rather than short-term rapid results"
+  }
+}

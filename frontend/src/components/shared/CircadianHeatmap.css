@@ -1,0 +1,148 @@
+.ch-container {
+  margin-top: 24px;
+  background: var(--r365-bg-surface);
+  border: 1px solid var(--r365-border);
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.ch-loading {
+  min-height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ch-spinner {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid var(--r365-border);
+  border-top-color: var(--r365-brand);
+  animation: ch-spin 0.8s linear infinite;
+}
+
+@keyframes ch-spin {
+  to { transform: rotate(360deg); }
+}
+
+.ch-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.ch-header h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--r365-fg-1);
+}
+
+.ch-header h3 span {
+  font-size: 13px;
+  color: var(--r365-fg-3);
+  font-weight: 500;
+  margin-left: 6px;
+}
+
+.ch-legend {
+  display: flex;
+  gap: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--r365-fg-3);
+  text-transform: uppercase;
+}
+
+.ch-leg-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ch-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.ch-track {
+  display: flex;
+  height: 60px;
+  gap: 3px;
+  align-items: flex-start;
+}
+
+.ch-block-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.ch-block {
+  width: 100%;
+  height: 40px;
+  border-radius: 6px;
+  position: relative;
+  transition: opacity 0.2s, transform 0.2s;
+  cursor: crosshair;
+}
+
+.ch-block:hover {
+  opacity: 0.8;
+  transform: scaleY(1.05);
+}
+
+.ch-tooltip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  background: var(--r365-bg-inverse);
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  text-align: center;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.2s;
+  z-index: 10;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.ch-tooltip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 4px;
+  border-style: solid;
+  border-color: var(--r365-bg-inverse) transparent transparent transparent;
+}
+
+.ch-block:hover .ch-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+.ch-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--r365-fg-4);
+  height: 14px;
+}
+
+/* Colors for Heatmap Blocks */
+.ch-low { background: #38BDF8; }
+.ch-target-opt { background: #10B981; }
+.ch-target { background: #A7F3D0; }
+.ch-high { background: #FDE047; }
+.ch-vhigh { background: #EF4444; }

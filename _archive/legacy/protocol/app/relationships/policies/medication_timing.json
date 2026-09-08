@@ -1,0 +1,179 @@
+{
+  "time_slots": {
+    "morning_fasting": {
+      "description": "30-60 minutes before first meal",
+      "optimal_window": "30_minutes_pre_breakfast",
+      "rationale": "Best absorption for fasting-required medications"
+    },
+    "with_breakfast": {
+      "description": "With or within 30 minutes of breakfast",
+      "optimal_window": "during_breakfast",
+      "rationale": "Food enhances absorption and reduces stomach upset"
+    },
+    "afternoon": {
+      "description": "Mid-afternoon timing",
+      "optimal_window": "1_to_3_pm",
+      "rationale": "Neutral timing for flexible medications"
+    },
+    "with_dinner": {
+      "description": "With or within 30 minutes of dinner",
+      "optimal_window": "during_dinner",
+      "rationale": "Evening dosing for medications that benefit from food"
+    },
+    "bedtime": {
+      "description": "30-60 minutes before sleep",
+      "optimal_window": "pre_sleep",
+      "rationale": "Promotes sleep or avoids daytime side effects"
+    }
+  },
+  "timing_rules": {
+    "food_requirements": {
+      "metformin": {
+        "requirement": "with_food",
+        "rationale": "Reduces gastrointestinal side effects"
+      },
+      "r_ala": {
+        "requirement": "fasting",
+        "rationale": "Food significantly reduces absorption"
+      },
+      "omega3": {
+        "requirement": "with_fat",
+        "rationale": "Fat-soluble, needs dietary fat for absorption"
+      },
+      "vitamin_d3_k2": {
+        "requirement": "with_fat",
+        "rationale": "Fat-soluble vitamins require dietary fat"
+      },
+      "magnesium_glycinate": {
+        "requirement": "flexible",
+        "rationale": "Well-absorbed form, timing flexible"
+      },
+      "b12_methylcobalamin": {
+        "requirement": "flexible",
+        "rationale": "Sublingual or oral, timing not critical"
+      },
+      "coq10": {
+        "requirement": "with_fat",
+        "rationale": "Lipophilic compound, better absorbed with fat"
+      }
+    },
+    "medication_spacing": {
+      "metformin": {
+        "spacing_hours": 8,
+        "rationale": "Twice daily dosing requires 8-12 hour spacing"
+      }
+    },
+    "supplement_spacing": {
+      "calcium": {
+        "spacing_hours": 2,
+        "rationale": "Can interfere with absorption of other minerals"
+      },
+      "iron": {
+        "spacing_hours": 2,
+        "rationale": "Competes with other minerals for absorption"
+      }
+    }
+  },
+  "interaction_spacing": {
+    "calcium_iron_interaction": {
+      "medications": ["calcium", "iron"],
+      "spacing_hours": 2,
+      "rationale": "Calcium and iron compete for absorption"
+    },
+    "magnesium_antibiotic_interaction": {
+      "medications": ["magnesium_glycinate", "quinolone", "tetracycline"],
+      "spacing_hours": 2,
+      "rationale": "Magnesium reduces antibiotic absorption"
+    },
+    "fiber_medication_interaction": {
+      "medications": ["psyllium", "metformin", "any_prescription"],
+      "spacing_hours": 1,
+      "rationale": "Fiber can reduce medication absorption"
+    }
+  },
+  "optimal_timing_preferences": {
+    "metformin": ["with_breakfast", "with_dinner"],
+    "r_ala": ["morning_fasting"],
+    "omega3": ["with_breakfast", "with_dinner"],
+    "vitamin_d3_k2": ["with_breakfast"],
+    "magnesium_glycinate": ["bedtime"],
+    "b12_methylcobalamin": ["morning", "with_breakfast"],
+    "coq10": ["with_dinner"]
+  },
+  "lifestyle_adjustments": {
+    "work_schedule_conflicts": {
+      "morning_medications": {
+        "early_shift_workers": "adjust_to_30_min_after_wake",
+        "late_shift_workers": "maintain_fasting_window"
+      },
+      "afternoon_medications": {
+        "office_workers": "schedule_during_lunch_break",
+        "field_workers": "provide_portable_options"
+      }
+    },
+    "meal_timing_flexibility": {
+      "intermittent_fasting": {
+        "eating_window_start": "adjust_breakfast_medications",
+        "eating_window_end": "adjust_dinner_medications"
+      },
+      "shift_workers": {
+        "rotating_schedules": "maintain_relative_timing_to_meals"
+      }
+    }
+  },
+  "default_times": {
+    "morning_fasting": "06:30",
+    "with_breakfast": "07:15", 
+    "afternoon": "13:00",
+    "with_dinner": "19:00",
+    "bedtime": "21:30"
+  },
+  "safety_spacing_rules": {
+    "minimum_between_doses": {
+      "same_medication": 4,
+      "interacting_medications": 2,
+      "competing_minerals": 2
+    },
+    "maximum_medications_per_slot": {
+      "morning_fasting": 2,
+      "with_breakfast": 5,
+      "afternoon": 3,
+      "with_dinner": 4,
+      "bedtime": 2
+    }
+  },
+  "special_considerations": {
+    "elderly_patients": {
+      "additional_spacing": "increase_spacing_by_30_minutes",
+      "simplified_schedule": "minimize_number_of_time_slots",
+      "cognitive_load": "group_similar_timing_medications"
+    },
+    "kidney_disease": {
+      "morning_timing": "avoid_early_morning_for_diuretics",
+      "evening_timing": "avoid_late_evening_for_fluid_retention_meds"
+    },
+    "diabetes_medications": {
+      "meal_coordination": "must_coordinate_with_meal_times",
+      "hypoglycemia_risk": "avoid_fasting_timing_for_insulin_secretagogues"
+    }
+  },
+  "adherence_optimization": {
+    "timing_consistency": {
+      "daily_routine_anchor": "link_to_consistent_daily_activities",
+      "reminder_spacing": "space_reminders_appropriately",
+      "simplification": "minimize_different_timing_requirements"
+    },
+    "practical_considerations": {
+      "travel_adjustments": "provide_timezone_adjustment_guidelines",
+      "missed_dose_protocols": "define_catch_up_vs_skip_rules",
+      "storage_requirements": "consider_medication_storage_needs"
+    }
+  },
+  "clinical_notes": {
+    "timing_flexibility": "Optimal timing should be balanced with patient convenience and adherence",
+    "food_interactions": "Food requirements are based on absorption and tolerability data",
+    "spacing_rationale": "Spacing rules prevent interactions and ensure optimal absorption",
+    "individual_variation": "Some patients may need timing adjustments based on response",
+    "monitoring_importance": "Timing effectiveness should be monitored through patient outcomes"
+  }
+}

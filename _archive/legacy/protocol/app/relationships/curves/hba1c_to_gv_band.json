@@ -1,0 +1,30 @@
+[
+  {
+    "max_hba1c": 6.5,
+    "TIR_pct": 82,
+    "SD_mg_dl": 28,
+    "MAGE_mg_dl": 38,
+    "liver_chatter": "Low"
+  },
+  {
+    "max_hba1c": 7.5,
+    "TIR_pct": 70,
+    "SD_mg_dl": 40,
+    "MAGE_mg_dl": 55,
+    "liver_chatter": "Moderate"
+  },
+  {
+    "max_hba1c": 8.5,
+    "TIR_pct": 52,
+    "SD_mg_dl": 50,
+    "MAGE_mg_dl": 72,
+    "liver_chatter": "High"
+  },
+  {
+    "max_hba1c": 99.0,
+    "TIR_pct": 40,
+    "SD_mg_dl": 60,
+    "MAGE_mg_dl": 85,
+    "liver_chatter": "Very High"
+  }
+]

@@ -1,0 +1,318 @@
+{
+  "meal_count_options": {
+    "1": {
+      "name": "OMAD (One Meal A Day)",
+      "description": "Single meal per day - maximum insulin sensitivity",
+      "fasting_hours": 23,
+      "eating_window_hours": 1,
+      "metabolic_benefits": [
+        "Extended fasting period",
+        "Maximum insulin sensitivity",
+        "Enhanced autophagy",
+        "Simplified meal planning"
+      ],
+      "considerations": [
+        "Requires adaptation period",
+        "May be challenging for beginners",
+        "Ensure adequate nutrient intake in single meal"
+      ],
+      "default_timing": "18:00",
+      "carb_strategy": "all_in_one"
+    },
+    "2": {
+      "name": "Two Meals A Day",
+      "description": "Two meals with extended fasting - balanced approach",
+      "fasting_hours": 16,
+      "eating_window_hours": 8,
+      "metabolic_benefits": [
+        "Good insulin sensitivity",
+        "Manageable fasting period",
+        "Flexibility in meal timing",
+        "Easier nutrient distribution"
+      ],
+      "considerations": [
+        "Choose meal timing based on lifestyle",
+        "Common patterns: Lunch + Dinner or Breakfast + Dinner"
+      ],
+      "default_timings": ["12:00", "19:00"],
+      "carb_strategies_available": ["aggressive", "moderate", "distributed"]
+    },
+    "3": {
+      "name": "Three Meals A Day",
+      "description": "Traditional meal pattern with moderate fasting",
+      "fasting_hours": 12,
+      "eating_window_hours": 12,
+      "metabolic_benefits": [
+        "Traditional eating pattern",
+        "Good nutrient distribution",
+        "Social eating compatibility",
+        "Easier compliance"
+      ],
+      "considerations": [
+        "Standard breakfast-lunch-dinner pattern",
+        "Requires consistent timing"
+      ],
+      "default_timings": ["08:00", "13:00", "19:00"],
+      "carb_strategies_available": ["aggressive", "moderate", "distributed"]
+    }
+  },
+  "carb_distribution_strategies": {
+    "all_in_one": {
+      "name": "All Carbs in Single Meal",
+      "description": "Only applicable for OMAD - all daily carbs in one meal",
+      "applicable_to_meal_counts": [1],
+      "insulin_optimization": "maximum",
+      "rationale": "Single insulin spike per day, maximum fasting insulin sensitivity",
+      "distribution_rules": {
+        "carb_meals": 1,
+        "zero_carb_meals": 0
+      }
+    },
+    "aggressive": {
+      "name": "Aggressive Insulin Optimization",
+      "description": "ALL daily carbs concentrated in ONE selected meal only",
+      "applicable_to_meal_counts": [2, 3],
+      "insulin_optimization": "high",
+      "rationale": "Single insulin spike, other meals zero-carb for prolonged low insulin state",
+      "distribution_rules": {
+        "carb_meals": 1,
+        "zero_carb_meals": "remaining"
+      },
+      "meal_selection_required": true,
+      "selection_prompt": "Select which ONE meal should contain all daily carbs:",
+      "recommendations": {
+        "2_meals": "First meal (post-fasting) or last meal (pre-fasting) both effective",
+        "3_meals": "Lunch (middle meal) or dinner (before fasting) recommended"
+      }
+    },
+    "moderate": {
+      "name": "Moderate Insulin Optimization",
+      "description": "Skip carbs in ONE meal, distribute remaining carbs across other meals",
+      "applicable_to_meal_counts": [2, 3],
+      "insulin_optimization": "moderate",
+      "rationale": "Multiple smaller insulin spikes, one extended low-insulin period",
+      "distribution_rules": {
+        "carb_meals": "total_meals - 1",
+        "zero_carb_meals": 1
+      },
+      "meal_selection_required": true,
+      "selection_prompt": "Select which ONE meal should be ZERO-CARB:",
+      "recommendations": {
+        "2_meals": "Skip carbs in first meal for extended fasting insulin benefits",
+        "3_meals": "Skip carbs in breakfast or lunch (not dinner due to sleep)"
+      }
+    },
+    "distributed": {
+      "name": "Distributed Carbs",
+      "description": "Carbs evenly distributed across ALL meals",
+      "applicable_to_meal_counts": [2, 3],
+      "insulin_optimization": "low",
+      "rationale": "Stable blood sugar, minimal insulin spikes, easier compliance",
+      "distribution_rules": {
+        "carb_meals": "total_meals",
+        "zero_carb_meals": 0,
+        "even_distribution": true
+      },
+      "meal_selection_required": false,
+      "recommendations": {
+        "2_meals": "Equal carbs in both meals",
+        "3_meals": "Equal carbs in all three meals"
+      }
+    }
+  },
+  "meal_composition_templates": {
+    "carb_containing_meal": {
+      "macros": {
+        "protein_allocation": "equal_per_meal",
+        "carb_allocation": "per_strategy",
+        "fat_allocation": "fills_remaining_calories"
+      },
+      "components": [
+        "Protein source (lean meat, fish, eggs, legumes)",
+        "Complex carbohydrates (as allocated)",
+        "Non-starchy vegetables (unlimited)",
+        "Healthy fats (to meet fat target)"
+      ],
+      "meal_structure": {
+        "vegetables_first": "Start with fiber-rich vegetables",
+        "protein_second": "Then protein source",
+        "carbs_last": "Finish with carbohydrates (if applicable)"
+      }
+    },
+    "zero_carb_meal": {
+      "macros": {
+        "protein_allocation": "equal_per_meal",
+        "carb_allocation": 0,
+        "fat_allocation": "increased_to_meet_calories"
+      },
+      "components": [
+        "Protein source (fatty cuts acceptable)",
+        "Non-starchy vegetables (unlimited)",
+        "Healthy fats (increased portion)",
+        "NO grains, starches, or sugars"
+      ],
+      "acceptable_carb_sources": [
+        "Leafy greens (negligible carbs)",
+        "Cruciferous vegetables (<5g net carbs)",
+        "Berries in very small quantities (<10g)"
+      ],
+      "meal_structure": {
+        "focus": "High-protein, high-fat, very low carb",
+        "satiety": "Fat and protein provide satiety without insulin spike"
+      }
+    }
+  },
+  "calorie_distribution_rules": {
+    "equal_distribution": {
+      "description": "Equal calories across all meals",
+      "formula": "total_daily_calories / meal_count",
+      "use_when": "No specific meal preference or medical indication"
+    },
+    "larger_post_fasting_meal": {
+      "description": "First meal after fasting period gets 1.5x calories",
+      "applicable_to": ["OMAD", "2_meals"],
+      "formula": {
+        "first_meal": "total_calories * 0.6",
+        "remaining_meals": "total_calories * 0.4 / (meal_count - 1)"
+      },
+      "rationale": "Refeed after extended fast, enhanced nutrient partitioning"
+    },
+    "smaller_last_meal": {
+      "description": "Last meal before sleep gets reduced calories",
+      "applicable_to": ["3_meals", "4_meals"],
+      "formula": {
+        "last_meal": "total_calories * 0.25",
+        "other_meals": "total_calories * 0.75 / (meal_count - 1)"
+      },
+      "rationale": "Reduced pre-sleep calorie load, better sleep quality"
+    }
+  },
+  "meal_timing_guidelines": {
+    "omad": {
+      "recommended_times": ["18:00", "19:00"],
+      "rationale": "Evening meal allows social eating, adequate time for digestion before sleep",
+      "adjust_based_on": ["work_schedule", "sleep_time"]
+    },
+    "2_meals": {
+      "patterns": {
+        "lunch_dinner": {
+          "times": ["12:00", "19:00"],
+          "fasting_window": "19:00 to 12:00 next day (17 hours)",
+          "best_for": "Skip breakfast naturally, social dinner"
+        },
+        "breakfast_dinner": {
+          "times": ["08:00", "18:00"],
+          "fasting_window": "18:00 to 08:00 next day (14 hours)",
+          "best_for": "Morning hunger, early sleepers"
+        }
+      }
+    },
+    "3_meals": {
+      "standard": {
+        "times": ["08:00", "13:00", "19:00"],
+        "spacing": "5 hours between meals",
+        "fasting_window": "19:00 to 08:00 (13 hours)"
+      },
+      "adjusted_for_work": {
+        "times": ["07:00", "12:00", "18:00"],
+        "rationale": "Early work start, dinner before evening activities"
+      }
+    },
+    "4_meals": {
+      "evenly_spaced": {
+        "times": ["08:00", "12:00", "16:00", "20:00"],
+        "spacing": "4 hours between meals",
+        "fasting_window": "20:00 to 08:00 (12 hours)"
+      }
+    }
+  },
+  "cultural_food_integration": {
+    "south_indian_vegetarian": {
+      "carb_sources": ["Brown rice", "Millets (ragi, barnyard)", "Whole wheat roti", "Quinoa"],
+      "protein_sources": ["Lentils (dal)", "Chickpeas", "Paneer", "Tofu", "Greek yogurt", "Eggs"],
+      "zero_carb_meal_example": "Paneer bhurji with spinach, coconut chutney, mixed vegetable poriyal"
+    },
+    "north_indian_non_vegetarian": {
+      "carb_sources": ["Brown rice", "Whole wheat roti", "Millets", "Quinoa"],
+      "protein_sources": ["Chicken", "Fish", "Eggs", "Mutton", "Paneer"],
+      "zero_carb_meal_example": "Grilled chicken tikka, egg bhurji, mixed vegetable curry, raita"
+    },
+    "indian_continental": {
+      "carb_sources": ["Quinoa", "Sweet potato", "Whole grain bread", "Brown rice", "Oats"],
+      "protein_sources": ["Chicken breast", "Fish", "Eggs", "Paneer", "Tofu", "Greek yogurt"],
+      "zero_carb_meal_example": "Grilled chicken with roasted vegetables, paneer salad with herbs"
+    },
+    "indian_vegetarian": {
+      "carb_sources": ["Brown rice", "Whole wheat roti", "Millets", "Quinoa"],
+      "protein_sources": ["Lentils (dal)", "Chickpeas", "Paneer", "Greek yogurt", "Soy"],
+      "zero_carb_meal_example": "Paneer bhurji with spinach, cucumber raita, mixed vegetable sabzi"
+    },
+    "indian_non_vegetarian": {
+      "carb_sources": ["Brown rice", "Whole wheat roti", "Millets"],
+      "protein_sources": ["Chicken", "Fish", "Eggs", "Mutton"],
+      "zero_carb_meal_example": "Grilled chicken tikka, egg bhurji, mixed vegetable curry"
+    },
+    "western": {
+      "carb_sources": ["Sweet potato", "Quinoa", "Oats", "Whole grain bread"],
+      "protein_sources": ["Chicken breast", "Salmon", "Eggs", "Lean beef"],
+      "zero_carb_meal_example": "Grilled salmon with steamed broccoli, mixed green salad with olive oil"
+    },
+    "mediterranean": {
+      "carb_sources": ["Whole grain pasta", "Bulgur", "Legumes"],
+      "protein_sources": ["Fish", "Chicken", "Eggs", "Greek yogurt"],
+      "zero_carb_meal_example": "Grilled fish with roasted vegetables, Greek salad with feta"
+    }
+  },
+  "validation_rules": {
+    "minimum_calories_per_meal": 200,
+    "maximum_calories_per_meal": 1500,
+    "minimum_protein_per_meal": 20,
+    "carb_meal_minimum_carbs": 10,
+    "zero_carb_meal_maximum_carbs": 10,
+    "meal_timing_minimum_gap_hours": 3,
+    "pre_sleep_meal_cutoff_hours": 2
+  },
+  "ui_metadata": {
+    "meal_count_selector": {
+      "label": "Number of Meals Per Day",
+      "type": "radio",
+      "options": [
+        {"value": "1", "label": "1 Meal (OMAD)", "icon": "🍽️"},
+        {"value": "2", "label": "2 Meals", "icon": "🍽️🍽️"},
+        {"value": "3", "label": "3 Meals", "icon": "🍽️🍽️🍽️"},
+        {"value": "4", "label": "4 Meals", "icon": "🍽️🍽️🍽️🍽️"}
+      ]
+    },
+    "carb_strategy_selector": {
+      "label": "Carbohydrate Distribution Strategy",
+      "type": "radio",
+      "show_when": "meal_count > 1",
+      "options": [
+        {
+          "value": "aggressive",
+          "label": "Aggressive - All carbs in ONE meal",
+          "description": "Maximum insulin optimization",
+          "icon": "⚡"
+        },
+        {
+          "value": "moderate",
+          "label": "Moderate - Skip carbs in ONE meal",
+          "description": "Balanced insulin control",
+          "icon": "⚖️"
+        },
+        {
+          "value": "distributed",
+          "label": "Distributed - Carbs in ALL meals",
+          "description": "Even distribution, easier compliance",
+          "icon": "📊"
+        }
+      ]
+    },
+    "meal_selector": {
+      "aggressive_prompt": "Select which meal should contain ALL daily carbs:",
+      "moderate_prompt": "Select which meal should be ZERO-CARB:",
+      "type": "radio",
+      "dynamic_options": "based_on_meal_count"
+    }
+  }
+}

@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>R365 Protocol Engine</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <link rel="stylesheet" href="/static/charts.css">
+    <link rel="stylesheet" href="/static/wizard.css">
+    <link rel="stylesheet" href="/static/timepicker.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="/static/timepicker.js"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>R365 Protocol Engine</h1>
+            <p>Diabetes Remission Protocol Management System</p>
+        </div>
+
+        <!-- User Management Section -->
+        <div class="user-section">
+            <h3 style="color: white; margin-bottom: 15px;">Patient Selection</h3>
+            <div class="user-controls">
+                <select id="externalPatientsSelect" style="flex: 2;">
+                    <option value="">Select patient from your list...</option>
+                </select>
+                <button id="loadExternalPatientBtn">Load Patient</button>
+                <button id="refreshPatientsBtn">Refresh List</button>
+                <div class="current-patient" id="currentPatientDisplay">No patient selected</div>
+            </div>
+        </div>
+
+        <!-- Wizard Progress Indicator -->
+        <div class="wizard-progress">
+            <div class="wizard-step active" data-step="1">
+                <div class="step-number">1</div>
+                <div class="step-label">Patient Selected</div>
+            </div>
+            <div class="wizard-connector"></div>
+            <div class="wizard-step" data-step="2">
+                <div class="step-number">2</div>
+                <div class="step-label">Baseline Input</div>
+            </div>
+            <div class="wizard-connector"></div>
+            <div class="wizard-step" data-step="3">
+                <div class="step-number">3</div>
+                <div class="step-label">Review Baseline</div>
+            </div>
+            <div class="wizard-connector"></div>
+            <div class="wizard-step" data-step="4">
+                <div class="step-number">4</div>
+                <div class="step-label">Configure Protocol</div>
+            </div>
+            <div class="wizard-connector"></div>
+            <div class="wizard-step" data-step="5">
+                <div class="step-number">5</div>
+                <div class="step-label">Protocol Results</div>
+            </div>
+        </div>
+
+        <!-- Step 2: Baseline Input -->
+        <div class="wizard-content active" id="step2-baseline-input">
+            <div class="wizard-header">
+                <h2>Step 2: Enhanced Patient Baseline Assessment</h2>
+                <p class="step-description">Enter comprehensive patient data for metabolic assessment</p>
+            </div>
+            <form id="enhancedBaselineForm">
+                <!-- Demographics Section -->
+                <div class="section-title">Demographics</div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="age">Age</label>
+                        <input type="number" name="age" id="age" min="18" max="100" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="gender">Gender</label>
+                        <select name="gender" id="gender" required>
+                            <option value="">Select gender...</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="height">Height (cm)</label>
+                        <input type="number" name="height" id="height" step="any" min="140" max="220" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="weight">Weight (kg)</label>
+                        <input type="number" name="weight" id="weight" step="any" min="40" max="200" required>
+                    </div>
+                </div>
+
+                <!-- Metabolic Baseline Section -->
+                <div class="section-title">Metabolic Parameters</div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="hba1c">HbA1c (%)</label>
+                        <input type="number" name="hba1c" id="hba1c" step="any" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="fbg">Fasting Blood Glucose (mg/dL)</label>
+                        <input type="number" name="fbg" id="fbg" step="any">
+                    </div>
+                    <div class="form-group">
+                        <label for="triglycerides">Triglycerides (mg/dL)</label>
+                        <input type="number" name="triglycerides" id="triglycerides" step="any" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="hdl">HDL Cholesterol (mg/dL)</label>
+                        <input type="number" name="hdl" id="hdl" step="any" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="ldl">LDL Cholesterol (mg/dL)</label>
+                        <input type="number" name="ldl" id="ldl" step="any">
+                    </div>
+                    <div class="form-group">
+                        <label for="bodyfat">
+                            Body Fat (%)
+                            <span id="bodyfatCalculatedBadge" class="calculated-badge" style="display:none;">Calculated</span>
+                        </label>
+                        <input type="number" name="bodyfat" id="bodyfat" step="any" required>
+                        <small id="bodyfatMethodInfo" style="color: #95a5a6; font-size: 0.85em;"></small>
+                    </div>
+                    <div class="form-group">
+                        <label for="egfr">eGFR (mL/min/1.73m²)</label>
+                        <input type="number" name="egfr" id="egfr" step="any">
+                    </div>
+                    <div class="form-group">
+                        <label for="creatinine">Creatinine (mg/dL)</label>
+                        <input type="number" name="creatinine" id="creatinine" step="any">
+                    </div>
+                </div>
+
+                <!-- Body Measurements Section (for Navy Method) -->
+                <div class="section-title">
+                    Body Measurements
+                    <span style="font-weight: normal; font-size: 0.9em; color: #95a5a6;">(Optional - used to calculate body fat if not available)</span>
+                </div>
+                <div class="body-measurements-section">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="waistCircumference">Waist Circumference (cm)</label>
+                            <input type="number" name="waistCircumference" id="waistCircumference" step="any" min="50" max="200">
+                            <small class="field-hint">At navel for men, narrowest point for women</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="neckCircumference">Neck Circumference (cm)</label>
+                            <input type="number" name="neckCircumference" id="neckCircumference" step="any" min="20" max="60">
+                            <small class="field-hint">Below larynx</small>
+                        </div>
+                        <div class="form-group" id="hipMeasurementGroup" style="display:none;">
+                            <label for="hipCircumference">Hip Circumference (cm)</label>
+                            <input type="number" name="hipCircumference" id="hipCircumference" step="any" min="50" max="200" placeholder="At widest point">
+                            <small class="field-hint">At widest point (required for females)</small>
+                        </div>
+                        <div class="form-group calculate-btn-group">
+                            <label style="visibility: hidden;">Action</label>
+                            <button type="button" class="btn btn-small" id="calculateBodyFatBtn">Calculate Body Fat %</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Current Medications Section -->
+                <div class="section-title">Current Medications</div>
+                <div class="medication-list" id="medicationList">
+                    <p style="color: #7f8c8d; font-style: italic;">No medications added yet</p>
+                </div>
+                <div class="add-medication">
+                    <input type="text" id="newMedicationName" placeholder="Medication name">
+                    <input type="text" id="newMedicationDose" placeholder="Dose (e.g., 1000mg)">
+                    <select id="newMedicationFrequency">
+                        <option value="">Select frequency...</option>
+                        <option value="once_daily">Once daily</option>
+                        <option value="twice_daily">Twice daily</option>
+                        <option value="thrice_daily">Three times daily</option>
+                        <option value="custom_pattern">Custom pattern (e.g., 0-0-1, 1-0-1)</option>
+                        <option value="as_needed">As needed</option>
+                    </select>
+                    <input type="text" id="customFrequencyPattern" placeholder="Enter pattern (e.g., 0-0-1)" style="display: none; margin-top: 5px;">
+                    <div id="medicationTimesContainer" style="display: flex; gap: 5px; flex-wrap: wrap;">
+                        <!-- Time inputs will be dynamically added here -->
+                    </div>
+                    <div class="button-group">
+                        <button type="button" class="btn btn-small" id="addMedicationBtn">Add Medication</button>
+                        <button type="button" class="btn btn-small btn-cancel" id="cancelMedicationEditBtn" style="display:none;">Cancel</button>
+                    </div>
+                </div>
+
+                <!-- Current Supplements Section -->
+                <div class="section-title">Current Supplements</div>
+                <div class="medication-list" id="supplementList">
+                    <p style="color: #7f8c8d; font-style: italic;">No supplements added yet</p>
+                </div>
+                <div class="add-medication">
+                    <input type="text" id="newSupplementName" placeholder="Supplement name">
+                    <input type="text" id="newSupplementDose" placeholder="Dose (e.g., 2000 IU)">
+                    <select id="newSupplementFrequency">
+                        <option value="">Select frequency...</option>
+                        <option value="once_daily">Once daily</option>
+                        <option value="twice_daily">Twice daily</option>
+                        <option value="thrice_daily">Three times daily</option>
+                        <option value="as_needed">As needed</option>
+                    </select>
+                    <div id="supplementTimesContainer" style="display: flex; gap: 5px; flex-wrap: wrap;">
+                        <!-- Time inputs will be dynamically added here -->
+                    </div>
+                    <div class="button-group">
+                        <button type="button" class="btn btn-small" id="addSupplementBtn">Add Supplement</button>
+                        <button type="button" class="btn btn-small btn-cancel" id="cancelSupplementEditBtn" style="display:none;">Cancel</button>
+                    </div>
+                </div>
+
+                <!-- Laboratory Results Section (for supplement recommendations) -->
+                <div class="section-title">
+                    Laboratory Results
+                    <span style="font-weight: normal; font-size: 0.9em; color: #95a5a6;">
+                        (Optional - Required for evidence-based supplement recommendations)
+                    </span>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="vitaminB12">Vitamin B12 (pg/mL)</label>
+                        <input type="number" name="vitaminB12" id="vitaminB12" step="any" min="0" max="2000">
+                        <small class="field-hint">Normal: >400 pg/mL, Deficient: <200 pg/mL</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="vitaminD">Vitamin D (ng/mL)</label>
+                        <input type="number" name="vitaminD" id="vitaminD" step="any" min="0" max="150">
+                        <small class="field-hint">Optimal: >30 ng/mL, Deficient: <20 ng/mL</small>
+                    </div>
+                </div>
+                <small class="field-hint" style="display: block; margin-top: -10px; color: #7f8c8d;">
+                    Note: Omega-3 supplementation is based on triglyceride levels (>150 mg/dL)
+                </small>
+
+                <!-- Physical Activities Section -->
+                <div class="section-title">Physical Activities</div>
+                <div class="medication-list" id="activityList">
+                    <p style="color: #7f8c8d; font-style: italic;">No activities added yet</p>
+                </div>
+                <div class="add-activity-form">
+                    <div class="activity-form-row">
+                        <select id="newActivityType" class="activity-input">
+                            <option value="">Select activity...</option>
+                        </select>
+                        <input type="time" id="newActivityTime" class="activity-input activity-time-input">
+                        <input type="number" id="newActivityDuration" placeholder="Duration (min)" min="5" max="180" step="5" class="activity-input">
+                        <select id="newActivityFrequency" class="activity-input">
+                            <option value="">Frequency...</option>
+                            <option value="daily">Daily</option>
+                            <option value="6_times_week">6×/week</option>
+                            <option value="5_times_week">5×/week</option>
+                            <option value="4_times_week">4×/week</option>
+                            <option value="3_times_week">3×/week</option>
+                            <option value="2_times_week">2×/week</option>
+                            <option value="once_week">Once/week</option>
+                        </select>
+                        <div id="activityCaloriesContainer" class="activity-calories">
+                            <span id="estimatedCalories">-- kcal/session</span>
+                        </div>
+                    </div>
+                    <div class="button-group">
+                        <button type="button" class="btn btn-small" id="addActivityBtn">Add Activity</button>
+                        <button type="button" class="btn btn-small btn-cancel" id="cancelActivityEditBtn" style="display:none;">Cancel</button>
+                    </div>
+                </div>
+
+                <!-- Lifestyle Constraints Section -->
+                <div class="section-title">Lifestyle Information</div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="wakeTime">Wake Time</label>
+                        <input type="time" name="wakeTime" id="wakeTime">
+                    </div>
+                    <div class="form-group">
+                        <label for="sleepTime">Sleep Time</label>
+                        <input type="time" name="sleepTime" id="sleepTime">
+                    </div>
+                    <div class="form-group">
+                        <label for="workStart">Work Start Time</label>
+                        <input type="time" name="workStart" id="workStart">
+                    </div>
+                    <div class="form-group">
+                        <label for="workEnd">Work End Time</label>
+                        <input type="time" name="workEnd" id="workEnd">
+                    </div>
+                    <div class="form-group" style="grid-column: span 2;">
+                        <label>Diet Preferences (Select multiple)</label>
+                        <div class="checkbox-group" style="margin-top: 8px;">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="diet_veg" name="dietPreference" value="vegetarian">
+                                <label for="diet_veg">Vegetarian</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="diet_nonveg" name="dietPreferences" value="non_vegetarian">
+                                <label for="diet_nonveg">Non Vegetarian</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="diet_egg" name="dietPreferences" value="eggitarian">
+                                <label for="diet_egg">Eggitarian</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="diet_vegan" name="dietPreferences" value="vegan">
+                                <label for="diet_vegan">Vegan</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group" style="grid-column: span 2;">
+                        <label for="allergiesIntolerances">Allergies or Intolerances</label>
+                        <input
+                          type="text"
+                          id="allergiesIntolerances"
+                          name="allergiesIntolerances"
+                          placeholder="e.g., peanuts, shellfish, gluten, lactose"
+                        >
+                        <small class="field-hint">List any food allergies or intolerances to avoid in the protocol.</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="activityLevel">Activity Level</label>
+                        <select name="activityLevel" id="activityLevel" required>
+                            <option value="">Select activity level...</option>
+                            <option value="sedentary">Sedentary</option>
+                            <option value="light">Light Activity</option>
+                            <option value="moderate">Moderate Activity</option>
+                            <option value="active">Very Active</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Contraindications Section -->
+                <div class="section-title">Medical Contraindications</div>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="gallstones" name="contraindications" value="gallstone_history">
+                        <label for="gallstones">History of gallstones</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="cvd" name="contraindications" value="cardiovascular_disease">
+                        <label for="cvd">Severe cardiovascular disease</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="kidneyDisease" name="contraindications" value="kidney_disease">
+                        <label for="kidneyDisease">Chronic kidney disease</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="eatingDisorder" name="contraindications" value="eating_disorder_history">
+                        <label for="eatingDisorder">History of eating disorders</label>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn">
+                    <span class="btn-text">Generate Enhanced Baseline Profile</span>
+                </button>
+            </form>
+
+            <!-- Wizard Navigation -->
+            <div class="wizard-navigation">
+                <button type="button" class="wizard-btn wizard-btn-secondary" id="step2-back" onclick="app.wizardGoToStep(1)">
+                    ← Back to Patient Selection
+                </button>
+            </div>
+        </div>
+
+        <!-- Step 3: Baseline Review -->
+        <div class="wizard-content" id="step3-baseline-review">
+            <div class="wizard-header">
+                <h2>Step 3: Review Enhanced Baseline</h2>
+                <p class="step-description">Review and approve the patient's metabolic assessment before generating protocol</p>
+            </div>
+
+            <div class="baseline-review-tabs">
+                <button class="review-tab-button active" data-review-tab="summary">Patient Summary</button>
+                <button class="review-tab-button" data-review-tab="metabolic">Metabolic Assessment</button>
+                <button class="review-tab-button" data-review-tab="risk">Risk Analysis</button>
+                <button class="review-tab-button" data-review-tab="medications">Medications & Supplements</button>
+            </div>
+
+            <!-- Review Tab: Patient Summary -->
+            <div class="review-tab-content active" id="review-summary">
+                <div class="review-section">
+                    <h3>Demographics & Vitals</h3>
+                    <div id="reviewDemographics" class="review-grid"></div>
+                </div>
+            </div>
+
+            <!-- Review Tab: Metabolic Assessment -->
+            <div class="review-tab-content" id="review-metabolic">
+                <div class="review-section">
+                    <h3>Metabolic Profile</h3>
+                    <div id="reviewMetabolicProfile" class="results-grid"></div>
+                    <div id="reviewDeficitRecommendation" class="deficit-recommendation"></div>
+                </div>
+            </div>
+
+            <!-- Review Tab: Risk Analysis -->
+            <div class="review-tab-content" id="review-risk">
+                <div class="review-section">
+                    <h3>Risk Factors & Contraindications</h3>
+                    <div id="reviewRiskAnalysis"></div>
+                </div>
+            </div>
+
+            <!-- Review Tab: Medications -->
+            <div class="review-tab-content" id="review-medications">
+                <div class="review-section">
+                    <h3>Current Medications & Supplements</h3>
+                    <div id="reviewMedications"></div>
+                    <div id="reviewSupplements"></div>
+                </div>
+            </div>
+
+            <!-- Wizard Navigation -->
+            <div class="wizard-navigation">
+                <button type="button" class="wizard-btn wizard-btn-secondary" id="step3-back" onclick="app.wizardGoToStep(2)">
+                    ← Back to Baseline Input
+                </button>
+                <button type="button" class="wizard-btn wizard-btn-primary" id="step3-next" onclick="app.wizardManager.proceedToProtocolConfig()">
+                    Approve & Continue to Protocol →
+                </button>
+            </div>
+        </div>
+
+        <!-- Step 4: Protocol Configuration -->
+        <div class="wizard-content" id="step4-protocol-config">
+            <div class="wizard-header">
+                <h2>Step 4: Configure Protocol Parameters</h2>
+                <p class="step-description">Set program parameters and generate personalized protocol</p>
+            </div>
+            
+            <form id="protocolForm">
+                <!-- Program Configuration -->
+                <div class="section-title">Program Configuration</div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="programDuration">Program Duration</label>
+                        <div class="slider-container">
+                            <input type="range" id="programDuration" class="slider" min="8" max="24" value="12">
+                            <div class="slider-value" id="durationValue">12 weeks</div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="programType">Program Type</label>
+                        <select id="programType" required>
+                            <option value="intensive_remission">Intensive Remission</option>
+                            <option value="moderate_improvement" style="display:none;">Moderate Improvement</option>
+                            <option value="maintenance" style="display:none;">Maintenance</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Doctor Decisions -->
+                <div class="section-title">Clinical Decisions</div>
+                <div id="medicationReview" class="medication-list">
+                    <h4>Review and Modify Medications</h4>
+                    <div id="reviewMedicationList"></div>
+                </div>
+                
+<div class="form-group">
+    <label for="calorieDeficit">
+        Daily Calorie Deficit
+        <span id="safeRangeIndicator" style="font-size: 0.85em; color: #27ae60; font-weight: normal;"></span>
+    </label>
+    <div class="slider-container">
+        <input type="range" id="calorieDeficit" class="slider" min="300" max="900" step="50" value="600">
+        <div class="slider-value" id="deficitValue">-600 kcal</div>
+    </div>
+    <small id="recommendedDeficitInfo" style="color: #3498db; font-size: 0.85em;"></small>
+</div>
+
+<!-- TDEE Display Card -->
+<div class="form-group tdee-display-card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 20px; border-radius: 8px; margin: 20px 0; box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);">
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+        <div style="color: white;">
+            <div style="font-size: 0.9em; opacity: 0.9; margin-bottom: 8px; font-weight: 500;">TOTAL DAILY ENERGY EXPENDITURE</div>
+            <div id="tdeeDisplay" style="font-size: 2.2em; font-weight: bold; color: #fff;">-- kcal</div>
+            <div style="font-size: 0.85em; opacity: 0.8; margin-top: 5px;">Baseline Metabolism</div>
+        </div>
+        <div style="color: white; border-left: 2px solid rgba(255,255,255,0.3); padding-left: 20px;">
+            <div style="font-size: 0.9em; opacity: 0.9; margin-bottom: 8px; font-weight: 500;">ADJUSTED INTAKE TARGET</div>
+            <div id="adjustedIntakeDisplay" style="font-size: 2.2em; font-weight: bold; color: #ffd700;">-- kcal</div>
+            <div style="font-size: 0.85em; opacity: 0.8; margin-top: 5px;">TDEE - Deficit</div>
+        </div>
+    </div>
+</div>
+
+                <!-- Meal Planning Configuration -->
+                <div class="section-title">Meal Planning Configuration</div>
+
+                <div class="form-group">
+                    <label>Number of Meals Per Day</label>
+                    <div class="meal-count-options" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px;">
+                        <label class="meal-option-card">
+                            <input type="radio" name="mealCount" value="1" style="display: none;">
+                            <div class="meal-option-content">
+                                <div class="meal-icon">🍽️</div>
+                                <div class="meal-label">1 Meal</div>
+                                <div class="meal-sublabel">OMAD</div>
+                            </div>
+                        </label>
+                        <label class="meal-option-card">
+                            <input type="radio" name="mealCount" value="2" style="display: none;">
+                            <div class="meal-option-content">
+                                <div class="meal-icon">🍽️🍽️</div>
+                                <div class="meal-label">2 Meals</div>
+                                <div class="meal-sublabel">16:8 Fast</div>
+                            </div>
+                        </label>
+                        <label class="meal-option-card">
+                            <input type="radio" name="mealCount" value="3" checked style="display: none;">
+                            <div class="meal-option-content">
+                                <div class="meal-icon">🍽️🍽️🍽️</div>
+                                <div class="meal-label">3 Meals</div>
+                                <div class="meal-sublabel">Traditional</div>
+                            </div>
+                        </label>
+                    </div>
+                    <div id="mealCountDescription" style="margin-top: 10px; padding: 10px; background: #ecf0f1; border-radius: 5px; font-size: 0.9em;">
+                        <strong>Traditional Pattern:</strong> Three meals per day with moderate fasting (12 hours)
+                    </div>
+                </div>
+
+                <!-- Meal Selection for 2 Meals (which 2 meals to eat) -->
+                <div class="form-group" id="twoMealSelectionGroup" style="display: none;">
+                    <label>Select Which 2 Meals to Eat</label>
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px;">
+                        <label class="strategy-option-card" style="cursor: pointer;">
+                            <input type="radio" name="twoMealChoice" value="breakfast_lunch" style="margin-right: 10px;">
+                            <div class="strategy-content">
+                                <div class="strategy-header">
+                                    <span class="strategy-name">Breakfast + Lunch</span>
+                                </div>
+                                <div class="strategy-description" style="font-size: 0.8em;">Skip Dinner</div>
+                            </div>
+                        </label>
+                        <label class="strategy-option-card" style="cursor: pointer;">
+                            <input type="radio" name="twoMealChoice" value="breakfast_dinner" checked style="margin-right: 10px;">
+                            <div class="strategy-content">
+                                <div class="strategy-header">
+                                    <span class="strategy-name">Breakfast + Dinner</span>
+                                </div>
+                                <div class="strategy-description" style="font-size: 0.8em;">Skip Lunch (16:8)</div>
+                            </div>
+                        </label>
+                        <label class="strategy-option-card" style="cursor: pointer;">
+                            <input type="radio" name="twoMealChoice" value="lunch_dinner" style="margin-right: 10px;">
+                            <div class="strategy-content">
+                                <div class="strategy-header">
+                                    <span class="strategy-name">Lunch + Dinner</span>
+                                </div>
+                                <div class="strategy-description" style="font-size: 0.8em;">Skip Breakfast</div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Carb Distribution Strategy (shown when meal count > 1) -->
+                <div class="form-group" id="carbStrategyGroup" style="display: block;">
+                    <label>Carbohydrate Distribution Strategy</label>
+                    <div class="carb-strategy-options" style="display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 10px;">
+                        <label class="strategy-option-card">
+                            <input type="radio" name="carbStrategy" value="aggressive" style="margin-right: 10px;">
+                            <div class="strategy-content">
+                                <div class="strategy-header">
+                                    <span class="strategy-icon">⚡</span>
+                                    <span class="strategy-name">Aggressive - All carbs in ONE meal</span>
+                                </div>
+                                <div class="strategy-description">Maximum insulin optimization - single insulin spike per day</div>
+                            </div>
+                        </label>
+                        <label class="strategy-option-card">
+                            <input type="radio" name="carbStrategy" value="moderate" style="margin-right: 10px;">
+                            <div class="strategy-content">
+                                <div class="strategy-header">
+                                    <span class="strategy-icon">⚖️</span>
+                                    <span class="strategy-name">Moderate - Skip carbs in ONE meal</span>
+                                </div>
+                                <div class="strategy-description">Balanced insulin control - distribute carbs across other meals</div>
+                            </div>
+                        </label>
+                        <label class="strategy-option-card">
+                            <input type="radio" name="carbStrategy" value="distributed" checked style="margin-right: 10px;">
+                            <div class="strategy-content">
+                                <div class="strategy-header">
+                                    <span class="strategy-icon">📊</span>
+                                    <span class="strategy-name">Distributed - Carbs in ALL meals</span>
+                                </div>
+                                <div class="strategy-description">Even distribution, easier compliance, stable blood sugar</div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Meal Selection (conditional - shown for aggressive/moderate strategies) -->
+                <div class="form-group" id="mealSelectionGroup" style="display: none;">
+                    <label id="mealSelectionLabel">Select Meal for Carbs</label>
+                    <select id="mealSelection" class="form-control">
+                        <!-- Options populated dynamically based on meal count -->
+                    </select>
+                    <small id="mealSelectionHint" class="field-hint"></small>
+                </div>
+
+                <button type="submit" class="btn">
+                    <span class="btn-text">Generate Complete Protocol</span>
+                </button>
+            </form>
+
+            <!-- Wizard Navigation -->
+            <div class="wizard-navigation">
+                <button type="button" class="wizard-btn wizard-btn-secondary" id="step4-back" onclick="app.wizardGoToStep(3)">
+                    ← Back to Baseline Review
+                </button>
+            </div>
+        </div>
+
+        <!-- Step 5: Protocol Results -->
+        <div class="wizard-content" id="step5-protocol-results">
+            <div class="wizard-header">
+                <h2>Step 5: Complete Protocol & Weekly Projections</h2>
+                <p class="step-description">Your personalized diabetes remission protocol with week-by-week progression targets</p>
+            </div>
+
+            <!-- Protocol Results Tabs -->
+            <div class="protocol-results-tabs">
+                <button class="protocol-tab-button active" data-protocol-tab="daily">Daily Protocol</button>
+                <button class="protocol-tab-button" data-protocol-tab="weekly">Weekly Projections</button>
+                <button class="protocol-tab-button" data-protocol-tab="safety">Safety & Monitoring</button>
+                <button class="protocol-tab-button" data-protocol-tab="summary">Program Summary</button>
+            </div>
+
+            <!-- Tab: Daily Protocol -->
+            <div class="protocol-tab-content active" id="protocol-daily">
+                <div class="protocol-display">
+                    <h4>Daily Nutrition Targets</h4>
+                    <div id="macroTargets" class="results-grid"></div>
+                </div>
+
+                <div class="protocol-display">
+                    <div class="protocol-section">
+                        <h4>Daily Meal Plan</h4>
+                        <div id="mealPlan" class="meal-schedule"></div>
+                    </div>
+
+                    <div class="protocol-section">
+                        <h4>Activity Schedule</h4>
+                        <div id="activityPlan" class="activity-schedule"></div>
+                    </div>
+
+                    <div class="protocol-section">
+                        <h4>Medication & Supplement Schedule</h4>
+                        <div id="medicationSchedule" class="medication-schedule"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab: Weekly Projections -->
+            <div class="protocol-tab-content" id="protocol-weekly">
+                <div id="weeklyTargets"></div>
+            </div>
+
+            <!-- Tab: Safety & Monitoring -->
+            <div class="protocol-tab-content" id="protocol-safety">
+                <div class="protocol-section">
+                    <h4>Safety Protocol</h4>
+                    <div id="safetyProtocol"></div>
+                </div>
+            </div>
+
+            <!-- Tab: Program Summary -->
+            <div class="protocol-tab-content" id="protocol-summary">
+                <div class="protocol-display">
+                    <h4>Program Overview</h4>
+                    <div id="protocolOverview"></div>
+                </div>
+            </div>
+
+            <!-- Wizard Navigation -->
+            <div class="wizard-navigation">
+                <button type="button" class="wizard-btn wizard-btn-secondary" id="step5-back" onclick="app.wizardGoToStep(4)">
+                    ← Back to Protocol Config
+                </button>
+                <button type="button" class="wizard-btn wizard-btn-secondary" id="step5-new-baseline" onclick="app.wizardGoToStep(2)" style="display:none;">
+                    ← Enter New Baseline Data
+                </button>
+                <button type="button" class="wizard-btn wizard-btn-primary" id="step5-publish">
+                    Publish Protocol
+                </button>
+            </div>
+        </div>
+
+    </div>
+    <script src="/static/body_fat_calculator.js"></script>
+    <script src="/static/medication_manager.js"></script>
+    <script src="/static/supplement_manager.js"></script>
+    <script src="/static/activity_manager.js"></script>
+    <script src="/static/meal_planning_manager.js"></script>
+    <script src="/static/WizardManager.js"></script>
+    <script src="/static/UIManager.js"></script>
+    <script src="/static/PatientManager.js"></script>
+    <script src="/static/BaselineProcessor.js"></script>
+    <script src="/static/ProtocolGenerator.js"></script>
+    <script src="/static/app.js"></script>
+    <script>
+        // Global patient baseline (loaded from localStorage in Step 3)
+        let enhanced_baseline = JSON.parse(localStorage.getItem('patient_baseline')) || {};
+
+        async function previewParams() {
+            const sliderValue = parseInt(document.getElementById('calorieDeficit').value) || 600;
+            const deficit = -sliderValue;
+            const programType = document.getElementById('programType').value || 'intensive_remission';
+            const intensity = programType === 'intensive_remission' ? 'intensive' : 
+                             programType === 'moderate_improvement' ? 'moderate' : 'maintenance';
+
+            document.getElementById('deficitValue').textContent = `${deficit} kcal`;
+
+            if (!enhanced_baseline.patient_profile) {
+                // Fallback: Fetch if not in storage (replace 'P001' with dynamic patientId)
+                try {
+                    const response = await fetch('/api/external/patient/P001/reports');  // Use window.patientId
+                    const data = await response.json();
+                    enhanced_baseline = data.enhanced_baseline;
+                    localStorage.setItem('patient_baseline', JSON.stringify(enhanced_baseline));
+                } catch (error) {
+                    console.error('Failed to load baseline:', error);
+                    return;
+                }
+            }
+
+            try {
+                const response = await fetch('/protocol/preview_params', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        enhanced_baseline: enhanced_baseline,
+                        deficit_kcal: deficit,
+                        program_intensity: intensity
+                    })
+                });
+
+                const data = await response.json();
+                if (data.success) {
+                    document.getElementById('tdeeDisplay').textContent = data.preview.tdee_kcal;
+                    document.getElementById('adjustedIntakeDisplay').textContent = data.preview.adjusted_intake_kcal;
+                    document.getElementById('recommendedDeficitInfo').textContent = `✓ Recommended: ${data.preview.recommended_deficit} kcal/day based on patient profile`;
+                    document.getElementById('safeRangeIndicator').textContent = `Safe range: ${data.preview.safe_range.min} to ${data.preview.safe_range.max}`;
+
+                    // Optional: Color-code slider if out of range
+                    const slider = document.getElementById('calorieDeficit');
+                    const min = -data.preview.safe_range.max;
+                    const max = -data.preview.safe_range.min;
+                    slider.style.accentColor = (deficit < min || deficit > max) ? 'red' : 'green';
+                } else {
+                    console.error('Preview error:', data.error);
+                    resetDisplays();
+                }
+            } catch (error) {
+                console.error('Fetch error:', error);
+                resetDisplays();
+            }
+        }
+
+        function resetDisplays() {
+            document.getElementById('tdeeDisplay').textContent = '--';
+            document.getElementById('adjustedIntakeDisplay').textContent = '--';
+            document.getElementById('recommendedDeficitInfo').textContent = '✓ Recommended: -- kcal/day based on patient profile';
+            document.getElementById('safeRangeIndicator').textContent = '--';
+            document.getElementById('calorieDeficit').style.accentColor = '';
+        }
+
+        // Event listeners: Auto-preview on load, slider change, select change
+        document.addEventListener('DOMContentLoaded', function() {
+            if (document.getElementById('step4-protocol-config')) {
+                previewParams();
+                document.getElementById('calorieDeficit').addEventListener('input', previewParams);
+                document.getElementById('programType').addEventListener('change', previewParams);
+                document.getElementById('programDuration').addEventListener('input', function() {
+                    document.getElementById('durationValue').textContent = this.value + ' weeks';
+                    previewParams();
+                });
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patient Video Call - Test App</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      color: #333;
+    }
+
+    .header {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 15px 20px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .header h1 {
+      font-size: 20px;
+      color: #667eea;
+    }
+
+    .status-badge {
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .status-badge.waiting {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .status-badge.connecting {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .status-badge.connected {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+      max-width: 800px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .waiting-screen {
+      background: white;
+      border-radius: 20px;
+      padding: 40px;
+      text-align: center;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+    }
+
+    .waiting-screen .icon {
+      font-size: 80px;
+      margin-bottom: 20px;
+    }
+
+    .waiting-screen h2 {
+      color: #667eea;
+      margin-bottom: 10px;
+      font-size: 24px;
+    }
+
+    .waiting-screen p {
+      color: #6b7280;
+      margin-bottom: 30px;
+      font-size: 16px;
+    }
+
+    .incoming-call {
+      background: white;
+      border-radius: 20px;
+      padding: 40px;
+      text-align: center;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+      animation: slideUp 0.3s ease-out;
+    }
+
+    @keyframes slideUp {
+      from {
+        transform: translateY(100px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .incoming-call .doctor-avatar {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      margin: 0 auto 20px;
+      color: white;
+    }
+
+    .incoming-call h2 {
+      font-size: 28px;
+      margin-bottom: 10px;
+      color: #1f2937;
+    }
+
+    .incoming-call p {
+      color: #6b7280;
+      margin-bottom: 30px;
+      font-size: 16px;
+    }
+
+    .call-actions {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    .btn {
+      padding: 15px 40px;
+      border: none;
+      border-radius: 50px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-accept {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: white;
+    }
+
+    .btn-accept:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(16, 185, 129, 0.3);
+    }
+
+    .btn-decline {
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      color: white;
+    }
+
+    .btn-decline:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(239, 68, 68, 0.3);
+    }
+
+    .video-container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .video-main {
+      flex: 1;
+      background: #000;
+      border-radius: 15px;
+      overflow: hidden;
+      position: relative;
+      min-height: 400px;
+    }
+
+    .video-main video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .video-local {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      width: 150px;
+      height: 200px;
+      background: #1f2937;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 3px solid white;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+    }
+
+    .video-local video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .call-controls {
+      background: white;
+      border-radius: 15px;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    }
+
+    .control-btn {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: none;
+      font-size: 24px;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .control-btn.mute {
+      background: #f3f4f6;
+      color: #374151;
+    }
+
+    .control-btn.mute.active {
+      background: #fecaca;
+      color: #991b1b;
+    }
+
+    .control-btn.video {
+      background: #f3f4f6;
+      color: #374151;
+    }
+
+    .control-btn.video.active {
+      background: #fecaca;
+      color: #991b1b;
+    }
+
+    .control-btn.end {
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      color: white;
+      width: 70px;
+      height: 70px;
+    }
+
+    .control-btn:hover {
+      transform: scale(1.1);
+    }
+
+    .loading-spinner {
+      border: 4px solid #f3f4f6;
+      border-top: 4px solid #667eea;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      animation: spin 1s linear infinite;
+      margin: 20px auto;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Ending call state */
+    .video-container.ending {
+      opacity: 0.3;
+      pointer-events: none;
+      transition: opacity 0.5s ease;
+      position: relative;
+    }
+
+    .video-container.ending::after {
+      content: 'Ending call...';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 24px;
+      color: white;
+      font-weight: 600;
+      z-index: 999;
+      opacity: 1;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+      animation: fadeInScale 0.3s ease-out;
+    }
+
+    @keyframes fadeInScale {
+      from {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.9);
+      }
+      to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+      }
+    }
+
+    .log {
+      position: fixed;
+      bottom: 10px;
+      left: 10px;
+      background: rgba(0,0,0,0.8);
+      color: #10b981;
+      padding: 10px;
+      border-radius: 5px;
+      font-size: 11px;
+      max-width: 300px;
+      max-height: 150px;
+      overflow-y: auto;
+      font-family: monospace;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <div class="header">
+    <h1>📱 Patient App (Test Mode)</h1>
+    <span class="status-badge waiting" id="statusBadge">⏳ Waiting for calls...</span>
+  </div>
+
+  <!-- Main Container -->
+  <div class="container">
+    <!-- Waiting Screen -->
+    <div class="waiting-screen" id="waitingScreen">
+      <div class="icon">🏥</div>
+      <h2>Ready for Video Consultation</h2>
+      <p>Waiting for incoming call from your doctor...</p>
+      <div class="loading-spinner"></div>
+      <p style="font-size: 12px; color: #9ca3af; margin-top: 20px;">Patient ID: <strong>pat_123</strong></p>
+    </div>
+
+    <!-- Incoming Call Screen -->
+    <div class="incoming-call hidden" id="incomingCall">
+      <div class="doctor-avatar">👨‍⚕️</div>
+      <h2>Incoming Video Call</h2>
+      <p>Your doctor wants to start a video consultation</p>
+      <div class="call-actions">
+        <button class="btn btn-decline" onclick="declineCall()">
+          ✕ Decline
+        </button>
+        <button class="btn btn-accept" onclick="acceptCall()">
+          ✓ Accept
+        </button>
+      </div>
+    </div>
+
+    <!-- Active Call Screen -->
+    <div class="video-container hidden" id="videoContainer">
+      <div class="video-main">
+        <video id="remoteVideo" autoplay playsinline></video>
+        <div class="video-local">
+          <video id="localVideo" autoplay playsinline muted></video>
+        </div>
+      </div>
+      <div class="call-controls">
+        <button class="control-btn mute" id="muteBtn" onclick="toggleMute()">
+          🎤
+        </button>
+        <button class="control-btn video" id="videoBtn" onclick="toggleVideo()">
+          📹
+        </button>
+        <button class="control-btn end" onclick="endCall()">
+          ✕
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Debug Log -->
+  <div class="log" id="log"></div>
+
+  <script>
+    // Configuration
+    const CONFIG = {
+      patientId: 'pat_123',
+      apiUrl: 'http://localhost:8080/api',
+      wsUrl: 'ws://localhost:8081',
+      pollInterval: 2000 // Poll for incoming calls every 2 seconds
+    };
+
+    // State
+    let currentCallId = null;
+    let websocket = null;
+    let peerConnection = null;
+    let localStream = null;
+    let isMuted = false;
+    let isVideoOff = false;
+    let pollingInterval = null;
+
+    // Logging
+    function log(message) {
+      console.log(`[Patient] ${message}`);
+      const logEl = document.getElementById('log');
+      logEl.innerHTML += `${new Date().toLocaleTimeString()}: ${message}<br>`;
+      logEl.scrollTop = logEl.scrollHeight;
+    }
+
+    function updateStatus(text, type = 'waiting') {
+      const badge = document.getElementById('statusBadge');
+      badge.textContent = text;
+      badge.className = `status-badge ${type}`;
+    }
+
+    // Initialize
+    async function init() {
+      log('✅ Patient app initialized');
+      updateStatus('⏳ Waiting for calls...', 'waiting');
+      startPolling();
+    }
+
+    // Poll for incoming calls (web testing mode)
+    function startPolling() {
+      log('🔄 Started polling for incoming calls');
+      pollingInterval = setInterval(async () => {
+        try {
+          const response = await fetch(`${CONFIG.apiUrl}/calls/pending/${CONFIG.patientId}`);
+          const data = await response.json();
+
+          if (data.pendingCall) {
+            log(`📞 Incoming call detected: ${data.callId}`);
+            showIncomingCall(data.callId);
+            clearInterval(pollingInterval);
+          }
+        } catch (error) {
+          // Silent fail - endpoint might not exist yet
+        }
+      }, CONFIG.pollInterval);
+    }
+
+    // Show incoming call UI
+    function showIncomingCall(callId) {
+      currentCallId = callId;
+      document.getElementById('waitingScreen').classList.add('hidden');
+      document.getElementById('incomingCall').classList.remove('hidden');
+      updateStatus('📞 Incoming call...', 'connecting');
+    }
+
+    // Accept call
+    async function acceptCall() {
+      log('✅ Call accepted');
+      document.getElementById('incomingCall').classList.add('hidden');
+      document.getElementById('videoContainer').classList.remove('hidden');
+      updateStatus('🔗 Connecting...', 'connecting');
+
+      try {
+        // Get local media
+        localStream = await navigator.mediaDevices.getUserMedia({
+          video: true,
+          audio: true
+        });
+        document.getElementById('localVideo').srcObject = localStream;
+        log('📹 Local camera/mic accessed');
+
+        // Connect to signaling server
+        await connectSignaling();
+
+        // Send acceptance via REST API (optional, for backend tracking)
+        await fetch(`${CONFIG.apiUrl}/calls/accept`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            callId: currentCallId,
+            patientId: CONFIG.patientId
+          })
+        });
+
+      } catch (error) {
+        log(`❌ Error: ${error.message}`);
+        alert('Could not access camera/microphone');
+      }
+    }
+
+    // Decline call
+    async function declineCall() {
+      log('✕ Call declined');
+
+      try {
+        await fetch(`${CONFIG.apiUrl}/calls/decline`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            callId: currentCallId,
+            patientId: CONFIG.patientId
+          })
+        });
+      } catch (error) {
+        log(`⚠️ Error declining: ${error.message}`);
+      }
+
+      resetUI();
+    }
+
+    // Connect to WebSocket signaling server
+    async function connectSignaling() {
+      return new Promise((resolve, reject) => {
+        websocket = new WebSocket(CONFIG.wsUrl);
+
+        websocket.onopen = () => {
+          log('✅ WebSocket connected');
+          // Register with signaling server
+          websocket.send(JSON.stringify({
+            type: 'register',
+            userId: CONFIG.patientId,
+            callId: currentCallId
+          }));
+        };
+
+        websocket.onmessage = async (event) => {
+          const message = JSON.parse(event.data);
+          log(`📨 WS received: ${message.type}`);
+          await handleSignalingMessage(message);
+        };
+
+        websocket.onerror = (error) => {
+          log(`❌ WebSocket error`);
+          reject(error);
+        };
+
+        websocket.onclose = () => {
+          log('🔌 WebSocket disconnected');
+        };
+
+        // Resolve after registration
+        setTimeout(resolve, 1000);
+      });
+    }
+
+    // Handle signaling messages
+    async function handleSignalingMessage(message) {
+      switch (message.type) {
+        case 'registered':
+          log(`✅ Registered as ${message.role}`);
+          // Patient sends offer to doctor
+          await createAndSendOffer();
+          break;
+
+        case 'answer':
+          log('📨 Received answer from doctor');
+          await peerConnection.setRemoteDescription(new RTCSessionDescription(message.answer));
+          updateStatus('✅ Connected', 'connected');
+          break;
+
+        case 'ice-candidate':
+          log('📨 Received ICE candidate');
+          if (message.candidate && peerConnection) {
+            await peerConnection.addIceCandidate(new RTCIceCandidate(message.candidate));
+          }
+          break;
+
+        case 'call-ended':
+          log('📞 Call ended by doctor');
+          endCall();
+          break;
+
+        case 'error':
+          log(`❌ Error: ${message.error}`);
+          break;
+      }
+    }
+
+    // Create and send WebRTC offer
+    async function createAndSendOffer() {
+      // Create peer connection
+      peerConnection = new RTCPeerConnection({
+        iceServers: [
+          { urls: 'stun:stun.l.google.com:19302' },
+          { urls: 'stun:stun1.l.google.com:19302' }
+        ]
+      });
+
+      // Add local stream to peer connection
+      localStream.getTracks().forEach(track => {
+        peerConnection.addTrack(track, localStream);
+      });
+
+      // Handle remote stream
+      peerConnection.ontrack = (event) => {
+        log('📺 Received remote stream');
+        document.getElementById('remoteVideo').srcObject = event.streams[0];
+      };
+
+      // Handle ICE candidates
+      peerConnection.onicecandidate = (event) => {
+        if (event.candidate && websocket) {
+          log('📤 Sending ICE candidate');
+          websocket.send(JSON.stringify({
+            type: 'ice-candidate',
+            candidate: event.candidate
+          }));
+        }
+      };
+
+      // Connection state monitoring
+      peerConnection.onconnectionstatechange = () => {
+        log(`🔗 Connection state: ${peerConnection.connectionState}`);
+        if (peerConnection.connectionState === 'connected') {
+          updateStatus('✅ Connected', 'connected');
+        } else if (peerConnection.connectionState === 'failed') {
+          log('❌ Connection failed');
+        }
+      };
+
+      // Create and send offer
+      const offer = await peerConnection.createOffer();
+      await peerConnection.setLocalDescription(offer);
+
+      log('📤 Sending offer to doctor');
+      websocket.send(JSON.stringify({
+        type: 'offer',
+        offer: peerConnection.localDescription
+      }));
+    }
+
+    // Toggle mute
+    function toggleMute() {
+      if (!localStream) return;
+
+      const audioTrack = localStream.getAudioTracks()[0];
+      if (audioTrack) {
+        audioTrack.enabled = !audioTrack.enabled;
+        isMuted = !audioTrack.enabled;
+        document.getElementById('muteBtn').classList.toggle('active', isMuted);
+        log(isMuted ? '🔇 Muted' : '🔊 Unmuted');
+      }
+    }
+
+    // Toggle video
+    function toggleVideo() {
+      if (!localStream) return;
+
+      const videoTrack = localStream.getVideoTracks()[0];
+      if (videoTrack) {
+        videoTrack.enabled = !videoTrack.enabled;
+        isVideoOff = !videoTrack.enabled;
+        document.getElementById('videoBtn').classList.toggle('active', isVideoOff);
+        log(isVideoOff ? '📹 Video off' : '📹 Video on');
+      }
+    }
+
+    // End call
+    async function endCall() {
+      log('📞 Ending call');
+
+      // STEP 1: Show ending UI immediately
+      const videoContainer = document.getElementById('videoContainer');
+      if (videoContainer) {
+        videoContainer.classList.add('ending');
+      }
+
+      // STEP 2: Stop local tracks (camera turns off)
+      if (localStream) {
+        localStream.getTracks().forEach(track => {
+          track.stop();
+          log(`🛑 Stopped ${track.kind} track - ${track.kind === 'video' ? 'camera off' : 'mic off'}`);
+        });
+      }
+
+      // STEP 3: Clear video elements
+      const localVideo = document.getElementById('localVideo');
+      const remoteVideo = document.getElementById('remoteVideo');
+      if (localVideo) localVideo.srcObject = null;
+      if (remoteVideo) remoteVideo.srcObject = null;
+
+      // STEP 4: Send leave message
+      if (websocket && websocket.readyState === WebSocket.OPEN) {
+        websocket.send(JSON.stringify({
+          type: 'leave-call',
+          reason: 'patient_ended'
+        }));
+      }
+
+      // STEP 5: Notify backend
+      if (currentCallId) {
+        try {
+          await fetch(`${CONFIG.apiUrl}/calls/terminate`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              callId: currentCallId,
+              reason: 'patient_ended',
+              duration: 0
+            })
+          });
+        } catch (error) {
+          log(`⚠️ Error terminating: ${error.message}`);
+        }
+      }
+
+      // STEP 6: Wait 1 second for animation, then cleanup and reset UI
+      setTimeout(() => {
+        cleanup();
+        resetUI();
+      }, 1000);
+    }
+
+    // Cleanup resources
+    function cleanup() {
+      if (localStream) {
+        localStream.getTracks().forEach(track => track.stop());
+        localStream = null;
+      }
+
+      if (peerConnection) {
+        peerConnection.close();
+        peerConnection = null;
+      }
+
+      if (websocket) {
+        websocket.close();
+        websocket = null;
+      }
+
+      currentCallId = null;
+      isMuted = false;
+      isVideoOff = false;
+    }
+
+    // Reset UI
+    function resetUI() {
+      document.getElementById('videoContainer').classList.add('hidden');
+      document.getElementById('incomingCall').classList.add('hidden');
+      document.getElementById('waitingScreen').classList.remove('hidden');
+      updateStatus('⏳ Waiting for calls...', 'waiting');
+      startPolling();
+    }
+
+    // Start on load
+    window.addEventListener('load', init);
+  </script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+{
+  "remission_criteria": {
+    "description": "Clinical criteria for Type 2 Diabetes remission based on ADA and international guidelines",
+    "source": "American Diabetes Association (ADA) 2021 Standards of Care"
+  },
+  "hba1c_pct": {
+    "lo": 4.0,
+    "hi": 6.5,
+    "target": 5.7,
+    "unit": "percent",
+    "description": "HbA1c below 6.5% without glucose-lowering medications for at least 3 months"
+  },
+  "fbg_mgdl": {
+    "lo": 70,
+    "hi": 125,
+    "target": 100,
+    "unit": "mg/dL",
+    "description": "Fasting blood glucose between 70-125 mg/dL"
+  },
+  "medication_status": {
+    "required": "off_all_glucose_lowering_medications",
+    "duration_months": 3,
+    "description": "Off all glucose-lowering medications for at least 3 months"
+  },
+  "remission_categories": {
+    "partial_remission": {
+      "hba1c_max": 6.4,
+      "fbg_max": 125,
+      "duration_months": 3,
+      "description": "HbA1c 5.7-6.4% or FBG 100-125 mg/dL for ≥3 months without medications"
+    },
+    "complete_remission": {
+      "hba1c_max": 5.6,
+      "fbg_max": 99,
+      "duration_months": 3,
+      "description": "HbA1c <5.7% and FBG <100 mg/dL for ≥3 months without medications"
+    },
+    "prolonged_remission": {
+      "hba1c_max": 5.6,
+      "fbg_max": 99,
+      "duration_years": 5,
+      "description": "Complete remission lasting ≥5 years"
+    }
+  },
+  "monitoring_requirements": {
+    "hba1c_frequency": "every_3_months",
+    "fbg_frequency": "weekly",
+    "weight_frequency": "weekly",
+    "follow_up_duration_years": 2,
+    "description": "Regular monitoring required to confirm and maintain remission status"
+  },
+  "success_predictors": {
+    "weight_loss_kg": {
+      "minimum": 10,
+      "optimal": 15,
+      "description": "Weight loss of 10-15 kg significantly increases remission probability"
+    },
+    "diabetes_duration_years": {
+      "high_success": 6,
+      "moderate_success": 10,
+      "description": "Earlier intervention (within 6 years of diagnosis) has higher success rates"
+    },
+    "baseline_hba1c": {
+      "high_success_max": 9.0,
+      "moderate_success_max": 10.5,
+      "description": "Lower baseline HbA1c associated with higher remission rates"
+    }
+  },
+  "maintenance_requirements": {
+    "lifestyle": [
+      "Continue low-calorie or structured meal plan",
+      "Regular physical activity (150+ min/week)",
+      "Weekly weight monitoring",
+      "Stress management"
+    ],
+    "medical_follow_up": [
+      "HbA1c testing every 3 months for first year",
+      "Annual comprehensive diabetes screening",
+      "Regular cardiovascular risk assessment"
+    ]
+  },
+  "relapse_indicators": {
+    "hba1c_threshold": 6.5,
+    "fbg_threshold": 126,
+    "weight_regain_threshold_kg": 5,
+    "action": "Immediate intervention required if thresholds exceeded"
+  },
+  "clinical_notes": {
+    "definition": "Remission is defined as achieving non-diabetic glycemic levels without active pharmacological therapy",
+    "terminology": "Term 'remission' preferred over 'reversal' or 'cure' as diabetes may return",
+    "long_term_outlook": "Sustained lifestyle changes critical for maintaining remission",
+    "medical_supervision": "All remission attempts should be under medical supervision"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "kcal_per_kg_fat": 7700,
+  "adaptation_factor": 0.85,
+  "min_daily_deficit": -300,
+  "max_daily_deficit": -900,
+  "water_glycogen_bias": {
+    "initial_weeks": 3,
+    "kg": 1.5
+  }
+}

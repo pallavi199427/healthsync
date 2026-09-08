@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patient App - Native Layer (Mock)</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .container {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      max-width: 400px;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .header h1 {
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+
+    .header p {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    .content {
+      padding: 24px;
+    }
+
+    .status {
+      text-align: center;
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      font-weight: 500;
+    }
+
+    .status.waiting {
+      background: #f3f4f6;
+      color: #6b7280;
+    }
+
+    .status.incoming {
+      background: #fef3c7;
+      color: #92400e;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.7; }
+    }
+
+    .incoming-call {
+      display: none;
+      background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+      color: white;
+      padding: 24px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+
+    .incoming-call.show {
+      display: block;
+      animation: slideIn 0.3s ease;
+    }
+
+    @keyframes slideIn {
+      from {
+        transform: translateY(-20px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .call-icon {
+      font-size: 64px;
+      text-align: center;
+      margin-bottom: 16px;
+      animation: ring 1.5s infinite;
+    }
+
+    @keyframes ring {
+      0%, 100% { transform: rotate(0deg); }
+      10%, 30% { transform: rotate(-15deg); }
+      20%, 40% { transform: rotate(15deg); }
+    }
+
+    .call-info {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .doctor-name {
+      font-size: 24px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .call-type {
+      font-size: 14px;
+      color: #9ca3af;
+    }
+
+    .call-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 16px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    .btn-accept {
+      background: #10b981;
+      color: white;
+    }
+
+    .btn-accept:hover {
+      background: #059669;
+    }
+
+    .btn-decline {
+      background: #ef4444;
+      color: white;
+    }
+
+    .btn-decline:hover {
+      background: #dc2626;
+    }
+
+    .config {
+      margin-bottom: 20px;
+    }
+
+    .config label {
+      display: block;
+      margin-bottom: 6px;
+      color: #374151;
+      font-weight: 500;
+      font-size: 14px;
+    }
+
+    .config input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    .logs {
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 12px;
+      max-height: 200px;
+      overflow-y: auto;
+      font-family: 'Courier New', monospace;
+      font-size: 12px;
+      margin-top: 20px;
+    }
+
+    .log-entry {
+      margin-bottom: 4px;
+      color: #6b7280;
+    }
+
+    .log-entry.info {
+      color: #3b82f6;
+    }
+
+    .log-entry.success {
+      color: #10b981;
+    }
+
+    .log-entry.error {
+      color: #ef4444;
+    }
+
+    .native-message {
+      background: #eff6ff;
+      border: 1px solid #3b82f6;
+      border-radius: 6px;
+      padding: 8px 12px;
+      margin-bottom: 16px;
+      font-size: 12px;
+      color: #1e40af;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>📱 Patient App</h1>
+      <p>Mock Native Layer (iOS/Android Simulator)</p>
+    </div>
+
+    <div class="content">
+      <div id="status" class="status waiting">
+        Waiting for incoming call...
+      </div>
+
+      <div id="incomingCall" class="incoming-call">
+        <div class="call-icon">📞</div>
+        <div class="call-info">
+          <div class="doctor-name" id="doctorName">Dr. Smith</div>
+          <div class="call-type">Video Consultation</div>
+        </div>
+        <div class="call-actions">
+          <button class="btn btn-decline" onclick="declineCall()">
+            ❌ Decline
+          </button>
+          <button class="btn btn-accept" onclick="acceptCall()">
+            ✅ Accept
+          </button>
+        </div>
+      </div>
+
+      <div id="nativeMessages"></div>
+
+      <div class="config">
+        <label>Server URL</label>
+        <input type="text" id="serverUrl" value="https://localhost:8080">
+      </div>
+
+      <div class="config">
+        <label>Patient ID</label>
+        <input type="text" id="patientId" value="web_test_patient_123">
+      </div>
+
+      <div class="config">
+        <label>Auth Token (Optional)</label>
+        <input type="text" id="authToken" value="">
+      </div>
+
+      <div class="config">
+        <label>Poll Interval (ms)</label>
+        <input type="number" id="pollInterval" value="2000">
+      </div>
+
+      <div class="logs" id="logs"></div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * NATIVE LAYER SIMULATOR
+     *
+     * This simulates iOS/Android native behavior:
+     * - Polls for push notifications
+     * - Shows native call UI
+     * - Grants permissions BEFORE launching WebView
+     * - Passes parameters to WebView
+     * - Listens for WebView messages
+     *
+     * CRITICAL: WebView behavior must be IDENTICAL whether launched from:
+     * - iOS native app
+     * - Android native app
+     * - This browser-based simulator
+     */
+
+    // ========================================================================
+    // STATE
+    // ========================================================================
+    let pollingInterval = null;
+    let currentPush = null;
+    let webviewWindow = null;
+    let webviewCheckInterval = null;
+    let permissionsGranted = false;
+
+    // ========================================================================
+    // LOGGING
+    // ========================================================================
+    function log(message, type = 'info') {
+      const logsEl = document.getElementById('logs');
+      const entry = document.createElement('div');
+      entry.className = `log-entry ${type}`;
+      const timestamp = new Date().toLocaleTimeString();
+      entry.textContent = `[${timestamp}] ${message}`;
+      logsEl.appendChild(entry);
+      logsEl.scrollTop = logsEl.scrollHeight;
+      console.log(`[${type.toUpperCase()}] ${message}`);
+    }
+
+    // ========================================================================
+    // SHOW NATIVE MESSAGE (from WebView)
+    // ========================================================================
+    function showNativeMessage(action, data) {
+      const container = document.getElementById('nativeMessages');
+      const msg = document.createElement('div');
+      msg.className = 'native-message';
+      msg.textContent = `WebView → Native: ${action}`;
+
+      if (data && Object.keys(data).length > 0) {
+        msg.textContent += ` (${JSON.stringify(data)})`;
+      }
+
+      container.appendChild(msg);
+
+      // Auto-remove after 5 seconds
+      setTimeout(() => {
+        msg.remove();
+      }, 5000);
+    }
+
+    // ========================================================================
+    // POLLING FOR PUSH NOTIFICATIONS
+    // ========================================================================
+    async function pollForPush() {
+      const serverUrl = document.getElementById('serverUrl').value;
+      const patientId = document.getElementById('patientId').value;
+
+      try {
+        // Simulate polling endpoint: /api/push/poll/{patientId}
+        const response = await fetch(`${serverUrl}/api/push/poll/${patientId}`);
+        const data = await response.json();
+
+        if (data.hasPush) {
+          log('📲 Received push notification!', 'success');
+          handleIncomingPush(data.push);
+        }
+      } catch (error) {
+        log(`Polling error: ${error.message}`, 'error');
+      }
+    }
+
+    // ========================================================================
+    // HANDLE INCOMING PUSH (like PushKit on iOS)
+    // ========================================================================
+    function handleIncomingPush(push) {
+      currentPush = push;
+
+      log(`Incoming call from ${push.doctorName} (ID: ${push.callId})`, 'info');
+
+      // Update UI (simulates CallKit incoming call screen)
+      document.getElementById('doctorName').textContent = push.doctorName;
+      document.getElementById('incomingCall').classList.add('show');
+      document.getElementById('status').textContent = 'Incoming Call 📞';
+      document.getElementById('status').className = 'status incoming';
+
+      // Stop polling while call is ringing
+      stopPolling();
+
+      // Play ringtone (in real app)
+      log('🔔 Playing ringtone...', 'info');
+    }
+
+    // ========================================================================
+    // REQUEST PERMISSIONS (iOS/Android)
+    // ========================================================================
+    async function requestPermissions() {
+      log('📷 Requesting camera/microphone permissions...', 'info');
+
+      try {
+        // In real iOS/Android, this happens via native APIs
+        // In browser, we use getUserMedia to trigger permission prompt
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: true,
+          audio: true
+        });
+
+        // Immediately stop tracks - we just needed the permission
+        stream.getTracks().forEach(track => track.stop());
+
+        permissionsGranted = true;
+        log('✅ Permissions granted', 'success');
+        return true;
+
+      } catch (error) {
+        log(`❌ Permission denied: ${error.message}`, 'error');
+        permissionsGranted = false;
+        return false;
+      }
+    }
+
+    // ========================================================================
+    // ACCEPT CALL
+    // ========================================================================
+    async function acceptCall() {
+      log('✅ User accepted call', 'success');
+
+      // Hide incoming call UI
+      document.getElementById('incomingCall').classList.remove('show');
+      document.getElementById('status').textContent = 'Preparing...';
+      document.getElementById('status').className = 'status waiting';
+
+      // CRITICAL: Request permissions BEFORE launching WebView
+      // This matches iOS/Android behavior where CallKit grants permissions
+      if (!permissionsGranted) {
+        const granted = await requestPermissions();
+
+        if (!granted) {
+          log('❌ Cannot proceed without permissions', 'error');
+          document.getElementById('status').textContent = 'Permission denied';
+
+          // Reset after error
+          setTimeout(() => {
+            resetAfterCall();
+          }, 2000);
+          return;
+        }
+      }
+
+      // Simulate iOS audio session configuration
+      log('🔊 Configuring audio session...', 'info');
+
+      // Launch WebView
+      document.getElementById('status').textContent = 'Launching call...';
+      launchWebView();
+    }
+
+    // ========================================================================
+    // DECLINE CALL
+    // ========================================================================
+    function declineCall() {
+      log('❌ User declined call', 'info');
+
+      // Hide incoming call UI
+      document.getElementById('incomingCall').classList.remove('show');
+      document.getElementById('status').textContent = 'Call Declined';
+      document.getElementById('status').className = 'status waiting';
+
+      // Notify server (in production)
+      const serverUrl = document.getElementById('serverUrl').value;
+      // fetch(`${serverUrl}/api/calls/${currentPush.callId}/decline`, { method: 'POST' });
+
+      // Resume polling after 2 seconds
+      setTimeout(() => {
+        resetAfterCall();
+      }, 2000);
+
+      currentPush = null;
+    }
+
+    // ========================================================================
+    // LAUNCH WEBVIEW
+    // ========================================================================
+    function launchWebView() {
+      if (!currentPush) {
+        log('Error: No push data available', 'error');
+        return;
+      }
+
+      const { callId, doctorId, doctorName } = currentPush;
+      const serverUrl = document.getElementById('serverUrl').value;
+      const patientId = document.getElementById('patientId').value;
+      const authToken = document.getElementById('authToken').value;
+
+      log(`Launching WebView for call ${callId}`, 'info');
+
+      // Build WebView URL with ALL required parameters
+      // CRITICAL: This matches exactly what iOS/Android native apps will pass
+      const webviewUrl = buildWebViewUrl({
+        callId,
+        doctorId,
+        patientId,
+        authToken,
+        serverUrl
+      });
+
+      log(`WebView URL: ${webviewUrl}`, 'info');
+
+      // In test environment: open in new window
+      // In iOS: WKWebView
+      // In Android: WebView
+      webviewWindow = window.open(webviewUrl, 'PatientWebView', 'width=800,height=600');
+
+      if (webviewWindow) {
+        log('✅ WebView launched successfully', 'success');
+
+        // Setup message listener for WebView communication
+        setupWebViewMessageListener();
+
+        // Monitor WebView state
+        startWebViewMonitoring();
+
+      } else {
+        log('❌ Failed to open WebView (popup blocked?)', 'error');
+        alert('Please allow popups for this site to launch the call interface');
+        resetAfterCall();
+      }
+    }
+
+    // ========================================================================
+    // BUILD WEBVIEW URL (matches iOS/Android parameter passing)
+    // ========================================================================
+    function buildWebViewUrl(params) {
+      const baseUrl = './webview.html';
+      const urlParams = new URLSearchParams();
+
+      // Required parameters
+      urlParams.set('callId', params.callId);
+      urlParams.set('doctorId', params.doctorId);
+      urlParams.set('patientId', params.patientId);
+
+      // Optional parameters
+      if (params.authToken) {
+        urlParams.set('authToken', params.authToken);
+      }
+
+      // WebSocket URL (auto-derived from server URL)
+      if (params.serverUrl) {
+        const wsUrl = params.serverUrl.replace('http://', 'ws://').replace('https://', 'wss://');
+        const wsPort = wsUrl.includes(':8080') ? wsUrl.replace(':8080', ':8081') : wsUrl + ':8081';
+        urlParams.set('wsUrl', wsPort);
+      }
+
+      return `${baseUrl}?${urlParams.toString()}`;
+    }
+
+    // ========================================================================
+    // SETUP WEBVIEW MESSAGE LISTENER (simulates native bridge)
+    // ========================================================================
+    function setupWebViewMessageListener() {
+      // In browser, we listen via window.postMessage
+      // In iOS: webkit.messageHandlers
+      // In Android: JavascriptInterface
+
+      window.addEventListener('message', (event) => {
+        // Only accept messages from our WebView
+        if (event.source !== webviewWindow) return;
+
+        const message = event.data;
+        handleWebViewMessage(message);
+      });
+
+      log('📡 WebView message listener ready', 'info');
+    }
+
+    // ========================================================================
+    // HANDLE WEBVIEW MESSAGES (simulates iOS/Android native handler)
+    // ========================================================================
+    function handleWebViewMessage(message) {
+      if (!message || !message.action) return;
+
+      const { action, data } = message;
+
+      log(`📥 WebView message: ${action}`, 'receive');
+      showNativeMessage(action, data);
+
+      switch (action) {
+        case 'webview_ready':
+          log('WebView initialized and ready', 'success');
+          document.getElementById('status').textContent = 'In Call';
+          break;
+
+        case 'media_ready':
+          log('WebView has media stream', 'success');
+          break;
+
+        case 'signaling_connected':
+          log('WebView connected to signaling server', 'success');
+          break;
+
+        case 'call_connected':
+          log('✅ Call connected successfully', 'success');
+          document.getElementById('status').textContent = 'Connected ✅';
+          document.getElementById('status').className = 'status incoming';
+          break;
+
+        case 'call_ended':
+        case 'user_ended_call':
+          log(`Call ended: ${data.reason || 'user action'}`, 'info');
+          endCallAndCleanup();
+          break;
+
+        case 'call_failed':
+          log(`❌ Call failed: ${data.reason}`, 'error');
+          endCallAndCleanup();
+          break;
+
+        case 'error':
+          log(`❌ WebView error: ${data.type} - ${data.message}`, 'error');
+          // Handle critical errors
+          if (data.type === 'media_access_denied' || data.type === 'initialization_failed') {
+            endCallAndCleanup();
+          }
+          break;
+
+        case 'webview_backgrounded':
+          log('WebView backgrounded', 'info');
+          break;
+
+        case 'webview_foregrounded':
+          log('WebView foregrounded', 'info');
+          break;
+
+        case 'cleanup_complete':
+          log('WebView cleanup complete', 'info');
+          break;
+
+        default:
+          log(`Unknown WebView action: ${action}`, 'info');
+      }
+    }
+
+    // ========================================================================
+    // MONITOR WEBVIEW (detect when closed)
+    // ========================================================================
+    function startWebViewMonitoring() {
+      if (webviewCheckInterval) {
+        clearInterval(webviewCheckInterval);
+      }
+
+      webviewCheckInterval = setInterval(() => {
+        if (webviewWindow && webviewWindow.closed) {
+          log('WebView window closed', 'info');
+          endCallAndCleanup();
+        }
+      }, 1000);
+    }
+
+    // ========================================================================
+    // END CALL AND CLEANUP
+    // ========================================================================
+    function endCallAndCleanup() {
+      // Stop monitoring
+      if (webviewCheckInterval) {
+        clearInterval(webviewCheckInterval);
+        webviewCheckInterval = null;
+      }
+
+      // Close WebView if still open
+      if (webviewWindow && !webviewWindow.closed) {
+        webviewWindow.close();
+      }
+      webviewWindow = null;
+
+      // Update UI
+      document.getElementById('status').textContent = 'Call Ended';
+      document.getElementById('status').className = 'status waiting';
+
+      log('Call ended, cleaning up...', 'info');
+
+      // Reset after 2 seconds
+      setTimeout(() => {
+        resetAfterCall();
+      }, 2000);
+
+      currentPush = null;
+    }
+
+    // ========================================================================
+    // RESET AFTER CALL
+    // ========================================================================
+    function resetAfterCall() {
+      currentPush = null;
+      webviewWindow = null;
+
+      document.getElementById('status').textContent = 'Waiting for incoming call...';
+      document.getElementById('status').className = 'status waiting';
+
+      // Clear native messages
+      document.getElementById('nativeMessages').innerHTML = '';
+
+      // Resume polling
+      startPolling();
+    }
+
+    // ========================================================================
+    // POLLING CONTROL
+    // ========================================================================
+    function startPolling() {
+      if (pollingInterval) return; // Already polling
+
+      const interval = parseInt(document.getElementById('pollInterval').value);
+      pollingInterval = setInterval(pollForPush, interval);
+      log(`Started polling every ${interval}ms`, 'info');
+    }
+
+    function stopPolling() {
+      if (pollingInterval) {
+        clearInterval(pollingInterval);
+        pollingInterval = null;
+        log('Stopped polling', 'info');
+      }
+    }
+
+    // ========================================================================
+    // INITIALIZATION
+    // ========================================================================
+    window.addEventListener('load', async () => {
+      // Set server URL to match current hostname
+      const serverUrl = `${window.location.protocol}//${window.location.hostname}:8080`;
+      document.getElementById('serverUrl').value = serverUrl;
+
+      log('Native layer initialized', 'success');
+      log(`Server: ${serverUrl}`, 'info');
+      log('This simulates iOS/Android native behavior', 'info');
+
+      // In real iOS/Android app, permissions would be requested on first launch
+      // For browser testing, we'll request on first call accept
+      log('Permissions will be requested when call is accepted', 'info');
+
+      startPolling();
+    });
+
+    // Cleanup on page unload
+    window.addEventListener('beforeunload', () => {
+      stopPolling();
+      if (webviewWindow && !webviewWindow.closed) {
+        webviewWindow.close();
+      }
+    });
+  </script>
+</body>
+</html>

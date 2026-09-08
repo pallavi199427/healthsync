@@ -1,0 +1,7 @@
+.glucose-empty {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 300px;
+  color: #9ca3af;
+}

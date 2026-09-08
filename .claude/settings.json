@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl -s -X POST http://localhost:8000/protocol/generate_complete -H 'Content-Type: application/json' -d '{:*)",
+      "Bash(python3 -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\('error:', d.get\\('detail'\\)\\) if 'detail' in d else print\\('SUCCESS, keys:', list\\(d.keys\\(\\)\\)\\)\")"
+    ]
+  }
+}

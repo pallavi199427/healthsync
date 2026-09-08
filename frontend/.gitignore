@@ -1,0 +1,10 @@
+node_modules
+dist
+.DS_Store
+*.log
+.env.local
+.env.*.local
+
+# SSL Certificates - never commit private keys
+certs/
+*.pem

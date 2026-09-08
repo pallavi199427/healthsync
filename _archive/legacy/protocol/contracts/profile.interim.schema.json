@@ -1,0 +1,153 @@
+{
+  "$id": "profile.interim.schema.json",
+  "type": "object",
+  "required": [
+    "phase",
+    "horizon_weeks",
+    "plan",
+    "baseline",
+    "projected"
+  ],
+  "properties": {
+    "phase": {
+      "type": "string"
+    },
+    "horizon_weeks": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "plan": {
+      "type": "object",
+      "required": [
+        "daily_deficit_kcal"
+      ],
+      "properties": {
+        "daily_deficit_kcal": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false
+    },
+    "baseline": {
+      "type": "object",
+      "required": [
+        "bodyfat_pct",
+        "weight_kg"
+      ],
+      "properties": {
+        "bodyfat_pct": {
+          "type": "number"
+        },
+        "weight_kg": {
+          "type": "number"
+        },
+        "hba1c_pct": {
+          "type": "number"
+        },
+        "ttb_min": {
+          "type": "number"
+        },
+        "fbg_mgdl": {
+          "type": "number"
+        },
+        "cv_pct": {
+          "type": "number"
+        },
+        "tir_pct": {
+          "type": "number"
+        },
+        "lc_z": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false
+    },
+    "projected": {
+      "type": "object",
+      "required": [
+        "fbg_mgdl",
+        "ttb_min",
+        "cv_pct",
+        "tir_pct",
+        "lc_z"
+      ],
+      "properties": {
+        "delta_fat_kg": {
+          "type": "number"
+        },
+        "delta_bodyfat_pct": {
+          "type": "number"
+        },
+        "fbg_mgdl": {
+          "type": "number"
+        },
+        "ttb_min": {
+          "type": "number"
+        },
+        "cv_pct": {
+          "type": "number"
+        },
+        "tir_pct": {
+          "type": "number"
+        },
+        "lc_z": {
+          "type": "number"
+        },
+        "hba1c_pct": {
+          "type": "number"
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "series_weekly": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "week",
+          "bodyfat_pct",
+          "ttb_min",
+          "fbg_mgdl"
+        ],
+        "properties": {
+          "week": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "bodyfat_pct": {
+            "type": "number"
+          },
+          "ttb_min": {
+            "type": "number"
+          },
+          "fbg_mgdl": {
+            "type": "number"
+          },
+          "cv_pct": {
+            "type": "number"
+          },
+          "tir_pct": {
+            "type": "number"
+          },
+          "hba1c_pct": {
+            "type": "number"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "sources": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false
+}

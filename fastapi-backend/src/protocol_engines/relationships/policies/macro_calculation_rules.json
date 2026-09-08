@@ -1,0 +1,80 @@
+{
+  "deficit_limits": {
+    "base": {
+      "min_deficit": -1650,
+      "max_deficit": -300,
+      "rationale": "Conservative range balancing effectiveness with safety"
+    },
+    "age_adjustments": [
+      {
+        "min_age": 65,
+        "min_deficit": -1200,
+        "max_deficit": -200,
+        "rationale": "Reduced limits for elderly due to muscle mass preservation needs"
+      },
+      {
+        "min_age": 55,
+        "min_deficit": -1400,
+        "max_deficit": -250,
+        "rationale": "Moderate reduction for middle-aged individuals"
+      }
+    ],
+    "low_weight_threshold": 60,
+    "low_weight_factor": 0.8,
+    "kidney_function_threshold": 45,
+    "kidney_adjustment_factor": 0.7,
+    "rationale": "Weight and kidney function adjustments ensure individualized safety"
+  },
+  "insulin_resistance_assessment": {
+    "hba1c_moderate_threshold": 6.5,
+    "hba1c_high_threshold": 7.5,
+    "tg_hdl_moderate_threshold": 2.0,
+    "tg_hdl_high_threshold": 3.5,
+    "rationale": "Evidence-based thresholds for insulin resistance classification"
+  },
+  "protein_targets": {
+    "intensive": 1.6,
+    "moderate": 1.2,
+    "maintenance": 1.0,
+    "units": "g_per_kg_body_weight",
+    "rationale": "Higher protein during weight loss preserves lean body mass"
+  },
+  "carb_targets": {
+    "low": 50,
+    "moderate": 50,
+    "high": 50,
+    "units": "grams_per_day",
+    "rationale": "Carb restriction based on insulin resistance severity for glucose control"
+  },
+  "activity_multipliers": {
+    "sedentary": 1.2,
+    "light": 1.375,
+    "moderate": 1.55,
+    "active": 1.725,
+    "very_active": 1.9,
+    "rationale": "Standard activity multipliers for TDEE calculation"
+  },
+  "fat_limits": {
+    "minimum_percent": 20,
+    "maximum_percent": 70,
+    "rationale": "Minimum ensures essential fatty acid requirements, maximum prevents ketosis issues"
+  },
+  "recommended_targets": {
+    "weight_loss_percent": 10,
+    "rationale": "Target 10% weight loss for significant metabolic improvement"
+  },
+  "safety_minimums": {
+    "daily_calories_minimum": 800,
+    "protein_minimum_g_per_kg": 0.8,
+    "fat_minimum_g_per_day": 30,
+    "rationale": "Absolute minimums to prevent malnutrition and metabolic damage"
+  },
+  "clinical_notes": {
+    "deficit_calculation": "Deficits are negative values representing calorie reduction from TDEE",
+    "protein_priority": "Protein targets are set first to preserve lean body mass during weight loss",
+    "carb_restriction": "Carbohydrate restriction is primary tool for glucose control in diabetes",
+    "fat_flexibility": "Fat intake fills remaining calories after protein and carb requirements are met",
+    "individual_variation": "These are population-based guidelines; individual responses may vary",
+    "medical_supervision": "Aggressive deficits require medical supervision and monitoring"
+  }
+}

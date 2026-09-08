@@ -1,0 +1,282 @@
+{
+  "patient": {
+    "age": 52,
+    "name": "Priya Sharma",
+    "phaseGoal": "Intensive phase focused on rapid fat loss from liver and pancreas",
+    "currentWeek": 1,
+    "currentPhase": "Phase 1: Visceral Fat Clearance",
+    "weeklyTarget": "Liver/Visceral Clearance (≈12–14 weeks): Primary goal: reduce liver/visceral fat to normalize hepatic insulin sensitivity and suppress excess hepatic glucose output",
+    "progressPercentage": 25
+  },
+  "mealPlan": {
+    "dailySchedule": [
+      {
+        "status": "completed",
+        "mealType": "breakfast",
+        "timeWindow": "7:00 AM - 9:00 AM",
+        "exampleMeals": [
+          {
+            "name": "Custom Breakfast (South Indian Vegetarian)",
+            "emoji": "🍽️",
+            "description": "Balanced breakfast meeting your macro targets with south indian vegetarian preferences",
+            "culturalName": "South Indian Vegetarian",
+            "nutritionalContent": {
+              "fat": 17.0,
+              "carbs": 17.5,
+              "protein": 43.7,
+              "calories": 398
+            }
+          }
+        ],
+        "nutritionalTargets": {
+          "fat": "12.0-22.0g",
+          "carbs": "12.5-22.5g",
+          "protein": "38.7-48.7g",
+          "calories": "348-448"
+        }
+      },
+      {
+        "status": "current",
+        "mealType": "lunch",
+        "timeWindow": "2:00 PM - 3:00 PM",
+        "exampleMeals": [
+          {
+            "name": "Custom Lunch (South Indian Vegetarian)",
+            "emoji": "🍽️",
+            "description": "Balanced lunch meeting your macro targets with south indian vegetarian preferences",
+            "culturalName": "South Indian Vegetarian",
+            "nutritionalContent": {
+              "fat": 19.4,
+              "carbs": 20.0,
+              "protein": 49.9,
+              "calories": 454
+            }
+          }
+        ],
+        "nutritionalTargets": {
+          "fat": "14.399999999999999-24.4g",
+          "carbs": "15.0-25.0g",
+          "protein": "44.9-54.9g",
+          "calories": "404-504"
+        }
+      },
+      {
+        "status": "upcoming",
+        "mealType": "dinner",
+        "timeWindow": "7:00 PM - 9:00 PM",
+        "exampleMeals": [
+          {
+            "name": "Custom Dinner (South Indian Vegetarian)",
+            "emoji": "🍽️",
+            "description": "Balanced dinner meeting your macro targets with south indian vegetarian preferences",
+            "culturalName": "South Indian Vegetarian",
+            "nutritionalContent": {
+              "fat": 12.1,
+              "carbs": 12.5,
+              "protein": 31.2,
+              "calories": 284
+            }
+          }
+        ],
+        "nutritionalTargets": {
+          "fat": "7.1-17.1g",
+          "carbs": "7.5-17.5g",
+          "protein": "26.2-36.2g",
+          "calories": "234-334"
+        }
+      }
+    ]
+  },
+  "activityPlan": {
+    "dailySchedule": [
+      {
+        "status": "completed",
+        "targets": {
+          "duration": "15-20 minutes",
+          "intensity": "Light",
+          "caloriesBurn": "100-150"
+        },
+        "timeSlot": "morning",
+        "timeWindow": "7:00 AM - 9:00 AM",
+        "exampleRoutines": [
+          {
+            "name": "Morning Mobility Flow",
+            "emoji": "🧘",
+            "details": {
+              "calories": 120,
+              "duration": "15 minutes"
+            },
+            "description": "Gentle stretching and joint mobility"
+          },
+          {
+            "name": "Sunrise Yoga",
+            "emoji": "🌅",
+            "details": {
+              "calories": 140,
+              "duration": "20 minutes"
+            },
+            "description": "Basic yoga poses and breathing exercises"
+          }
+        ]
+      },
+      {
+        "status": "current",
+        "targets": {
+          "duration": "30-45 minutes",
+          "intensity": "Moderate",
+          "caloriesBurn": "200-300"
+        },
+        "timeSlot": "midday",
+        "timeWindow": "12:00 PM - 3:00 PM",
+        "exampleRoutines": [
+          {
+            "name": "Full Body Strength Circuit",
+            "emoji": "💪",
+            "details": {
+              "calories": 250,
+              "duration": "40 minutes"
+            },
+            "description": "Bodyweight exercises in circuit format"
+          },
+          {
+            "name": "Brisk Walking Intervals",
+            "emoji": "🚶",
+            "details": {
+              "calories": 200,
+              "duration": "30 minutes"
+            },
+            "description": "Mixed pace walking routine"
+          },
+          {
+            "name": "Swimming Laps",
+            "emoji": "🏊",
+            "details": {
+              "calories": 280,
+              "duration": "35 minutes"
+            },
+            "description": "Moderate pace swimming for endurance"
+          }
+        ]
+      }
+    ]
+  },
+  "safetyProtocol": {
+    "protocolLimits": {
+      "minProtein": "62g/day",
+      "minCalories": "1022/day",
+      "maxFastingPeriod": "16 hours"
+    },
+    "cautionSymptoms": [
+      "Severe headaches",
+      "Persistent nausea",
+      "Unusual fatigue or weakness",
+      "Dizziness when standing"
+    ],
+    "emergencyContact": "+91-XXX-XXXX",
+    "contraindications": [
+      "History of gallstones or pancreatitis",
+      "Severe cardiovascular disease"
+    ],
+    "emergencySymptoms": [
+      "Severe abdominal pain lasting >2 hours",
+      "Jaundice (yellow skin or eyes)",
+      "Pain radiating to back or shoulder",
+      "Persistent vomiting"
+    ]
+  },
+  "medicationSchedule": {
+    "dailySchedule": [
+      {
+        "status": "upcoming",
+        "timeSlot": "morning_fasting",
+        "timeDisplay": "07:00",
+        "medications": [
+          {
+            "name": "R Ala",
+            "dose": "300mg",
+            "type": "supplement",
+            "emoji": "💊",
+            "reason": "Antioxidant, insulin sensitivity, relieves neuropathy",
+            "instructions": "Take on empty stomach, 45 min before breakfast"
+          }
+        ]
+      },
+      {
+        "status": "upcoming",
+        "timeSlot": "with_breakfast",
+        "timeDisplay": "07:45",
+        "medications": [
+          {
+            "name": "Omega3",
+            "dose": "1800mg_epa_dha",
+            "type": "supplement",
+            "emoji": "🐟",
+            "reason": "Anti-inflammatory, reduces triglycerides, improves cardiovascular health",
+            "instructions": "Take after breakfast"
+          },
+          {
+            "name": "Vitamin D3 K2",
+            "dose": "2000_iu_d3_plus_50mcg_k2",
+            "type": "supplement",
+            "emoji": "☀",
+            "reason": "Supports vascular health, reduces calcification, improves insulin sensitivity",
+            "instructions": "Take with breakfast"
+          }
+        ]
+      },
+      {
+        "status": "upcoming",
+        "timeSlot": "bedtime",
+        "timeDisplay": "21:15",
+        "medications": [
+          {
+            "name": "Magnesium Glycinate",
+            "dose": "300mg",
+            "type": "supplement",
+            "emoji": "🌙",
+            "reason": "Relaxes vascular smooth muscle, improves endothelial function, insulin cofactor",
+            "instructions": "Take before bedtime"
+          }
+        ]
+      }
+    ]
+  },
+  "protocolOverview": {
+    "currentStage": {
+      "name": "Phase 1: Visceral Fat Clearance",
+      "duration": "14 weeks",
+      "description": "Intensive phase focused on rapid fat loss from liver and pancreas",
+      "expectedOutcome": "Restore pancreatic function and improve insulin sensitivity"
+    },
+    "upcomingStages": [
+      {
+        "name": "Stage 2: Pancreatic Reset & Transition",
+        "description": "Gradual calorie increase while pancreas heals and adapts"
+      },
+      {
+        "name": "Stage 3: Long-Term Maintenance",
+        "description": "Sustainable lifestyle to ensure lifelong remission"
+      }
+    ],
+    "primaryObjective": "Achieve Type 2 Diabetes remission by significantly reducing liver and visceral fat, restoring natural blood sugar management",
+    "remissionDefinition": "HbA1c below 6.5% for at least 3 months after stopping all glucose-lowering medications"
+  },
+  "macroTargets": {
+    "total_calories": 1136,
+    "protein_g": 124.8,
+    "carb_g": 50,
+    "fat_g": 48.5,
+    "protein_pct": 44.0,
+    "carb_pct": 17.6,
+    "fat_pct": 38.4,
+    "tdee": 1886,
+    "deficit_kcal": -750,
+    "insulin_resistance_level": "high",
+    "program_intensity": "intensive",
+    "validation": {
+      "deficit_safe": true,
+      "min_fat_applied": false,
+      "total_check": 1136
+    }
+  }
+}

@@ -1,0 +1,61 @@
+.drill-down-chart {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.chart-svg {
+  display: block;
+  background: linear-gradient(to bottom, var(--r365-bg-surface), var(--r365-bg-subtle));
+  border-radius: 8px;
+}
+
+.drill-down-chart .bar {
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.drill-down-chart .bar:hover {
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.15));
+}
+
+.drill-down-chart .bar-segment {
+  transition: all 0.2s ease;
+}
+
+.drill-down-chart .bar-group:hover .bar-segment {
+  filter: brightness(1.1);
+}
+
+.grid line {
+  stroke-dasharray: 3, 3;
+  stroke-opacity: 0.4;
+}
+
+.grid path {
+  stroke-width: 0;
+}
+
+/* Chart axes styling */
+.drill-down-chart .domain {
+  stroke: var(--r365-fg-4);
+  stroke-width: 1.5;
+}
+
+.drill-down-chart .tick line {
+  stroke: var(--r365-border);
+}
+
+.drill-down-chart .tick text {
+  font-size: 11px;
+  font-weight: 500;
+  fill: var(--r365-fg-3);
+}
+
+/* Legend styling */
+.drill-down-chart .legend {
+  pointer-events: none;
+}
+
+.drill-down-chart .legend text {
+  user-select: none;
+}

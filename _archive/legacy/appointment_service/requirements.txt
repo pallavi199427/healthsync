@@ -1,0 +1,12 @@
+fastapi==0.111.0
+uvicorn[standard]==0.30.0
+google-api-python-client==2.131.0
+google-auth==2.30.0
+pydantic==2.7.1
+pydantic-settings==2.3.0
+python-dateutil==2.9.0
+tenacity==8.3.0
+redis==5.0.4
+python-json-logger==2.0.7
+psycopg[binary,pool]==3.1.19
+python-dotenv==1.0.1

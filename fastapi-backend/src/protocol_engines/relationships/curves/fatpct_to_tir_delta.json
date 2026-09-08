@@ -1,0 +1,14 @@
+[
+  {
+    "delta_bodyfat_pct": -2,
+    "delta_tir_pct": 3
+  },
+  {
+    "delta_bodyfat_pct": -5,
+    "delta_tir_pct": 8
+  },
+  {
+    "delta_bodyfat_pct": -10,
+    "delta_tir_pct": 16
+  }
+]
