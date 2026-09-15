@@ -12,10 +12,6 @@ from food_worker.api_client import get_openai_client, get_openai_model_name
 
 logger = logging.getLogger(__name__)
 
-# Get API clients from centralized configuration
-openai_client = get_openai_client()
-OPENAI_MODEL_NAME = get_openai_model_name()
-
 
 def analyze_meal_photo_openai(image_path: str) -> dict:
     """
@@ -36,6 +32,11 @@ def analyze_meal_photo_openai(image_path: str) -> dict:
         # Encode image to base64
         with open(image_path, "rb") as image_file:
             base64_image = base64.b64encode(image_file.read()).decode("utf-8")
+
+        # Resolved lazily (not at module import time) so importing this module
+        # doesn't hard-fail when OPENAI_API_KEY isn't configured.
+        openai_client = get_openai_client()
+        OPENAI_MODEL_NAME = get_openai_model_name()
 
         logger.info(f"🔄 Analyzing with OpenAI {OPENAI_MODEL_NAME} API...")
 

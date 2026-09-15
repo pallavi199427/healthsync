@@ -6,9 +6,6 @@ from food_worker.api_client import get_openai_client, get_openai_model_name
 
 logger = logging.getLogger(__name__)
 
-# Get OpenAI client from centralized configuration
-client = get_openai_client()
-
 
 def is_food_image(image_bytes: bytes) -> bool:
     """
@@ -26,6 +23,10 @@ def is_food_image(image_bytes: bytes) -> bool:
 
     # Encode image to base64
     image_b64 = base64.b64encode(image_bytes).decode("utf-8")
+
+    # Resolved lazily (not at module import time) so importing this module
+    # doesn't hard-fail when OPENAI_API_KEY isn't configured.
+    client = get_openai_client()
 
     # Call OpenAI to classify food with robust prompt
     response = client.chat.completions.create(
