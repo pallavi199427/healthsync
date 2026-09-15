@@ -20,6 +20,9 @@ jobs:
     env:
       DB_USER: ci_placeholder
       DB_PASSWORD: ci_placeholder
+      DATABASE_URL: postgresql://ci_placeholder:ci_placeholder@localhost:5432/ci_placeholder
+      JWT_SECRET: ci_placeholder_jwt_secret_not_used_in_production
+      APP_ENCRYPTION_KEY: sYKc25oixtwTlWFG93FmGtDlNi-yanI4UsfD4Yp09ZM=
     steps:
       - uses: actions/checkout@v4
         with:

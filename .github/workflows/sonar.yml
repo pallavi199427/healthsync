@@ -12,6 +12,9 @@ jobs:
     env:
       DB_USER: ci_placeholder
       DB_PASSWORD: ci_placeholder
+      DATABASE_URL: postgresql://ci_placeholder:ci_placeholder@localhost:5432/ci_placeholder
+      JWT_SECRET: ci_placeholder_jwt_secret_not_used_in_production
+      APP_ENCRYPTION_KEY: sYKc25oixtwTlWFG93FmGtDlNi-yanI4UsfD4Yp09ZM=
     steps:
       - uses: actions/checkout@v4
         with:
@@ -29,7 +32,11 @@ jobs:
         run: |
           pip install -r requirements.txt
           pip install pytest pytest-asyncio pytest-cov httpx
-          pytest tests/ -q --ignore=tests/test_smoke.py --ignore=tests/test_user_132.py --cov=src --cov-report=xml || true
+          pytest tests/ -q --ignore=tests/test_smoke.py --ignore=tests/test_user_132.py --cov=src --cov-report=xml
+        # 19 pre-existing test failures are expected here (unrelated pydantic/schema
+        # bugs, tracked separately) — this step isn't meant to gate the scan, just
+        # produce coverage.xml, so a nonzero pytest exit shouldn't stop the workflow.
+        continue-on-error: true
 
       - name: SonarQube Scan
         uses: SonarSource/sonarqube-scan-action@v7
