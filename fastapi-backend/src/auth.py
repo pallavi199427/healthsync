@@ -36,8 +36,8 @@ def create_token(staff_id: int, role: str) -> str:
 def decode_token(token: str) -> dict:
     try:
         return jwt.decode(token, _SECRET, algorithms=[_ALGORITHM])
-    except JWTError:
-        raise AuthenticationError("invalid_or_expired_token")
+    except JWTError as e:
+        raise AuthenticationError("invalid_or_expired_token") from e
 
 
 def create_email_verification_token(staff_id: int, email: str) -> str:
@@ -60,8 +60,8 @@ def create_email_verification_token(staff_id: int, email: str) -> str:
 def decode_email_verification_token(token: str) -> dict:
     try:
         payload = jwt.decode(token, _SECRET, algorithms=[_ALGORITHM])
-    except JWTError:
-        raise AuthenticationError("invalid_or_expired_verification_token")
+    except JWTError as e:
+        raise AuthenticationError("invalid_or_expired_verification_token") from e
     if payload.get("purpose") != _EMAIL_VERIFICATION_PURPOSE:
         raise AuthenticationError("invalid_or_expired_verification_token")
     return payload

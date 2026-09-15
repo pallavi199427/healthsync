@@ -1,7 +1,7 @@
 """Time-series readings repository - handles retrieval of sensor readings."""
 from __future__ import annotations
 
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, Optional
 from .base import BaseRepository
 
 

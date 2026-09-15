@@ -3,7 +3,6 @@ from __future__ import annotations
 from datetime import datetime
 
 import psycopg.rows
-from psycopg import AsyncConnection
 
 from .base import BaseRepository
 

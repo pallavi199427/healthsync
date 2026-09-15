@@ -46,9 +46,9 @@ logger = logging.getLogger(__name__)
 async def list_plans(repo: PaymentRepository = Depends(get_payment_repo)):
     try:
         return await repo.list_plans()
-    except Exception:
+    except Exception as e:
         logger.exception("Failed to list plans")
-        raise InternalServerError("Failed to fetch plans")
+        raise InternalServerError("Failed to fetch plans") from e
 
 
 @router.post("/user-plans")
@@ -60,9 +60,9 @@ async def create_user_plan(
     user_id = _require_patient(actor)
     try:
         return await repo.create_user_plan(int(user_id), body.plan_id)
-    except Exception:
+    except Exception as e:
         logger.exception("Failed to create user plan user=%s plan=%s", user_id, body.plan_id)
-        raise InternalServerError("Failed to create user plan")
+        raise InternalServerError("Failed to create user plan") from e
 
 
 # =============================================================================
@@ -107,8 +107,8 @@ async def razorpay_webhook(
 
     try:
         payload = json.loads(body_bytes)
-    except json.JSONDecodeError:
-        raise ValidationError("invalid_webhook_payload")
+    except json.JSONDecodeError as e:
+        raise ValidationError("invalid_webhook_payload") from e
 
     event = payload.get("event", "")
 
@@ -159,10 +159,10 @@ async def razorpay_webhook(
 
     except (KeyError, TypeError) as e:
         logger.exception("Webhook payload missing expected field: %s", e)
-        raise ValidationError("malformed_webhook_payload")
-    except Exception:
+        raise ValidationError("malformed_webhook_payload") from e
+    except Exception as e:
         logger.exception("Webhook processing failed for event=%s", event)
-        raise InternalServerError("Webhook processing failed")
+        raise InternalServerError("Webhook processing failed") from e
 
     return {"ok": True}
 
@@ -193,9 +193,9 @@ async def update_kit_order(
         return result
     except NotFoundError:
         raise
-    except Exception:
+    except Exception as e:
         logger.exception("Failed to update kit order kit_order_id=%s", kit_order_id)
-        raise InternalServerError("Failed to update kit order")
+        raise InternalServerError("Failed to update kit order") from e
 
 
 # =============================================================================
@@ -217,9 +217,9 @@ async def place_blood_test(
             test_panel=body.test_panel, test_sequence=body.test_sequence,
             scheduled_at=body.scheduled_at, collection_address=body.collection_address,
         )
-    except Exception:
+    except Exception as e:
         logger.exception("Failed to place blood test user=%s", user_id)
-        raise InternalServerError("Failed to place blood test order")
+        raise InternalServerError("Failed to place blood test order") from e
 
 
 @router.patch("/blood-tests/{blood_test_id}")
@@ -244,9 +244,9 @@ async def update_blood_test(
         return result
     except NotFoundError:
         raise
-    except Exception:
+    except Exception as e:
         logger.exception("Failed to update blood test blood_test_id=%s", blood_test_id)
-        raise InternalServerError("Failed to update blood test")
+        raise InternalServerError("Failed to update blood test") from e
 
 
 # =============================================================================
@@ -272,6 +272,6 @@ async def attach_lab_report(
         )
     except NotFoundError:
         raise
-    except Exception:
+    except Exception as e:
         logger.exception("Failed to attach lab report user=%s blood_test_id=%s", user_id, body.blood_test_id)
-        raise InternalServerError("Failed to attach lab report")
+        raise InternalServerError("Failed to attach lab report") from e

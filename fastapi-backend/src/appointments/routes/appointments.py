@@ -40,8 +40,8 @@ async def get_free_slots(
         from datetime import datetime
         try:
             query_date = datetime.strptime(date, "%Y-%m-%d").date()
-        except ValueError:
-            raise ValidationError("date must be in YYYY-MM-DD format.")
+        except ValueError as e:
+            raise ValidationError("date must be in YYYY-MM-DD format.") from e
 
     calendar_id = await get_calendar_id(doctor_id, conn)
     free_slots = slot_service.get_free_slots(
@@ -104,8 +104,8 @@ async def list_appointments(
         from datetime import datetime
         try:
             datetime.strptime(date, "%Y-%m-%d")
-        except ValueError:
-            raise ValidationError("date must be in YYYY-MM-DD format.")
+        except ValueError as e:
+            raise ValidationError("date must be in YYYY-MM-DD format.") from e
 
     calendar_id = await get_calendar_id(doctor_id, conn)
     appointments, from_cache = await appointment_service.list_appointments(

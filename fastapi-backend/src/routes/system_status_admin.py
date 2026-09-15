@@ -7,8 +7,6 @@ from ..repositories.cron_run_history_repo import CronRunHistoryRepository
 from ..services.health_check_service import (
     check_cron_job,
     check_food_worker_config,
-    check_pool_stats,
-    check_scheduler,
     check_turn_config,
     deep_health_report,
     overall_status,
@@ -25,8 +23,6 @@ async def get_system_status(
 ):
     report = await deep_health_report()
     checks = report["checks"]
-    checks["connection_pool"] = check_pool_stats(request.app.state.pool)
-    checks["scheduler"] = check_scheduler(getattr(request.app.state, "scheduler", None))
     checks["food_worker"] = check_food_worker_config()
     checks["turn_server"] = check_turn_config()
 
@@ -39,6 +35,6 @@ async def get_system_status(
 
     report["status"] = overall_status(
         checks,
-        required=("database", "redis", "jwt_secret", "connection_pool", "scheduler"),
+        required=("database", "redis", "jwt_secret"),
     )
     return report

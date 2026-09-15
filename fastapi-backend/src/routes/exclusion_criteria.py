@@ -54,7 +54,7 @@ async def get_exclusion_criteria(
         raise ExternalAPIError(
             "Failed to fetch exclusion criteria",
             details={"reason": str(error)},
-        )
+        ) from error
 
 
 @router.get("/user/{user_id}", response_model=UserExclusionsListResponse)
@@ -84,7 +84,7 @@ async def get_user_exclusions(
         raise ExternalAPIError(
             "Failed to fetch user exclusions",
             details={"user_id": user_id, "reason": str(error)},
-        )
+        ) from error
 
 
 @router.post("/user/{user_id}/add-exclusion")
@@ -131,7 +131,7 @@ async def add_user_exclusion(
         raise ExternalAPIError(
             "Failed to add exclusion criteria",
             details={"user_id": user_id, "reason": str(error)},
-        )
+        ) from error
 
 
 @router.post("/user-exclusion/{exclusion_status_id}/review")
@@ -181,7 +181,7 @@ async def review_exclusion(
         raise ExternalAPIError(
             "Failed to review exclusion criteria",
             details={"exclusion_status_id": exclusion_status_id, "reason": str(error)},
-        )
+        ) from error
 
 
 @router.get("/user/{user_id}/summary", response_model=UserEligibilitySummaryResponse)
@@ -204,7 +204,7 @@ async def get_eligibility_summary(
         raise ExternalAPIError(
             "Failed to fetch eligibility summary",
             details={"user_id": user_id, "reason": str(error)},
-        )
+        ) from error
 
 
 @router.post("/user/{user_id}/set-decision")
@@ -250,7 +250,7 @@ async def set_eligibility_decision(
         raise ExternalAPIError(
             "Failed to set eligibility decision",
             details={"user_id": user_id, "reason": str(error)},
-        )
+        ) from error
 
 
 @router.get("/user/{user_id}/check", response_model=EligibilityCheckResponse)
@@ -286,4 +286,4 @@ async def check_eligibility(
         raise ExternalAPIError(
             "Failed to check eligibility",
             details={"user_id": user_id, "reason": str(error)},
-        )
+        ) from error

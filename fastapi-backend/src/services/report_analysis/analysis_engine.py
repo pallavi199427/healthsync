@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import logging
 from datetime import datetime
-from typing import Any, Optional
+from typing import Optional
 
 from .config import CONFIG
 
@@ -266,7 +266,6 @@ def find_best_match(results: dict) -> tuple[str, float]:
 
 def evaluate_conditions(report_values: dict, config: dict, patient_info: Optional[dict] = None) -> dict:
     """Evaluate conditions based on indicators."""
-    gender = (patient_info.get("gender", "") or "").lower() if patient_info else None
     result = {}
 
     norm_report = {
@@ -544,7 +543,7 @@ def process_report(
                 questions = CONFIG["complication_questionnaires"][comp_name]["questions"]
                 responses = questionnaire_responses.get(comp_name, [])
                 q_responses = []
-                for question, response in zip(questions, responses):
+                for question, response in zip(questions, responses, strict=False):
                     if response:
                         q_responses.append({"question": question, "answer": "Yes"})
                 enhanced_complications[comp_name] = {

@@ -3,28 +3,24 @@ External API Helper
 Makes HTTP requests to the FastAPI backend for patient data
 """
 
-import json
 import httpx
 import logging
-import sys
 from typing import Dict, List, Optional
 from .macro_calculator import calculate_tdee, calculate_bmr
-
-logger = logging.getLogger(__name__)
-
-from .utils.body_fat_calculator import get_body_fat_with_fallback, validate_body_measurements
-
-# ===========================================
-# API CONFIGURATION
-# ===========================================
-
+from .utils.body_fat_calculator import get_body_fat_with_fallback
 from .protocol_config import (
     API_PORT_8000_BASE,
     USE_REAL_APIS,
     REQUEST_TIMEOUT,
-    api_path,
 )
+from ..constants import api_path
 from ..settings import settings
+
+logger = logging.getLogger(__name__)
+
+# ===========================================
+# API CONFIGURATION
+# ===========================================
 
 API_BASE_URL = settings.external_api_url
 API_KEY = settings.EXTERNAL_API_KEY
@@ -37,7 +33,7 @@ async def fetch_from_api_patients():
     """Fetch patient list from FastAPI backend (port 8000)"""
     url = f"{API_PORT_8000_BASE}/api/patients"
     logger.info(f"Calling port 8000: {url}")
-    async with httpx.AsyncClient(verify=False, timeout=REQUEST_TIMEOUT) as client:
+    async with httpx.AsyncClient(timeout=REQUEST_TIMEOUT) as client:
         response = await client.get(url)
         response.raise_for_status()
         return response.json()
@@ -47,7 +43,7 @@ async def fetch_from_api_report(patient_id: str):
     """Fetch patient report from FastAPI backend (port 8000)"""
     url = f"{API_PORT_8000_BASE}/api/report/{patient_id}"
     logger.info(f"Calling port 8000: {url}")
-    async with httpx.AsyncClient(verify=False, timeout=REQUEST_TIMEOUT) as client:
+    async with httpx.AsyncClient(timeout=REQUEST_TIMEOUT) as client:
         response = await client.get(url)
         response.raise_for_status()
         return response.json()
@@ -58,7 +54,7 @@ async def fetch_from_port_8000_body_metrics(user_id: str):
     url = f"{API_PORT_8000_BASE}{api_path(f'body-metrics/{user_id}')}"
     logger.info(f"Calling port 8000: {url}")
     try:
-        async with httpx.AsyncClient(verify=False, timeout=REQUEST_TIMEOUT) as client:
+        async with httpx.AsyncClient(timeout=REQUEST_TIMEOUT) as client:
             response = await client.get(url)
             response.raise_for_status()
             return response.json()
@@ -72,7 +68,7 @@ async def fetch_from_port_8000_questionnaire(user_id: str):
     url = f"{API_PORT_8000_BASE}{api_path(f'questionnaire/{user_id}')}"
     logger.info(f"Calling port 8000: {url}")
     try:
-        async with httpx.AsyncClient(verify=False, timeout=REQUEST_TIMEOUT) as client:
+        async with httpx.AsyncClient(timeout=REQUEST_TIMEOUT) as client:
             response = await client.get(url)
             response.raise_for_status()
             return response.json()
@@ -116,7 +112,7 @@ async def fetch_patient_list() -> List[Dict]:
             if API_KEY:
                 headers["Authorization"] = f"Bearer {API_KEY}"
 
-            async with httpx.AsyncClient(verify=False, timeout=REQUEST_TIMEOUT) as client:
+            async with httpx.AsyncClient(timeout=REQUEST_TIMEOUT) as client:
                 response = await client.get(
                     f"{API_BASE_URL}/api/patients",
                     headers=headers
@@ -210,7 +206,7 @@ async def fetch_patient_reports(patient_id: str) -> Optional[Dict]:
 
             # SUPPLEMENTAL SOURCE: Body metrics & questionnaire (currently returns empty)
             body_metrics = await fetch_from_port_8000_body_metrics(patient_id)
-            questionnaire = await fetch_from_port_8000_questionnaire(patient_id)
+            await fetch_from_port_8000_questionnaire(patient_id)
 
             # Body measurements - get latest if available, otherwise leave empty
             body_measurements = {
@@ -279,7 +275,7 @@ async def fetch_patient_reports(patient_id: str) -> Optional[Dict]:
             if API_KEY:
                 headers["Authorization"] = f"Bearer {API_KEY}"
 
-            async with httpx.AsyncClient(verify=False, timeout=REQUEST_TIMEOUT) as client:
+            async with httpx.AsyncClient(timeout=REQUEST_TIMEOUT) as client:
                 response = await client.get(
                     f"{API_BASE_URL}/api/patient/{patient_id}/reports",
                     headers=headers
@@ -322,7 +318,7 @@ async def check_existing_protocol(patient_id: str) -> Dict:
         if API_KEY:
             headers["Authorization"] = f"Bearer {API_KEY}"
 
-        async with httpx.AsyncClient(verify=False, timeout=REQUEST_TIMEOUT) as client:
+        async with httpx.AsyncClient(timeout=REQUEST_TIMEOUT) as client:
             response = await client.get(
                 f"{API_BASE_URL}/api/patient/{patient_id}/protocol",
                 headers=headers
@@ -375,7 +371,7 @@ async def post_protocol_to_external_api(patient_id: str, protocol_data: Dict) ->
         if API_KEY:
             headers["Authorization"] = f"Bearer {API_KEY}"
 
-        async with httpx.AsyncClient(verify=False, timeout=REQUEST_TIMEOUT) as client:
+        async with httpx.AsyncClient(timeout=REQUEST_TIMEOUT) as client:
             response = await client.post(
                 f"{API_BASE_URL}/api/patient/{patient_id}/protocol",
                 json={"protocol": protocol_data},
@@ -420,7 +416,7 @@ async def post_weekly_targets_to_external_api(patient_id: str, weekly_targets: D
         if API_KEY:
             headers["Authorization"] = f"Bearer {API_KEY}"
 
-        async with httpx.AsyncClient(verify=False, timeout=REQUEST_TIMEOUT) as client:
+        async with httpx.AsyncClient(timeout=REQUEST_TIMEOUT) as client:
             response = await client.post(
                 f"{API_BASE_URL}/api/patient/{patient_id}/weekly-targets",
                 json={"weekly_targets": weekly_targets},

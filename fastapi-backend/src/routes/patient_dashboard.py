@@ -142,10 +142,10 @@ async def create_note(
     audit_repo: AuditLogRepository = Depends(get_audit_log_repo),
 ):
     """Create a new patient note."""
-    await require_patient_access(body.userId, actor, dashboard_repo)
+    await require_patient_access(body.user_id, actor, dashboard_repo)
     result = await service.create_note(body, format_actor(actor))
     await audit_repo.record(
-        actor=format_actor(actor), action="note.created", resource_type="user", resource_id=body.userId,
+        actor=format_actor(actor), action="note.created", resource_type="user", resource_id=body.user_id,
         metadata={"note_id": result.get("note", {}).get("id")},
     )
     return result

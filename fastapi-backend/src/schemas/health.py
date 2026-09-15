@@ -49,7 +49,7 @@ class UploadSample(BaseModel):
       Unix seconds (UTC). If end is omitted, start is used.
     value/unit:
       Numeric value + optional info unit (no conversion on ingest).
-    source/deviceId/sensorSerial:
+    source/device_id/sensorSerial:
       Free-form provenance for debugging/joins (not required).
     """
     model_config = ConfigDict(extra="forbid")
@@ -60,7 +60,7 @@ class UploadSample(BaseModel):
     value: Optional[float] = None
     unit: Optional[str] = Field(None, max_length=32)
     source: Optional[str] = Field(None, max_length=200)
-    deviceId: Optional[str] = Field(None, max_length=200)
+    device_id: Optional[str] = Field(None, max_length=200)
     sensorSerial: Optional[str] = Field(None, max_length=200)
 
     @root_validator(pre=True)

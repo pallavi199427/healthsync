@@ -7,8 +7,6 @@ reducing database load and computation time for frequently accessed data.
 import hashlib
 import json
 import logging
-from typing import Any, Callable, Optional
-from functools import wraps
 from cachetools import TTLCache
 from datetime import datetime
 

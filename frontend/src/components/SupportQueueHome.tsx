@@ -47,7 +47,7 @@ function SupportQueueHome({ patients, onPatientSelect }: SupportQueueHomeProps) 
   }, []);
 
   function handleRowClick(item: SupportQueueItem) {
-    const patient = patients.find(p => p.id === String(item.user_id));
+    const patient = patients.find(p => p.id === String(item.userId));
     if (patient) onPatientSelect(patient, 'support');
   }
 
@@ -56,10 +56,10 @@ function SupportQueueHome({ patients, onPatientSelect }: SupportQueueHomeProps) 
   if (!queue) return null;
 
   const tiles: { key: SupportQueueCategory; count: number }[] = [
-    { key: 'unpaid_plan', count: queue.counts.unpaid_plans },
-    { key: 'kit_pending', count: queue.counts.kits_pending },
-    { key: 'lab_pending', count: queue.counts.labs_pending },
-    { key: 'payment_failed', count: queue.counts.failed_payments },
+    { key: 'unpaid_plan', count: queue.counts.unpaidPlans },
+    { key: 'kit_pending', count: queue.counts.kitsPending },
+    { key: 'lab_pending', count: queue.counts.labsPending },
+    { key: 'payment_failed', count: queue.counts.failedPayments },
   ];
 
   const visibleItems = filter ? queue.items.filter(i => i.category === filter) : queue.items;
@@ -113,16 +113,16 @@ function SupportQueueHome({ patients, onPatientSelect }: SupportQueueHomeProps) 
             <tbody>
               {visibleItems.map((item, i) => (
                 <tr
-                  key={`${item.category}-${item.user_id}-${i}`}
+                  key={`${item.category}-${item.userId}-${i}`}
                   onClick={() => handleRowClick(item)}
                   style={{ cursor: 'pointer', borderBottom: '1px solid var(--r365-border-soft)' }}
                 >
-                  <td style={{ padding: '10px 16px', color: 'var(--r365-fg-2)' }}>{item.patient_name}</td>
+                  <td style={{ padding: '10px 16px', color: 'var(--r365-fg-2)' }}>{item.patientName}</td>
                   <td style={{ padding: '10px 16px' }}>
                     <Pill tone={CATEGORY_META[item.category].pillTone}>{CATEGORY_META[item.category].label}</Pill>
                   </td>
                   <td style={{ padding: '10px 16px', color: 'var(--r365-fg-2)' }}>{item.reason}</td>
-                  <td style={{ padding: '10px 16px', color: 'var(--r365-fg-3)' }}>{daysAgo(item.pending_since)}</td>
+                  <td style={{ padding: '10px 16px', color: 'var(--r365-fg-3)' }}>{daysAgo(item.pendingSince)}</td>
                 </tr>
               ))}
             </tbody>

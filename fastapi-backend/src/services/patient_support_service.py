@@ -79,12 +79,14 @@ class PatientSupportService:
         payments = await self.payment_repo.list_payments_for_user(user_id)
         kit_orders = await self.payment_repo.list_kit_orders_for_user(user_id)
         blood_tests = await self.payment_repo.list_blood_tests_for_user(user_id)
+        calls = await self.payment_repo.list_calls_for_user(user_id)
         devices = await self.device_repo.get_devices_history(str(user_id))
         return {
             "plan": plan,
             "payments": payments,
             "kit_orders": kit_orders,
             "blood_tests": blood_tests,
+            "calls": calls,
             "devices": devices,
         }
 
@@ -131,6 +133,37 @@ class PatientSupportService:
         )
         if not result:
             raise NotFoundError(f"Kit order '{kit_order_id}' not found")
+        return result
+
+    async def create_welcome_call(
+        self, user_id: int, user_plan_id: int, scheduled_at=None, created_by: str | None = None,
+    ) -> dict[str, Any]:
+        return await self.payment_repo.create_call(
+            user_id, user_plan_id, call_type="welcome_call", scheduled_at=scheduled_at, created_by=created_by,
+        )
+
+    async def update_welcome_call(
+        self,
+        user_id: int,
+        call_id: int,
+        status: str,
+        outcome: str | None = None,
+        notes: str | None = None,
+        duration_minutes: int | None = None,
+        caller_name: str | None = None,
+        reason: str | None = None,
+    ) -> dict[str, Any]:
+        existing = await self.payment_repo.get_call_by_id(call_id)
+        if not existing or existing["user_id"] != user_id:
+            raise NotFoundError(f"Call '{call_id}' not found for user '{user_id}'")
+        if status == "completed":
+            result = await self.payment_repo.mark_call_done(
+                call_id, outcome=outcome, notes=notes, duration_minutes=duration_minutes, caller_name=caller_name,
+            )
+        else:
+            result = await self.payment_repo.mark_call_not_done(call_id, reason=reason)
+        if not result:
+            raise NotFoundError(f"Call '{call_id}' not found")
         return result
 
     async def schedule_blood_test(

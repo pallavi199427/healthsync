@@ -11,7 +11,7 @@ interface QuestionnaireResponse {
   id: number;
   user_id: number;
   topic_id: number;
-  topic_name: string;
+  topicName: string;
   topic_order: number;
   question_id: number;
   question: string;
@@ -21,7 +21,7 @@ interface QuestionnaireResponse {
   answer_id: number | null;
   answer: string | null;
   dha_id: number | null;
-  synced_at: string;
+  syncedAt: string;
 }
 
 interface Medication {
@@ -29,27 +29,27 @@ interface Medication {
   id: number;
   user_id: number;
   medication_id: number;
-  medication_name: string;
+  medicationName: string;
   dosage: string;
   frequency: string;
-  medication_type: string;
-  start_date: string;
-  end_date: string;
+  medicationType: string;
+  startDate: string;
+  endDate: string;
   note: string;
   created_by: string;
   creator_id: number;
-  role_id: number;
+  roleId: number;
   progress: string;
   status: number;
   api_created_at: string;
   created_at: string;
   updated_at: string;
   synced_at: string;
-  is_user_created?: boolean;
-  stopped_reason?: string | null;
+  isUserCreated?: boolean;
+  stoppedReason?: string | null;
   stopped_at?: string | null;
   stopped_by?: string | null;
-  is_paused?: boolean;
+  isPaused?: boolean;
   paused_reason?: string | null;
   paused_at?: string | null;
   paused_by?: string | null;
@@ -175,35 +175,35 @@ function QuestionnaireView({ userId, onBack, currentUserName: propsUserName, cur
             apiUrl(API_CONFIG.BACKEND_API_URL, `/questionnaire/${userId}/medications/${medication.id}/stop`),
             { method: 'POST', body: JSON.stringify({ stopped_by: propsUserName, stopped_reason: pendingReason || null }) }
           );
-          setSuccessMessage(`Successfully stopped ${medication.medication_name}`);
+          setSuccessMessage(`Successfully stopped ${medication.medicationName}`);
           break;
         case 'pause':
           await apiFetch(
             apiUrl(API_CONFIG.BACKEND_API_URL, `/questionnaire/${userId}/medications/${medication.id}/pause`),
             { method: 'POST', body: JSON.stringify({ paused_by: propsUserName, paused_reason: pendingReason || null, pause_until: pendingPauseUntil || null }) }
           );
-          setSuccessMessage(`Successfully paused ${medication.medication_name}`);
+          setSuccessMessage(`Successfully paused ${medication.medicationName}`);
           break;
         case 'confirm_reactivate':
           await apiFetch(
             apiUrl(API_CONFIG.BACKEND_API_URL, `/questionnaire/${userId}/medications/${medication.id}/reactivate`),
             { method: 'POST', body: JSON.stringify({ reactivated_by: propsUserName }) }
           );
-          setSuccessMessage(`Successfully reactivated ${medication.medication_name}`);
+          setSuccessMessage(`Successfully reactivated ${medication.medicationName}`);
           break;
         case 'confirm_delete':
           await apiFetch(
             apiUrl(API_CONFIG.BACKEND_API_URL, `/questionnaire/${userId}/medications/${medication.id}`),
             { method: 'DELETE' }
           );
-          setSuccessMessage(`Successfully deleted ${medication.medication_name}`);
+          setSuccessMessage(`Successfully deleted ${medication.medicationName}`);
           break;
         case 'confirm_resume':
           await apiFetch(
             apiUrl(API_CONFIG.BACKEND_API_URL, `/questionnaire/${userId}/medications/${medication.id}/resume`),
             { method: 'POST', body: JSON.stringify({ resumed_by: propsUserName }) }
           );
-          setSuccessMessage(`Successfully resumed ${medication.medication_name}`);
+          setSuccessMessage(`Successfully resumed ${medication.medicationName}`);
           break;
       }
       await loadData();
@@ -218,7 +218,7 @@ function QuestionnaireView({ userId, onBack, currentUserName: propsUserName, cur
   const handleViewHistory = (medication?: Medication) => {
     if (medication) {
       setHistoryMedicationId(medication.id);
-      setHistoryMedicationName(medication.medication_name);
+      setHistoryMedicationName(medication.medicationName);
     } else {
       setHistoryMedicationId(undefined);
       setHistoryMedicationName(undefined);
@@ -279,7 +279,7 @@ function QuestionnaireView({ userId, onBack, currentUserName: propsUserName, cur
         <div className="qv-banner qv-banner--error" style={{ flexDirection: 'column', alignItems: 'flex-start', gap: '0.5rem' }}>
           {(pendingAction.type === 'stop') && (
             <>
-              <strong>Stop {pendingAction.medication.medication_name}</strong>
+              <strong>Stop {pendingAction.medication.medicationName}</strong>
               <input
                 className="qv-inline-input"
                 placeholder="Reason (optional)"
@@ -291,7 +291,7 @@ function QuestionnaireView({ userId, onBack, currentUserName: propsUserName, cur
           )}
           {(pendingAction.type === 'pause') && (
             <>
-              <strong>Pause {pendingAction.medication.medication_name}</strong>
+              <strong>Pause {pendingAction.medication.medicationName}</strong>
               <input
                 className="qv-inline-input"
                 placeholder="Reason (optional)"
@@ -310,13 +310,13 @@ function QuestionnaireView({ userId, onBack, currentUserName: propsUserName, cur
             </>
           )}
           {pendingAction.type === 'confirm_reactivate' && (
-            <strong>Reactivate {pendingAction.medication.medication_name}?</strong>
+            <strong>Reactivate {pendingAction.medication.medicationName}?</strong>
           )}
           {pendingAction.type === 'confirm_delete' && (
-            <strong>Delete {pendingAction.medication.medication_name}? This cannot be undone.</strong>
+            <strong>Delete {pendingAction.medication.medicationName}? This cannot be undone.</strong>
           )}
           {pendingAction.type === 'confirm_resume' && (
-            <strong>Resume {pendingAction.medication.medication_name}?</strong>
+            <strong>Resume {pendingAction.medication.medicationName}?</strong>
           )}
           <div style={{ display: 'flex', gap: '0.5rem' }}>
             <button className="qv-btn qv-btn--danger" onClick={handlePendingConfirm}>Confirm</button>
@@ -335,7 +335,7 @@ function QuestionnaireView({ userId, onBack, currentUserName: propsUserName, cur
         <button className={`qv-tab${activeTab === 'medications' ? ' qv-tab--active' : ''}`} onClick={() => setActiveTab('medications')}>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
           Medications
-          <span className="qv-tab-badge">{medications.filter(m => m.role_id === 1).length}</span>
+          <span className="qv-tab-badge">{medications.filter(m => m.roleId === 1).length}</span>
         </button>
       </div>
 
@@ -368,7 +368,7 @@ function QuestionnaireView({ userId, onBack, currentUserName: propsUserName, cur
                     <div key={r.id} className="qv-row">
                       <span className="qv-cell qv-cell--num">{idx + 1}</span>
                       <span className="qv-cell qv-cell--topic">
-                        <span className="qv-topic-pill">{r.topic_name}</span>
+                        <span className="qv-topic-pill">{r.topicName}</span>
                       </span>
                       <span className="qv-cell qv-cell--question">{r.question}</span>
                       <span className="qv-cell qv-cell--answer">
@@ -402,7 +402,7 @@ function QuestionnaireView({ userId, onBack, currentUserName: propsUserName, cur
                         )}
                       </span>
                       <span className="qv-cell qv-cell--date">
-                        {r.synced_at ? new Date(r.synced_at).toLocaleDateString('en-GB', {day:'2-digit', month:'short', year:'numeric'}) : '—'}
+                        {r.syncedAt ? new Date(r.syncedAt).toLocaleDateString('en-GB', {day:'2-digit', month:'short', year:'numeric'}) : '—'}
                       </span>
                     </div>
                   );
@@ -428,7 +428,7 @@ function QuestionnaireView({ userId, onBack, currentUserName: propsUserName, cur
             </button>
           </div>
 
-          {medications.filter(m => m.role_id === 1).length === 0 ? (
+          {medications.filter(m => m.roleId === 1).length === 0 ? (
             <div className="qv-empty">
               <div className="qv-empty-icon">
                 <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#CBD5E1" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
@@ -456,33 +456,33 @@ function QuestionnaireView({ userId, onBack, currentUserName: propsUserName, cur
                   </tr>
                 </thead>
                 <tbody>
-                  {medications.filter(m => m.role_id === 1).map((med) => (
+                  {medications.filter(m => m.roleId === 1).map((med) => (
                     <tr key={med.id} className={med.status !== 1 ? 'qv-med-row--inactive' : ''}>
                       <td>
                         <div className="qv-med-name-cell">
                           <div className="qv-med-dot" style={{background: med.status === 1 ? '#10B981' : '#94A3B8'}}/>
                           <div>
-                            <div className="qv-med-name">{med.medication_name}</div>
+                            <div className="qv-med-name">{med.medicationName}</div>
                             {med.note && <div className="qv-med-note" title={med.note}>{med.note.length > 35 ? med.note.slice(0,35)+'…' : med.note}</div>}
                           </div>
                         </div>
                       </td>
-                      <td><span className={`qv-type-badge qv-type--${med.medication_type.toLowerCase()}`}>{med.medication_type}</span></td>
+                      <td><span className={`qv-type-badge qv-type--${med.medicationType.toLowerCase()}`}>{med.medicationType}</span></td>
                       <td className="qv-td-muted">{med.dosage}</td>
                       <td className="qv-td-muted">{med.frequency}</td>
                       <td>
                         <div className="qv-duration">
-                          <span>{new Date(med.start_date).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'})}</span>
+                          <span>{new Date(med.startDate).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'})}</span>
                           <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" strokeWidth="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                          <span>{med.end_date ? new Date(med.end_date).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}) : 'Ongoing'}</span>
+                          <span>{med.endDate ? new Date(med.endDate).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}) : 'Ongoing'}</span>
                         </div>
                       </td>
                       <td>
                         <div className="qv-status-stack">
                           <span className={`qv-status-pill qv-status--${med.status===1?'active':'inactive'}`}>{med.status===1?'Active':'Inactive'}</span>
-                          {med.is_paused && <span className="qv-status-pill qv-status--paused">Paused</span>}
-                          {med.is_user_created && <span className="qv-status-pill qv-status--user">Self-reported</span>}
-                          {med.stopped_reason && <div className="qv-stop-reason" title={med.stopped_reason}>{med.stopped_reason.slice(0,28)}{med.stopped_reason.length>28?'…':''}</div>}
+                          {med.isPaused && <span className="qv-status-pill qv-status--paused">Paused</span>}
+                          {med.isUserCreated && <span className="qv-status-pill qv-status--user">Self-reported</span>}
+                          {med.stoppedReason && <div className="qv-stop-reason" title={med.stoppedReason}>{med.stoppedReason.slice(0,28)}{med.stoppedReason.length>28?'…':''}</div>}
                         </div>
                       </td>
                       <td className="qv-td-muted">{med.created_by}</td>
@@ -496,7 +496,7 @@ function QuestionnaireView({ userId, onBack, currentUserName: propsUserName, cur
                               <button className="qv-act-btn" onClick={() => handleEditMedication(med)} title="Edit">
                                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
                               </button>
-                              {med.is_paused ? (
+                              {med.isPaused ? (
                                 <button className="qv-act-btn qv-act-btn--green" onClick={() => handleResumeMedication(med)} title="Resume">
                                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
                                 </button>
@@ -514,7 +514,7 @@ function QuestionnaireView({ userId, onBack, currentUserName: propsUserName, cur
                               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
                             </button>
                           )}
-                          {med.is_user_created && (
+                          {med.isUserCreated && (
                             <button className="qv-act-btn qv-act-btn--red" onClick={() => handleDeleteMedication(med)} title="Delete">
                               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
                             </button>

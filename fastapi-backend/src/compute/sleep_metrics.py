@@ -36,8 +36,6 @@ async def compute_sleep_metrics(repo, user_id, day, now, tz_name: str = "Asia/Ko
     deep_minutes = 0
     light_minutes = 0
     rem_minutes = 0
-    asleep_minutes = 0
-    in_bed_minutes = 0
 
     for row in rows:
         stage = row["stage"]
@@ -49,10 +47,6 @@ async def compute_sleep_metrics(repo, user_id, day, now, tz_name: str = "Asia/Ko
             light_minutes = int(minutes)
         elif stage == "rem":
             rem_minutes = int(minutes)
-        elif stage == "asleep":
-            asleep_minutes = int(minutes)
-        elif stage == "in_bed":
-            in_bed_minutes = int(minutes)
 
     total_minutes = deep_minutes + light_minutes + rem_minutes
     sleep_score = min(100, int((total_minutes / 480) * 100))  # normalize out of 8h

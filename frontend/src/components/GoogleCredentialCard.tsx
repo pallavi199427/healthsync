@@ -57,7 +57,7 @@ function GoogleCredentialCard() {
               {loading
                 ? 'Loading status…'
                 : status?.configured
-                  ? `Configured — last updated ${new Date(status.updated_at!).toLocaleString()} by ${status.updated_by}`
+                  ? `Configured — last updated ${new Date(status.updatedAt!).toLocaleString()} by ${status.updatedBy}`
                   : 'Not configured — falling back to server .env credentials, if any.'}
             </p>
             <p className="sm-field-description">

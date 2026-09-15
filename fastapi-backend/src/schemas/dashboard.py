@@ -6,7 +6,7 @@ from pydantic import BaseModel
 
 
 class NoteCreate(BaseModel):
-    userId: int
+    user_id: int
     noteType: str = "general"
     title: Optional[str] = None
     content: str

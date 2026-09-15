@@ -55,7 +55,7 @@ def get_free_slots(
         raise GoogleAPIError(
             "Failed to query freebusy data",
             details={"calendar_id": calendar_id, "reason": str(e)},
-        )
+        ) from e
 
     busy_slots = freebusy_result.get("calendars", {}).get(calendar_id, {}).get("busy", [])
     busy_ranges = [

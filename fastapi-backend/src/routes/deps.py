@@ -223,3 +223,14 @@ async def require_patient_access(
             return actor
 
     raise AuthorizationError("Not authorized to access this patient's data")
+
+
+async def require_patient_actor(actor: Actor = Depends(get_actor)) -> Actor:
+    """
+    Restricts a route to the caller's own patient account (staff tokens rejected).
+    Shared replacement for the repeated inline `if actor.kind != "patient": raise ...`
+    checks previously duplicated across route files.
+    """
+    if actor.kind != "patient":
+        raise AuthorizationError("This action is only available to the patient's own account")
+    return actor

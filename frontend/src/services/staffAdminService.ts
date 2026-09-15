@@ -6,10 +6,10 @@ export type StaffRole = 'doctor' | 'health_coach' | 'dha_admin' | 'program_admin
 export interface StaffItem {
   id: number;
   email: string;
-  full_name: string | null;
+  fullName: string | null;
   role: StaffRole;
-  is_active: boolean;
-  created_at: string;
+  isActive: boolean;
+  createdAt: string;
 }
 
 interface StaffListResponse {
@@ -22,8 +22,8 @@ interface StaffMutationResponse {
 }
 
 interface ResetPasswordResponse {
-  staff_id: number;
-  temporary_password: string;
+  staffId: number;
+  temporaryPassword: string;
   message: string;
 }
 

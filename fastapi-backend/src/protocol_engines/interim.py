@@ -3,13 +3,16 @@ from .delegate import get_policy, get_curve
 
 def _interp_table(table, x_key, y_key, x):
     t = sorted(table, key=lambda r: r[x_key])
-    if x <= t[0][x_key]: return t[0][y_key]
-    if x >= t[-1][x_key]: return t[-1][y_key]
+    if x <= t[0][x_key]:
+        return t[0][y_key]
+    if x >= t[-1][x_key]:
+        return t[-1][y_key]
     for i in range(len(t)-1):
         x0, y0 = t[i][x_key], t[i][y_key]
         x1, y1 = t[i+1][x_key], t[i+1][y_key]
         if x0 <= x <= x1:
-            if x1 == x0: return y0
+            if x1 == x0:
+                return y0
             alpha = (x - x0) / (x1 - x0)
             return y0 + alpha*(y1 - y0)
     return t[-1][y_key]

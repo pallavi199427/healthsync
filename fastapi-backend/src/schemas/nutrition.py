@@ -12,7 +12,7 @@ class MealsUpsertItem(BaseModel):
     """
     model_config = ConfigDict(extra="forbid")
 
-    mealId: str = Field(..., min_length=1, max_length=100)
+    meal_id: str = Field(..., min_length=1, max_length=100)
     ts: datetime
     tag: Optional[str] = Field(None, max_length=40)
     imageUrl: Optional[str] = Field(None, max_length=2048)

@@ -34,6 +34,20 @@ class CreateKitOrderBody(BaseModel):
     address_snapshot: Optional[dict] = None
 
 
+class CreateWelcomeCallBody(BaseModel):
+    user_plan_id: int
+    scheduled_at: Optional[datetime] = None
+
+
+class UpdateWelcomeCallBody(BaseModel):
+    status: str  # 'completed' | 'pending' (revert)
+    outcome: Optional[str] = None
+    notes: Optional[str] = None
+    duration_minutes: Optional[int] = None
+    caller_name: Optional[str] = None
+    reason: Optional[str] = None  # audit reason, used when reverting to 'pending'
+
+
 class ScheduleBloodTestBody(BaseModel):
     user_plan_id: int
     vendor_name: str

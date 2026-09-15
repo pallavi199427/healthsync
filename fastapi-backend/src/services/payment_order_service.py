@@ -40,7 +40,7 @@ class PaymentOrderService:
         self.razorpay_client = razorpay_client if razorpay_client is not None else get_razorpay_client()
 
     async def create_order(self, req: CreateOrderRequest) -> CreateOrderResponse:
-        logger.info("Creating Razorpay order: user=%s plan=%s amount=%s", req.userId, req.planId, req.amount)
+        logger.info("Creating Razorpay order: user=%s plan=%s amount=%s", req.user_id, req.plan_id, req.amount)
 
         try:
             if not self.razorpay_client or not self.razorpay_key_secret:
@@ -48,10 +48,10 @@ class PaymentOrderService:
                 return self._failure_order_response(req.currency)
 
             try:
-                user_id = int(req.userId)
-                plan_id = int(req.planId)
+                user_id = int(req.user_id)
+                plan_id = int(req.plan_id)
             except ValueError:
-                logger.warning("Invalid create-order identifiers: user=%s plan=%s", req.userId, req.planId)
+                logger.warning("Invalid create-order identifiers: user=%s plan=%s", req.user_id, req.plan_id)
                 return self._failure_order_response(req.currency)
 
             user_plan = await self.repo.get_user_plan_payment_details(plan_id)
@@ -96,8 +96,8 @@ class PaymentOrderService:
                     "receipt": receipt_id,
                     "payment_capture": 1,
                     "notes": {
-                        "userId": req.userId,
-                        "planId": req.planId,
+                        "userId": req.user_id,
+                        "planId": req.plan_id,
                         "type": req.type,
                         **(req.notes or {}),
                     },
@@ -118,13 +118,13 @@ class PaymentOrderService:
 
             return CreateOrderResponse(
                 success=True,
-                orderId=order_id,
+                order_id=order_id,
                 amount=amount_paise,
                 currency=req.currency,
                 receipt=receipt_id,
                 planDetails={
                     "id": str(user_plan["plan_id"]),
-                    "userPlanId": req.planId,
+                    "userPlanId": req.plan_id,
                     "name": user_plan["name"] or f"Revival360 Plan {user_plan['plan_id']}",
                     "description": "Subscription Plan",
                     "price": float(amount_inr),
@@ -139,7 +139,7 @@ class PaymentOrderService:
             return self._failure_order_response(req.currency)
 
     async def verify_payment(self, req: VerifyPaymentRequest) -> VerifyPaymentResponse:
-        logger.info("Verifying payment: order=%s payment=%s user=%s", req.orderId, req.paymentId, req.userId)
+        logger.info("Verifying payment: order=%s payment=%s user=%s", req.order_id, req.payment_id, req.user_id)
 
         try:
             if not self.razorpay_key_secret:
@@ -150,34 +150,34 @@ class PaymentOrderService:
                 )
 
             try:
-                user_id = int(req.userId)
-            except ValueError:
-                raise ValidationError("Invalid userId", details={"userId": req.userId})
+                user_id = int(req.user_id)
+            except ValueError as e:
+                raise ValidationError("Invalid user_id", details={"user_id": req.user_id}) from e
 
             self._verify_signature(req)
-            logger.info("Signature verified for payment %s", req.paymentId)
+            logger.info("Signature verified for payment %s", req.payment_id)
 
             payment = await self.repo.update_payment(
-                razorpay_order_id=req.orderId,
+                razorpay_order_id=req.order_id,
                 status="captured",
-                razorpay_payment_id=req.paymentId,
+                razorpay_payment_id=req.payment_id,
                 razorpay_signature=req.signature,
             )
 
             if not payment:
-                logger.warning("Payment record not found: %s", req.orderId)
-                raise NotFoundError("Payment not found", details={"order_id": req.orderId})
+                logger.warning("Payment record not found: %s", req.order_id)
+                raise NotFoundError("Payment not found", details={"order_id": req.order_id})
 
             if int(payment["user_id"]) != user_id:
                 logger.warning(
                     "Payment/user mismatch: order=%s payment_user=%s request_user=%s",
-                    req.orderId,
+                    req.order_id,
                     payment["user_id"],
                     user_id,
                 )
                 raise AuthorizationError(
                     "Payment does not belong to this user",
-                    details={"order_id": req.orderId},
+                    details={"order_id": req.order_id},
                 )
 
             user_plan_id = payment.get("user_plan_id")
@@ -202,10 +202,10 @@ class PaymentOrderService:
                 success=True,
                 verified=True,
                 message="Payment verified and subscription activated",
-                transactionId=req.paymentId,
+                transaction_id=req.payment_id,
                 orderDetails={
-                    "orderId": req.orderId,
-                    "paymentId": req.paymentId,
+                    "orderId": req.order_id,
+                    "paymentId": req.payment_id,
                     "planId": str(user_plan_id),
                     "planName": f"Plan {user_plan_id}",
                     "amount": payment.get("amount_inr", 0),
@@ -214,7 +214,7 @@ class PaymentOrderService:
                     "paidAt": now.isoformat(),
                     "validFrom": now.isoformat(),
                     "validUntil": (now + timedelta(days=30)).isoformat(),
-                    "invoiceUrl": f"/api{api_path(f'payments/invoice/{req.orderId}')}",
+                    "invoiceUrl": f"/api{api_path(f'payments/invoice/{req.order_id}')}",
                 },
             )
 
@@ -224,11 +224,11 @@ class PaymentOrderService:
             logger.error("Failed to verify payment: %s", exc, exc_info=True)
             raise ExternalAPIError(
                 "Payment verification failed",
-                details={"order_id": req.orderId},
-            )
+                details={"order_id": req.order_id},
+            ) from exc
 
     def _verify_signature(self, req: VerifyPaymentRequest) -> None:
-        message = f"{req.orderId}|{req.paymentId}"
+        message = f"{req.order_id}|{req.payment_id}"
         expected_signature = hmac.new(
             self.razorpay_key_secret.encode(),
             message.encode(),
@@ -236,10 +236,10 @@ class PaymentOrderService:
         ).hexdigest()
 
         if not hmac.compare_digest(expected_signature, req.signature):
-            logger.warning("Signature mismatch for payment %s", req.paymentId)
+            logger.warning("Signature mismatch for payment %s", req.payment_id)
             raise ValidationError(
                 "Signature verification failed",
-                details={"order_id": req.orderId, "payment_id": req.paymentId},
+                details={"order_id": req.order_id, "payment_id": req.payment_id},
             )
 
     async def _get_invoice_user_data(self, user_id: int) -> dict[str, Any]:
@@ -264,7 +264,7 @@ class PaymentOrderService:
         user_plan_id: int,
     ) -> str:
         invoice_buffer = generate_invoice_pdf(payment, user_data)
-        invoice_filename = f"invoice_{req.orderId}_{datetime.now().strftime('%Y%m%d')}.pdf"
+        invoice_filename = f"invoice_{req.order_id}_{datetime.now().strftime('%Y%m%d')}.pdf"
         logger.info("Invoice PDF generated: %s", invoice_filename)
 
         try:
@@ -277,8 +277,8 @@ class PaymentOrderService:
                 <p>Hi {user_data['name']},</p>
                 <p>Your payment of <b>INR {payment.get('amount_inr')}</b> has been successfully processed.</p>
                 <p>
-                    <b>Transaction ID:</b> {req.paymentId}<br>
-                    <b>Order ID:</b> {req.orderId}<br>
+                    <b>Transaction ID:</b> {req.payment_id}<br>
+                    <b>Order ID:</b> {req.order_id}<br>
                     <b>Date:</b> {datetime.now().strftime('%B %d, %Y')}
                 </p>
                 <p>Your {settings.COMPANY_NAME} subscription is now active. Please find the invoice attached.</p>
@@ -301,8 +301,8 @@ class PaymentOrderService:
                     <b>User Name:</b> {user_data['name']}<br>
                     <b>Amount:</b> INR {payment.get('amount_inr')}<br>
                     <b>Plan ID:</b> {user_plan_id}<br>
-                    <b>Transaction ID:</b> {req.paymentId}<br>
-                    <b>Order ID:</b> {req.orderId}<br>
+                    <b>Transaction ID:</b> {req.payment_id}<br>
+                    <b>Order ID:</b> {req.order_id}<br>
                     <b>Timestamp:</b> {datetime.now().isoformat()}
                 </p>
                 """,
@@ -319,7 +319,7 @@ class PaymentOrderService:
     def _failure_order_response(currency: str = "INR") -> CreateOrderResponse:
         return CreateOrderResponse(
             success=False,
-            orderId="",
+            order_id="",
             amount=0,
             currency=currency,
             receipt="",

@@ -3,8 +3,8 @@ import { apiFetch } from './apiClient';
 
 export interface GoogleCredentialStatus {
   configured: boolean;
-  updated_at: string | null;
-  updated_by: string | null;
+  updatedAt: string | null;
+  updatedBy: string | null;
 }
 
 export async function getGoogleCredentialStatus(): Promise<GoogleCredentialStatus> {

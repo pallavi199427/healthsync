@@ -4,7 +4,7 @@ from __future__ import annotations
 import asyncio
 import logging
 import time
-from typing import Iterable, Set, Dict, Any
+from typing import Iterable, Dict, Any
 
 logger = logging.getLogger(__name__)
 
@@ -61,10 +61,10 @@ async def trigger_compute(
     except asyncio.TimeoutError:
         return {"mode": "local_blocking", "started": True, "timed_out": True,
                 "days": day_list, "duration_ms": await_ms}
-    
+
     # Corrected: Added missing multiplication operator
     duration = int((time.perf_counter() - t0) * 1000)
-    
+
     # Combine the result from the runner with the metadata
     response_data = {
         "mode": "local_blocking",

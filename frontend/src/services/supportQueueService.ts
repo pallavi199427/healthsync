@@ -4,18 +4,18 @@ import { apiFetch } from './apiClient';
 export type SupportQueueCategory = 'unpaid_plan' | 'kit_pending' | 'lab_pending' | 'payment_failed';
 
 export interface SupportQueueItem {
-  user_id: number;
-  patient_name: string;
+  userId: number;
+  patientName: string;
   category: SupportQueueCategory;
   reason: string;
-  pending_since: string;
+  pendingSince: string;
 }
 
 export interface SupportQueueCounts {
-  unpaid_plans: number;
-  kits_pending: number;
-  labs_pending: number;
-  failed_payments: number;
+  unpaidPlans: number;
+  kitsPending: number;
+  labsPending: number;
+  failedPayments: number;
 }
 
 export interface SupportQueue {

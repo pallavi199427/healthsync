@@ -349,10 +349,11 @@ EDITABLE_SETTINGS_METADATA: dict[str, dict[str, str]] = {
     },
 }
 
-assert set(EDITABLE_SETTINGS_METADATA.keys()) == EDITABLE_SETTINGS_KEYS, (
-    "EDITABLE_SETTINGS_METADATA and EDITABLE_SETTINGS_KEYS have drifted apart — "
-    "every editable key must have display metadata, and vice versa."
-)
+if set(EDITABLE_SETTINGS_METADATA.keys()) != EDITABLE_SETTINGS_KEYS:
+    raise AssertionError(
+        "EDITABLE_SETTINGS_METADATA and EDITABLE_SETTINGS_KEYS have drifted apart — "
+        "every editable key must have display metadata, and vice versa."
+    )
 
 
 def convert_setting_value(key: str, raw_value: str) -> object:

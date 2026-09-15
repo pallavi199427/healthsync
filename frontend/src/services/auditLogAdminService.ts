@@ -3,13 +3,13 @@ import { apiFetch } from './apiClient';
 
 export interface AuditLogEntry {
   id: number;
-  occurred_at: string;
+  occurredAt: string;
   actor: string;
   action: string;
-  resource_type: string | null;
-  resource_id: string | null;
+  resourceType: string | null;
+  resourceId: string | null;
   metadata: Record<string, unknown> | null;
-  ip_address: string | null;
+  ipAddress: string | null;
 }
 
 export interface AuditLogListResponse {

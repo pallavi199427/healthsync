@@ -4,8 +4,8 @@ import { apiFetch } from './apiClient';
 
 interface AuthResponse {
   token: string;
-  staff_id: number;
-  full_name: string;
+  staffId: number;
+  fullName: string;
   email: string;
   role: 'health_coach' | 'doctor' | 'dha_admin' | 'program_admin' | 'technical_admin';
 }
@@ -26,9 +26,9 @@ export interface VerifyEmailResponse {
 
 function toConfig(data: AuthResponse): DashboardConfig {
   return {
-    staffId: data.staff_id,
-    userId: String(data.staff_id),
-    userName: data.full_name,
+    staffId: data.staffId,
+    userId: String(data.staffId),
+    userName: data.fullName,
     userEmail: data.email,
     role: data.role,
     authToken: `Bearer ${data.token}`,

@@ -36,7 +36,7 @@ class NutritionRepository(BaseRepository):
         touched: Set[int] = set()
         async with self.conn.cursor() as cur:
             for it in items:
-                meal_id = it["mealId"]
+                meal_id = it["meal_id"]
                 ts = it["ts"]
                 tag = it.get("tag")
                 image_url = it.get("imageUrl")
@@ -155,7 +155,7 @@ class NutritionRepository(BaseRepository):
             return [
                 {
                     "id": row["id"],
-                    "userId": row["user_id"],
+                    "user_id": row["user_id"],
                     "originalFilename": row["original_filename"],
                     "s3Key": row["s3_key"],
                     "s3Url": row["s3_url"],

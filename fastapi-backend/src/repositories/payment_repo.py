@@ -157,6 +157,20 @@ class PaymentRepository(BaseRepository):
             )
             return await cur.fetchall()
 
+    async def list_calls_for_user(self, user_id: int, call_type: str | None = None) -> list[dict]:
+        async with self.conn.cursor() as cur:
+            await cur.execute(
+                """
+                SELECT id, user_id, user_plan_id, call_type, status, scheduled_at,
+                       completed_at, duration_minutes, caller_name, outcome, notes, created_at
+                FROM calls
+                WHERE user_id = %s AND (%s::text IS NULL OR call_type = %s)
+                ORDER BY created_at DESC
+                """,
+                (user_id, call_type, call_type),
+            )
+            return await cur.fetchall()
+
     async def list_blood_tests_for_user(self, user_id: int) -> list[dict]:
         async with self.conn.cursor() as cur:
             await cur.execute(
@@ -431,6 +445,97 @@ class PaymentRepository(BaseRepository):
                         self.conn, user_id, "logistics",
                         {"logistics": {"status": "delivered"}},
                     )
+            return row
+
+    async def create_call(
+        self,
+        user_id: int,
+        user_plan_id: int,
+        call_type: str = "welcome_call",
+        scheduled_at=None,
+        created_by: str | None = None,
+    ) -> dict:
+        status = "scheduled" if scheduled_at else "pending"
+        async with self.conn.cursor() as cur:
+            await cur.execute(
+                """
+                INSERT INTO calls (user_id, user_plan_id, call_type, status, scheduled_at, created_by)
+                VALUES (%s, %s, %s, %s, %s, %s)
+                RETURNING id, user_id, user_plan_id, call_type, status, scheduled_at, created_at
+                """,
+                (user_id, user_plan_id, call_type, status, scheduled_at, created_by),
+            )
+            row = await cur.fetchone()
+            await JourneyRepository.update_milestone_status(
+                self.conn, user_id, call_type, "IN_PROGRESS",
+                meta={"call": {"status": status}},
+            )
+            return row
+
+    async def get_call_by_id(self, call_id: int) -> dict | None:
+        async with self.conn.cursor() as cur:
+            await cur.execute(
+                "SELECT id, user_id, call_type, status FROM calls WHERE id = %s",
+                (call_id,),
+            )
+            return await cur.fetchone()
+
+    async def mark_call_done(
+        self,
+        call_id: int,
+        outcome: str | None = None,
+        notes: str | None = None,
+        duration_minutes: int | None = None,
+        caller_name: str | None = None,
+    ) -> dict | None:
+        async with self.conn.cursor() as cur:
+            await cur.execute(
+                """
+                UPDATE calls SET
+                    status           = 'completed',
+                    completed_at     = now(),
+                    outcome          = COALESCE(%s, outcome),
+                    notes            = COALESCE(%s, notes),
+                    duration_minutes = COALESCE(%s, duration_minutes),
+                    caller_name      = COALESCE(%s, caller_name),
+                    updated_at       = now()
+                WHERE id = %s
+                RETURNING id, user_id, call_type, status, outcome, notes, duration_minutes, caller_name
+                """,
+                (outcome, notes, duration_minutes, caller_name, call_id),
+            )
+            row = await cur.fetchone()
+            if row:
+                user_id, call_type = row["user_id"], row["call_type"]
+                await JourneyRepository.complete_milestone(self.conn, user_id, call_type)
+                await JourneyRepository.merge_milestone_meta(
+                    self.conn, user_id, call_type,
+                    {"call": {"status": "completed", "outcome": row.get("outcome")}},
+                )
+            return row
+
+    async def mark_call_not_done(self, call_id: int, reason: str | None = None) -> dict | None:
+        async with self.conn.cursor() as cur:
+            await cur.execute(
+                """
+                UPDATE calls SET
+                    status       = 'pending',
+                    completed_at = NULL,
+                    outcome      = NULL,
+                    updated_at   = now()
+                WHERE id = %s
+                RETURNING id, user_id, call_type, status
+                """,
+                (call_id,),
+            )
+            row = await cur.fetchone()
+            if row:
+                user_id, call_type = row["user_id"], row["call_type"]
+                await JourneyRepository.update_milestone_status(
+                    self.conn, user_id, call_type, "ACTION_REQUIRED",
+                    meta={"call": {"status": "pending"}},
+                    audit_reason=reason,
+                )
             return row
 
     # --- Blood Tests ---

@@ -3,7 +3,6 @@ Configuration module for external API integration.
 All values sourced from settings (credentials/<env>/.env).
 """
 from ..settings import settings
-from ..constants import API_PREFIX, API_VERSION, api_path
 
 # ===========================================
 # API ENDPOINTS

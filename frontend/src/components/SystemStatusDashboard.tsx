@@ -5,9 +5,6 @@ import { Icon, Pill } from './shared/primitives';
 
 const CHECK_LABELS: Record<string, string> = {
   database: 'Database',
-  redis: 'Redis',
-  connection_pool: 'Connection Pool',
-  scheduler: 'Background Scheduler',
   cron_phase_evaluation: 'Nightly Phase Evaluation',
   cron_erasure_finalization: 'Nightly Erasure Finalization',
   jwt_secret: 'JWT Secret',
@@ -24,11 +21,15 @@ const CHECK_LABELS: Record<string, string> = {
 };
 
 const CHECK_ORDER = [
-  'database', 'redis', 'connection_pool', 'scheduler',
+  'database',
   'cron_phase_evaluation', 'cron_erasure_finalization',
   'jwt_secret', 'cognito', 'google_calendar', 'turn_server', 'food_worker',
   's3', 'smtp', 'razorpay', 'openai', 'gemini', 'revival_api',
 ];
+
+// Load-bearing infra checks (Redis, connection pool, scheduler) still run
+// server-side but aren't day-to-day useful to an admin, so they're hidden here.
+const HIDDEN_CHECKS = new Set(['redis', 'connection_pool', 'scheduler']);
 
 const STATUS_TONE: Record<CheckStatus, 'success' | 'warning' | 'critical'> = {
   ok: 'success',
@@ -43,8 +44,9 @@ const STATUS_LABEL: Record<CheckStatus, string> = {
 };
 
 function orderedChecks(checks: Record<string, SystemCheck>): [string, SystemCheck][] {
-  const known = CHECK_ORDER.filter(key => key in checks).map(key => [key, checks[key]] as [string, SystemCheck]);
-  const rest = Object.keys(checks).filter(key => !CHECK_ORDER.includes(key)).map(key => [key, checks[key]] as [string, SystemCheck]);
+  const visible = Object.keys(checks).filter(key => !HIDDEN_CHECKS.has(key));
+  const known = CHECK_ORDER.filter(key => visible.includes(key)).map(key => [key, checks[key]] as [string, SystemCheck]);
+  const rest = visible.filter(key => !CHECK_ORDER.includes(key)).map(key => [key, checks[key]] as [string, SystemCheck]);
   return [...known, ...rest];
 }
 
@@ -67,8 +69,8 @@ function CheckCard({ name, check }: { name: string; check: SystemCheck }) {
         <Pill tone={STATUS_TONE[check.status]}>{STATUS_LABEL[check.status]}</Pill>
       </div>
       <div style={{ font: '500 12px/1.4 var(--r365-font-sans)', color: 'var(--r365-fg-2)' }}>{check.message}</div>
-      {typeof check.latency_ms === 'number' && (
-        <div style={{ font: '500 11px/1 var(--r365-font-sans)', color: 'var(--r365-fg-4)' }}>{check.latency_ms} ms</div>
+      {typeof check.latencyMs === 'number' && (
+        <div style={{ font: '500 11px/1 var(--r365-font-sans)', color: 'var(--r365-fg-4)' }}>{check.latencyMs} ms</div>
       )}
       {check.details && (
         <pre style={{

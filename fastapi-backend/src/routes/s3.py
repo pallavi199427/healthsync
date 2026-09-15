@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import logging
-import sys
 import tempfile
 import uuid
 from datetime import datetime, timezone
@@ -11,23 +10,17 @@ from fastapi import APIRouter, BackgroundTasks, Depends, File, UploadFile
 from starlette.concurrency import run_in_threadpool
 from starlette.status import HTTP_201_CREATED
 
-_food_worker_path = '/opt/healthsync'
-if _food_worker_path not in sys.path:
-    sys.path.insert(0, _food_worker_path)
-
 from food_worker.worker import process_user_meals
-
-logger = logging.getLogger(__name__)
 
 from ..cognito_auth import Actor
 from ..constants import api_path
 from ..core.s3 import build_s3_url, head_object, upload_fileobj
 from ..exceptions import AuthorizationError, ExternalAPIError, HealthSyncError, NotFoundError, PayloadTooLargeError
 from ..repositories import NutritionRepository, UserRepository
-from ..settings import settings
 from ..utils.file_validation import MAX_FILE_SIZE_BYTES, get_file_extension, validate_food_image
 from .deps import get_actor, get_nutrition_repo, get_user_repo
 
+logger = logging.getLogger(__name__)
 router = APIRouter(prefix=api_path("s3"), tags=["s3"])
 
 
@@ -99,7 +92,7 @@ async def upload_file(
         raise
     except ClientError as e:
         logger.exception("S3 upload failed")
-        raise ExternalAPIError(f"S3 upload failed: {e}")
+        raise ExternalAPIError(f"S3 upload failed: {e}") from e
     except Exception:
         raise
 
@@ -116,8 +109,8 @@ async def get_download_url(filename: str, actor: Actor = Depends(get_actor)):
         return {"filename": filename, "url": url}
     except ClientError as e:
         if e.response['Error']['Code'] == "404":
-            raise NotFoundError("File not found")
-        raise ExternalAPIError(str(e))
+            raise NotFoundError("File not found") from e
+        raise ExternalAPIError(str(e)) from e
 
 
 @router.get("/orphaned-uploads")

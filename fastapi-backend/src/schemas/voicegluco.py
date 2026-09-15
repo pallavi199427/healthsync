@@ -7,7 +7,7 @@ from pydantic import BaseModel, Field
 
 class VoiceGlucoChatRequest(BaseModel):
     message: str = Field(..., min_length=1)
-    userId: Optional[str] = None
+    user_id: Optional[str] = None
     timezone: str = "Asia/Kolkata"
     dateMode: Literal["auto_latest", "strict", "manual"] = "auto_latest"
     startDate: Optional[str] = None
@@ -28,14 +28,14 @@ class VoiceGlucoDataQuality(BaseModel):
 
 
 class VoiceGlucoWidgetSpec(BaseModel):
-    widgetId: str
+    widget_id: str
     title: str
     data: dict[str, Any] = Field(default_factory=dict)
 
 
 class VoiceGlucoChatResponse(BaseModel):
     intent: str
-    widgetId: str
+    widget_id: str
     spokenAnswer: str
     dataWindow: VoiceGlucoDataWindow
     dataQuality: VoiceGlucoDataQuality

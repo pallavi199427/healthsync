@@ -181,8 +181,8 @@ class UserLifecycleOut(BaseModel):
 # --- Payment Orders (Razorpay checkout flow) ---
 
 class CreateOrderRequest(BaseModel):
-    userId: str
-    planId: str
+    user_id: str
+    plan_id: str
     amount: int = Field(..., gt=0)
     currency: str = Field(default="INR", pattern="^INR$")
     type: str = "subscription"
@@ -191,7 +191,7 @@ class CreateOrderRequest(BaseModel):
 
 class CreateOrderResponse(BaseModel):
     success: bool
-    orderId: str
+    order_id: str
     amount: int
     currency: str
     receipt: str
@@ -199,15 +199,15 @@ class CreateOrderResponse(BaseModel):
 
 
 class VerifyPaymentRequest(BaseModel):
-    orderId: str
-    paymentId: str
+    order_id: str
+    payment_id: str
     signature: str
-    userId: str
+    user_id: str
 
 
 class VerifyPaymentResponse(BaseModel):
     success: bool
     verified: bool
     message: str
-    transactionId: str | None = None
+    transaction_id: str | None = None
     orderDetails: dict | None = None

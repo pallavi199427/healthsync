@@ -96,7 +96,7 @@ def calculate_agp(
             if value is not None and 0 <= bucket_index < points_per_day:
                 buckets[bucket_index].append(float(value))
 
-        except (ValueError, AttributeError, KeyError) as e:
+        except (ValueError, AttributeError, KeyError):
             # Skip invalid readings
             continue
 
@@ -110,7 +110,7 @@ def calculate_agp(
     p75_values = []
     p90_values = []
 
-    for bucket_idx, bucket in enumerate(buckets):
+    for _bucket_idx, bucket in enumerate(buckets):
         if len(bucket) > 0:
             # Sort values for percentile calculation
             sorted_bucket = np.array(bucket)

@@ -19,17 +19,18 @@ dependencies = [
   "pandas==2.3.3",
   "python-dotenv==1.2.2",
   "cachetools==7.0.5",
-  "requests==2.32.5",
+  "requests==2.34.2",
   "urllib3==2.6.3",
   "boto3==1.42.69",
   "openai==2.28.0",
   "google-generativeai==0.8.6",
-  "Pillow==12.1.1",
+  "Pillow==12.3.0",
   "python-multipart==0.0.22",
   "python-jose[cryptography]==3.5.0",
   "passlib[bcrypt]==1.7.4",
   "pydantic[email]==2.12.5",
-  "pydantic-settings==2.13.1",
+  "pydantic-settings==2.15.0",
+  "defusedxml==0.7.1",
   "reportlab==4.4.10",
   "razorpay==2.0.1",
   "apscheduler==3.11.2",
@@ -48,3 +49,15 @@ factory = true
 
 [project.scripts]
 healthsync-cli = "src.cli:main"
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B"]
+# E501: line length, not enforced (see line-length above for formatting instead).
+# B008: FastAPI's `Depends(...)` in a function default is the framework's required
+# dependency-injection pattern, not a real "mutable default argument" bug — ruff's
+# generic Bugbear rule doesn't special-case it, so it's suppressed at the project level.
+ignore = ["E501", "B008"]

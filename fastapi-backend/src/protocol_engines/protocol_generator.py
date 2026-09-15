@@ -1,12 +1,11 @@
 # app/engines/protocol_generator.py
 
 import logging
-from .macro_calculator import calculate_protocol_macros, get_recommended_deficit
-from .supplement_optimizer import analyze_supplement_needs, generate_supplement_schedule
+from .macro_calculator import calculate_protocol_macros
+from .supplement_optimizer import analyze_supplement_needs
 from .medication_timing import optimize_daily_schedule
 from .meal_distributor import calculate_meal_distribution, generate_meal_examples, validate_meal_distribution
 from .delegate import get_policy
-import datetime
 
 logger = logging.getLogger(__name__)
 
@@ -15,22 +14,22 @@ def generate_complete_protocol(enhanced_baseline, doctor_decisions, program_conf
     Main function to generate complete patient protocol
     Returns: Complete protocol JSON in the specified format
     """
-    
+
     # Extract key components
     patient_profile = enhanced_baseline["patient_profile"]
     medications = doctor_decisions.get("medications", [])
     deficit_kcal = doctor_decisions.get("calorie_deficit_kcal", -600)
-    
+
     # Determine program phase and intensity
     phase_info = determine_program_phase(patient_profile["metabolic_baseline"], program_config)
-    
+
     # Calculate macro targets
     macro_targets = calculate_protocol_macros(
-        enhanced_baseline, 
-        deficit_kcal, 
+        enhanced_baseline,
+        deficit_kcal,
         phase_info["intensity"]
     )
-    
+
     # Generate supplement recommendations
     supplement_recommendations = analyze_supplement_needs(enhanced_baseline)
 
@@ -78,7 +77,7 @@ def generate_complete_protocol(enhanced_baseline, doctor_decisions, program_conf
 
     # Format meal plan for protocol
     meal_plan = format_meal_plan_for_protocol(meal_distribution, meal_examples)
-    
+
     # Generate activity plan from user's actual activities ONLY
     # Do not auto-generate activities - only use what user explicitly planned
     user_activities = patient_profile["lifestyle_constraints"].get("physical_activities", [])
@@ -88,7 +87,7 @@ def generate_complete_protocol(enhanced_baseline, doctor_decisions, program_conf
     else:
         # No activities planned by user - return empty schedule
         activity_plan = {"dailySchedule": []}
-    
+
     # Generate safety protocol
     safety_protocol = assess_safety_requirements(
         patient_profile,
@@ -96,7 +95,7 @@ def generate_complete_protocol(enhanced_baseline, doctor_decisions, program_conf
         supplement_recommendations,
         macro_targets
     )
-    
+
     # Calculate initial progress percentage
     patient_id = patient_profile["demographics"].get("patient_id")
     logger.debug(f"Protocol Generator - patient_id extracted: {patient_id}")
@@ -105,7 +104,7 @@ def generate_complete_protocol(enhanced_baseline, doctor_decisions, program_conf
         program_config,
         patient_id
     )
-    
+
     # Assemble complete protocol
     complete_protocol = {
         "patient": {
@@ -163,17 +162,15 @@ def create_meal_schedule(macro_targets, cultural_preference):
     """
     Create meal schedule with macro distribution
     """
-    config = get_policy("meal_templates")
-    
     # Standard meal distribution
     meal_distribution = {
         "breakfast": 0.35,
         "lunch": 0.40,
         "dinner": 0.25
     }
-    
+
     daily_schedule = []
-    
+
     for meal_type, ratio in meal_distribution.items():
         # Calculate meal-specific macros
         meal_macros = {
@@ -182,17 +179,17 @@ def create_meal_schedule(macro_targets, cultural_preference):
             "carbs": round(macro_targets["carb_g"] * ratio, 1),
             "fat": round(macro_targets["fat_g"] * ratio, 1)
         }
-        
+
         # Get meal templates for this cultural preference
-        meal_options = get_meal_templates(meal_type, meal_macros, diet_preferences)
-        
+        meal_options = get_meal_templates(meal_type, meal_macros, cultural_preference)
+
         # Determine meal status (for UI display)
         status = "upcoming"
         if meal_type == "breakfast":
             status = "completed"
         elif meal_type == "lunch":
             status = "current"
-        
+
         # Create meal schedule entry
         meal_entry = {
             "status": status,
@@ -201,14 +198,14 @@ def create_meal_schedule(macro_targets, cultural_preference):
             "exampleMeals": meal_options,
             "nutritionalTargets": {
                 "fat": f"{meal_macros['fat']-5}-{meal_macros['fat']+5}g",
-                "carbs": f"{meal_macros['carbs']-5}-{meal_macros['carbs']+5}g", 
+                "carbs": f"{meal_macros['carbs']-5}-{meal_macros['carbs']+5}g",
                 "protein": f"{meal_macros['protein']-5}-{meal_macros['protein']+5}g",
                 "calories": f"{meal_macros['calories']-50}-{meal_macros['calories']+50}"
             }
         }
-        
+
         daily_schedule.append(meal_entry)
-    
+
     return {"dailySchedule": daily_schedule}
 
 def get_meal_templates(meal_type, target_macros, diet_preferences):
@@ -216,18 +213,18 @@ def get_meal_templates(meal_type, target_macros, diet_preferences):
     Get appropriate meal templates based on macro targets and cultural preference
     """
     config = get_policy("meal_templates")
-    
+
     # Get templates for this cultural preference and meal type
     cultural_templates = config.get(diet_preferences, {})
     meal_templates = cultural_templates.get(meal_type, [])
-    
+
     # Filter templates that approximately match macro targets (within 20% tolerance)
     suitable_templates = []
-    
+
     for template in meal_templates:
         protein_match = abs(template["protein"] - target_macros["protein"]) <= target_macros["protein"] * 0.2
         calorie_match = abs(template["calories"] - target_macros["calories"]) <= target_macros["calories"] * 0.2
-        
+
         if protein_match and calorie_match:
             # Format template for protocol output
             formatted_template = {
@@ -243,7 +240,7 @@ def get_meal_templates(meal_type, target_macros, diet_preferences):
                 }
             }
             suitable_templates.append(formatted_template)
-    
+
     # Return top 3 options or create generic option if none found
     if suitable_templates:
         return suitable_templates[:3]
@@ -266,7 +263,7 @@ def create_generic_meal_option(meal_type, target_macros, diet_preferences):
             "calories": target_macros["calories"]
         }
     }
-    
+
     return [generic_option]
 
 def format_meal_plan_for_protocol(meal_distribution, meal_examples):
@@ -551,7 +548,7 @@ def format_activity_routines(activities):
     Format activity routines for protocol output
     """
     formatted_routines = []
-    
+
     for activity in activities:
         formatted_routine = {
             "name": activity["name"],
@@ -563,27 +560,25 @@ def format_activity_routines(activities):
             "description": activity.get("description", "Physical activity for health")
         }
         formatted_routines.append(formatted_routine)
-    
+
     return formatted_routines
 
 def assess_safety_requirements(patient_profile, medications, supplements, macro_targets):
     """
     Generate comprehensive safety protocol
     """
-    config = get_policy("safety_protocols")
-    
     # Calculate safety limits based on patient profile
     safety_limits = calculate_safety_limits(patient_profile, macro_targets)
-    
+
     # Identify caution symptoms
     caution_symptoms = get_caution_symptoms(patient_profile, medications)
-    
+
     # Check for contraindications
     contraindications = assess_contraindications(patient_profile, medications)
-    
+
     # Identify emergency symptoms
     emergency_symptoms = get_emergency_symptoms(patient_profile)
-    
+
     safety_protocol = {
         "protocolLimits": safety_limits,
         "cautionSymptoms": caution_symptoms,
@@ -591,7 +586,7 @@ def assess_safety_requirements(patient_profile, medications, supplements, macro_
         "contraindications": contraindications,
         "emergencySymptoms": emergency_symptoms
     }
-    
+
     return safety_protocol
 
 def calculate_safety_limits(patient_profile, macro_targets):
@@ -599,16 +594,16 @@ def calculate_safety_limits(patient_profile, macro_targets):
     Calculate safety limits based on patient profile
     """
     weight_kg = patient_profile["demographics"]["weight_kg"]
-    
+
     # Minimum protein (0.8g/kg absolute minimum)
     min_protein = max(60, weight_kg * 0.8)
-    
+
     # Minimum calories (never below 800)
     min_calories = max(800, macro_targets["total_calories"] * 0.9)
-    
+
     # Maximum fasting period
     max_fasting = 16  # Conservative limit
-    
+
     return {
         "minProtein": f"{round(min_protein)}g/day",
         "minCalories": f"{round(min_calories)}/day",
@@ -621,11 +616,11 @@ def get_caution_symptoms(patient_profile, medications):
     """
     base_symptoms = [
         "Unusual fatigue or weakness",
-        "Persistent nausea", 
+        "Persistent nausea",
         "Dizziness when standing",
         "Severe headaches"
     ]
-    
+
     # Add medication-specific symptoms
     for med in medications:
         if "metformin" in med.get("name", "").lower():
@@ -633,7 +628,7 @@ def get_caution_symptoms(patient_profile, medications):
                 "Persistent metallic taste",
                 "Unusual muscle pain"
             ])
-    
+
     return list(set(base_symptoms))  # Remove duplicates
 
 def assess_contraindications(patient_profile, medications):
@@ -641,20 +636,20 @@ def assess_contraindications(patient_profile, medications):
     Assess contraindications based on patient profile
     """
     contraindications = []
-    
+
     egfr = patient_profile["metabolic_baseline"].get("egfr", 90)
     creatinine = patient_profile["metabolic_baseline"].get("creatinine_mg_dl", 1.0)
-    
+
     # Kidney function contraindications
     if egfr < 60 or creatinine > 1.4:
         contraindications.append("eGFR < 60 mL/min or Creatinine > 1.4")
-    
+
     # Standard contraindications
     contraindications.extend([
         "History of gallstones or pancreatitis",
         "Severe cardiovascular disease"
     ])
-    
+
     return contraindications
 
 def get_emergency_symptoms(patient_profile):
@@ -664,7 +659,7 @@ def get_emergency_symptoms(patient_profile):
     return [
         "Severe abdominal pain lasting >2 hours",
         "Jaundice (yellow skin or eyes)",
-        "Pain radiating to back or shoulder", 
+        "Pain radiating to back or shoulder",
         "Persistent vomiting"
     ]
 

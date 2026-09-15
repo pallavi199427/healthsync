@@ -7,43 +7,43 @@ export type ClinicalProblemSeverity = 'info' | 'warning' | 'urgent' | 'critical'
 
 export interface ClinicalAlert {
   id: number;
-  user_id: number;
-  alert_type: string;
+  userId: number;
+  alertType: string;
   severity: ClinicalAlertSeverity;
   title: string;
   message: string;
-  evidence_json: Record<string, unknown>;
-  evidence_fingerprint: string;
+  evidenceJson: Record<string, unknown>;
+  evidenceFingerprint: string;
   status: ClinicalAlertStatus;
-  assigned_to?: string | null;
-  triggered_at: string;
-  acknowledged_at?: string | null;
-  resolved_at?: string | null;
-  updated_at: string;
+  assignedTo?: string | null;
+  triggeredAt: string;
+  acknowledgedAt?: string | null;
+  resolvedAt?: string | null;
+  updatedAt: string;
 }
 
 export interface ClinicalProblem {
   id: number;
-  user_id: number;
-  problem_key: string;
-  problem_name: string;
+  userId: number;
+  problemKey: string;
+  problemName: string;
   status: 'suspected' | 'active' | 'resolved' | 'ruled_out';
   severity: ClinicalProblemSeverity;
   source: 'report' | 'questionnaire' | 'cgm' | 'doctor' | 'system';
-  evidence_json: Record<string, unknown>;
-  review_status: 'pending' | 'accepted' | 'dismissed';
-  reviewed_by?: string | null;
-  reviewed_at?: string | null;
-  created_at: string;
-  updated_at: string;
+  evidenceJson: Record<string, unknown>;
+  reviewStatus: 'pending' | 'accepted' | 'dismissed';
+  reviewedBy?: string | null;
+  reviewedAt?: string | null;
+  createdAt: string;
+  updatedAt: string;
 }
 
 export interface ClinicalExtractionResult {
-  user_id: number;
-  problems_created: number;
-  problems_updated: number;
-  alerts_created: number;
-  alerts_updated: number;
+  userId: number;
+  problemsCreated: number;
+  problemsUpdated: number;
+  alertsCreated: number;
+  alertsUpdated: number;
   problems: ClinicalProblem[];
   alerts: ClinicalAlert[];
 }

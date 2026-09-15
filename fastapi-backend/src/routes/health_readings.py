@@ -60,9 +60,9 @@ async def _fetch_readings_generic(
             timezone_str=timezone,
         )
     except ValueError as e:
-        raise ValidationError(str(e))
-    except Exception:
-        raise InternalServerError(f"Failed to fetch {metric_type} readings")
+        raise ValidationError(str(e)) from e
+    except Exception as e:
+        raise InternalServerError(f"Failed to fetch {metric_type} readings") from e
 
 
 @router.get("/users/{user_id}/glucose")
@@ -113,7 +113,7 @@ async def get_agp_data(
         readings = glucose_result.get('readings', [])
         agp_data = calculate_agp(readings, interval_minutes)
         response = {
-            "userId": user_id,
+            "user_id": user_id,
             "startDate": glucose_result.get('start_date'),
             "endDate": glucose_result.get('end_date'),
             "intervalMinutes": interval_minutes,
@@ -124,9 +124,9 @@ async def get_agp_data(
         agp_cache[cache_key] = response
         return response
     except ValueError as e:
-        raise ValidationError(str(e))
-    except Exception:
-        raise InternalServerError("Failed to calculate AGP data")
+        raise ValidationError(str(e)) from e
+    except Exception as e:
+        raise InternalServerError("Failed to calculate AGP data") from e
 
 
 @router.get("/users/{user_id}/glucose-metrics")
@@ -169,7 +169,7 @@ async def get_glucose_metrics(
 
         if not readings:
             empty_response = {
-                "userId": user_id,
+                "user_id": user_id,
                 "startDate": glucose_result.get('start_date'),
                 "endDate": glucose_result.get('end_date'),
                 "timezone": timezone,
@@ -189,7 +189,7 @@ async def get_glucose_metrics(
         spikes_data = detect_meal_spikes(readings)
 
         response = {
-            "userId": user_id,
+            "user_id": user_id,
             "startDate": glucose_result.get('start_date'),
             "endDate": glucose_result.get('end_date'),
             "timezone": timezone,
@@ -202,9 +202,9 @@ async def get_glucose_metrics(
         glucose_metrics_cache[cache_key] = response
         return response
     except ValueError as e:
-        raise ValidationError(str(e))
-    except Exception:
-        raise InternalServerError("Failed to calculate glucose metrics")
+        raise ValidationError(str(e)) from e
+    except Exception as e:
+        raise InternalServerError("Failed to calculate glucose metrics") from e
 
 
 @router.get("/users/{user_id}/heart-rate")

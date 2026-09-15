@@ -5,8 +5,8 @@
 ```text
 healthsync/
 ├── fastapi-backend/          Main backend service
+│   └── food_worker/          Meal image analysis worker
 ├── frontend/                 React staff dashboard
-├── food_worker/              Meal image analysis worker
 ├── webrtc/signalling_server/ Telehealth signaling and push notifications
 ├── _archive/legacy/          Legacy code not used as current runtime
 ├── documents/                Product and API reference documents
@@ -229,7 +229,7 @@ It:
 
 ## Food Worker
 
-The food worker lives in `food_worker`.
+The food worker lives in `fastapi-backend/food_worker`.
 
 | Module | Responsibility |
 |---|---|

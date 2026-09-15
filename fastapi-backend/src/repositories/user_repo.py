@@ -212,7 +212,7 @@ class UserRepository(BaseRepository):
         async with self.conn.cursor(row_factory=psycopg.rows.dict_row) as cur:
             await cur.execute(
                 """
-                SELECT 
+                SELECT
                     up.user_id,
                     up.display_name,
                     up.email,
@@ -249,7 +249,7 @@ class UserRepository(BaseRepository):
         async with self.conn.cursor() as cur:
             await cur.execute(
                 """
-                UPDATE users 
+                UPDATE users
                 SET clinical_phenotype = COALESCE(%s, clinical_phenotype),
                     target_thresholds = COALESCE(%s::jsonb, target_thresholds),
                     clinical_targets_updated_by = %s,

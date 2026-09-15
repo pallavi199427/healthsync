@@ -103,7 +103,7 @@ async def get_bootstrap(
             "phase": db_row.get("phase", "onboarding"),
             "order": db_row.get("sort_order", 0),
             "actionLabel": _ACTION_LABELS.get(milestone_key) if status == "ACTION_REQUIRED" else None,
-            "subFlowId": None,
+            "sub_flow_id": None,
             "meta": meta or None,
         })
 
@@ -120,7 +120,7 @@ async def get_bootstrap(
 
     journey = {
         "programName": "Revival360",
-        "currentMilestoneId": current_ms_id,
+        "current_milestone_id": current_ms_id,
         "milestones": milestones,
     }
 
@@ -203,7 +203,7 @@ async def get_bootstrap(
             "gender": profile_row.get("sex"),
             "emergencyContact": None,
             "addresses": [],
-            "primaryAddressId": None,
+            "primary_address_id": None,
         }
 
     # --- Subscription — real data from user_plans + plans ---

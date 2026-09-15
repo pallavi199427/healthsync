@@ -6,10 +6,10 @@ from __future__ import annotations
 
 import json
 import logging
+import re
 import traceback
 from datetime import datetime
 from pathlib import Path
-from typing import Any
 
 from fastapi import APIRouter, Depends
 
@@ -33,13 +33,8 @@ from ..schemas.protocol import (
     SaveWeeklyTargetsRequest,
 )
 
-logger = logging.getLogger(__name__)
-router = APIRouter(prefix=api_path("protocol"), tags=["protocol"])
-
 # ──────────────────────────── Engine Imports ──────────────────────────────
 
-from ..protocol_engines.protocol_generator import generate_complete_protocol
-from ..protocol_engines.weekly_progression import calculate_weekly_progression
 from ..protocol_engines.macro_calculator import (
     calculate_protocol_macros,
     calculate_safe_deficit_range,
@@ -59,6 +54,11 @@ from ..protocol_engines.external_api_helper import (
     transform_baseline_to_form_data,
 )
 
+logger = logging.getLogger(__name__)
+router = APIRouter(prefix=api_path("protocol"), tags=["protocol"])
+
+_SAFE_IDENTIFIER_RE = re.compile(r"^[A-Za-z0-9_-]+$")
+
 
 # ──────────────────────────── External API Routes ────────────────────────
 
@@ -73,7 +73,7 @@ async def get_external_patients(actor: str = Depends(require_staff_actor)):
         raise
     except Exception as e:
         logger.error("Error fetching external patients: %s", e)
-        raise InternalServerError("Protocol generation failed")
+        raise InternalServerError("Protocol generation failed") from e
 
 
 @router.get("/external/health")
@@ -83,7 +83,7 @@ async def check_external_apis_health():
 
     def _check(url: str) -> bool:
         try:
-            return req.get(url, timeout=5, verify=False).status_code == 200
+            return req.get(url, timeout=5).status_code == 200
         except Exception:
             return False
 
@@ -119,7 +119,7 @@ async def get_patient_reports(patient_id: str, actor: str = Depends(require_staf
         raise
     except Exception as e:
         logger.error("Error fetching patient reports: %s", e)
-        raise InternalServerError("Protocol generation failed")
+        raise InternalServerError("Protocol generation failed") from e
 
 
 @router.get("/external/patient/{patient_id}/lifestyle-info")
@@ -127,16 +127,19 @@ async def get_patient_lifestyle_info(patient_id: str, actor: str = Depends(requi
     import requests as req
     from ..protocol_engines.protocol_config import API_PORT_8000_BASE
 
+    if not _SAFE_IDENTIFIER_RE.match(patient_id):
+        raise ValidationError("Invalid patient_id")
+
     try:
-        resp = req.get(f"{API_PORT_8000_BASE}{api_path(f'lifestyle-info/{patient_id}')}", verify=False, timeout=10)
+        resp = req.get(f"{API_PORT_8000_BASE}{api_path(f'lifestyle-info/{patient_id}')}", timeout=10)
         if resp.status_code == 404:
             raise NotFoundError("No lifestyle information found")
         resp.raise_for_status()
         return resp.json()
     except HealthSyncError:
         raise
-    except Exception:
-        raise InternalServerError("Protocol generation failed")
+    except Exception as e:
+        raise InternalServerError("Protocol generation failed") from e
 
 
 @router.get("/external/patient/{patient_id}/body-metrics/latest")
@@ -144,16 +147,19 @@ async def get_patient_body_metrics(patient_id: str, actor: str = Depends(require
     import requests as req
     from ..protocol_engines.protocol_config import API_PORT_8000_BASE
 
+    if not _SAFE_IDENTIFIER_RE.match(patient_id):
+        raise ValidationError("Invalid patient_id")
+
     try:
-        resp = req.get(f"{API_PORT_8000_BASE}{api_path(f'body-metrics/{patient_id}/latest')}", verify=False, timeout=10)
+        resp = req.get(f"{API_PORT_8000_BASE}{api_path(f'body-metrics/{patient_id}/latest')}", timeout=10)
         if resp.status_code == 404:
             raise NotFoundError("No body metrics found")
         resp.raise_for_status()
         return resp.json()
     except HealthSyncError:
         raise
-    except Exception:
-        raise InternalServerError("Protocol generation failed")
+    except Exception as e:
+        raise InternalServerError("Protocol generation failed") from e
 
 
 @router.get("/external/patient/{patient_id}/protocol/check")
@@ -161,15 +167,17 @@ async def check_patient_protocol(patient_id: str, actor: str = Depends(require_s
     try:
         result = check_existing_protocol(patient_id)
         return {"success": True, "patient_id": patient_id, **result}
-    except Exception:
-        raise InternalServerError("Protocol generation failed")
+    except Exception as e:
+        raise InternalServerError("Protocol generation failed") from e
 
 
 @router.get("/policy/{policy_name}")
-async def get_policy_json(policy_name: str):
-    _data_dir = Path(__file__).parent.parent / "protocol_engines"
-    policy_path = _data_dir / "relationships" / "policies" / f"{policy_name}.json"
-    if not policy_path.exists():
+async def get_policy_json(policy_name: str, actor: str = Depends(require_staff_actor)):
+    if not _SAFE_IDENTIFIER_RE.match(policy_name):
+        raise ValidationError("Invalid policy name")
+    _data_dir = (Path(__file__).parent.parent / "protocol_engines" / "relationships" / "policies").resolve()
+    policy_path = (_data_dir / f"{policy_name}.json").resolve()
+    if not policy_path.is_relative_to(_data_dir) or not policy_path.exists():
         raise NotFoundError("Policy not found")
     return json.loads(policy_path.read_text(encoding="utf-8"))
 
@@ -188,7 +196,7 @@ async def compute_now_endpoint(body: ComputeNowRequest, actor: str = Depends(req
         )
     except Exception as e:
         logger.error("compute_now error: %s\n%s", e, traceback.format_exc())
-        raise InternalServerError("Protocol generation failed")
+        raise InternalServerError("Protocol generation failed") from e
 
 
 @router.post("/score")
@@ -202,7 +210,7 @@ async def score_endpoint(body: ScoreRequest, actor: str = Depends(require_staff_
         )
     except Exception as e:
         logger.error("scoring error: %s\n%s", e, traceback.format_exc())
-        raise InternalServerError("Protocol generation failed")
+        raise InternalServerError("Protocol generation failed") from e
 
 
 # ──────────────────────────── Protocol Generation ────────────────────────
@@ -230,7 +238,7 @@ async def generate_complete_protocol_endpoint(
         )
     except Exception as e:
         logger.error("Protocol generation error: %s\n%s", e, traceback.format_exc())
-        raise InternalServerError("Protocol generation failed")
+        raise InternalServerError("Protocol generation failed") from e
 
 
 @router.post("/protocol/preview_params")
@@ -250,10 +258,10 @@ async def preview_protocol_params(body: PreviewProtocolParamsRequest, actor: str
             },
             "validation": macro_preview["validation"],
         }
-    except ValueError:
-        raise ValidationError("Invalid protocol request")
-    except Exception:
-        raise InternalServerError("Preview calculation failed")
+    except ValueError as e:
+        raise ValidationError("Invalid protocol request") from e
+    except Exception as e:
+        raise InternalServerError("Preview calculation failed") from e
 
 
 @router.post("/protocol/calculate_deficit_recommendations")
@@ -266,8 +274,8 @@ async def calculate_deficit_recommendations(body: DeficitRecommendationsRequest,
             "recommended": recs,
             "calculated_at": datetime.now().isoformat(),
         }
-    except Exception:
-        raise InternalServerError("Protocol generation failed")
+    except Exception as e:
+        raise InternalServerError("Protocol generation failed") from e
 
 
 @router.post("/protocol/analyze_supplements")
@@ -275,8 +283,8 @@ async def analyze_supplements_endpoint(body: AnalyzeSupplementsRequest, actor: s
     try:
         recs = analyze_supplement_needs(body.enhanced_baseline)
         return {"supplement_recommendations": recs, "analyzed_at": datetime.now().isoformat()}
-    except Exception:
-        raise InternalServerError("Protocol generation failed")
+    except Exception as e:
+        raise InternalServerError("Protocol generation failed") from e
 
 
 @router.post("/protocol/validate_baseline")
@@ -345,8 +353,8 @@ async def save_patient_protocol(patient_id: str, body: SaveProtocolRequest, acto
         raise
     except ExternalAPIError:
         raise
-    except Exception:
-        raise InternalServerError("Protocol generation failed")
+    except Exception as e:
+        raise InternalServerError("Protocol generation failed") from e
 
 
 @router.post("/patient/{patient_id}/weekly-targets/save")
@@ -360,5 +368,5 @@ async def save_patient_weekly_targets_protocol(patient_id: str, body: SaveWeekly
         raise
     except ExternalAPIError:
         raise
-    except Exception:
-        raise InternalServerError("Protocol generation failed")
+    except Exception as e:
+        raise InternalServerError("Protocol generation failed") from e

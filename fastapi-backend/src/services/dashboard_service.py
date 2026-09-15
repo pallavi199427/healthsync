@@ -110,14 +110,14 @@ class DashboardService:
     async def get_notes(self, user_id: int, include_deleted: bool = False) -> dict[str, Any]:
         try:
             rows = await self.repo.get_notes(user_id, include_deleted=include_deleted)
-            return {"userId": user_id, "count": len(rows), "notes": rows}
+            return {"user_id": user_id, "count": len(rows), "notes": rows}
         except Exception:
             logger.exception("Failed to fetch notes for patient %s", user_id)
-            return {"userId": user_id, "count": 0, "notes": []}
+            return {"user_id": user_id, "count": 0, "notes": []}
 
     async def create_note(self, body: NoteCreate, actor: str) -> dict[str, Any]:
         row = await self.repo.create_note(
-            user_id=body.userId,
+            user_id=body.user_id,
             note_type=body.noteType,
             title=body.title,
             content=body.content,
@@ -154,10 +154,10 @@ class DashboardService:
     async def get_note_stats(self, user_id: int) -> dict[str, Any]:
         try:
             row = await self.repo.get_note_stats(user_id)
-            return {"userId": user_id, "stats": row}
+            return {"user_id": user_id, "stats": row}
         except Exception:
             logger.exception("Failed to fetch note stats for patient %s", user_id)
-            return {"userId": user_id, "stats": {"total_notes": 0, "active_notes": 0}}
+            return {"user_id": user_id, "stats": {"total_notes": 0, "active_notes": 0}}
 
     async def get_daily_check(self, user_id: int) -> dict[str, bool]:
         row = await self.repo.get_daily_check(user_id)
@@ -190,7 +190,7 @@ class DashboardService:
     def _format_patient_info(cls, row: dict[str, Any], milestones: list[dict[str, Any]]) -> dict[str, Any]:
         return {
             "id": str(row["id"]),
-            "externalId": row["external_id"],
+            "external_id": row["external_id"],
             "name": row["display_name"] or f'User {row["id"]}',
             "age": cls._calculate_age(row.get("dob")),
             "dateOfBirth": cls._isoformat(row.get("dob")),

@@ -2,15 +2,15 @@ import { BACKEND_API_URL, apiUrl } from '../config/apiConfig';
 import { apiFetch } from './apiClient';
 
 export interface PlanInfo {
-  user_plan_id: number;
+  userPlanId: number;
   user_id: number;
   plan_id: number;
-  user_plan_status: string;
-  started_at: string | null;
-  expires_at: string | null;
+  userPlanStatus: string;
+  startedAt: string | null;
+  expiresAt: string | null;
   name: string;
-  duration_days: number;
-  price_inr: number;
+  durationDays: number;
+  priceInr: number;
   features: string[];
 }
 
@@ -20,11 +20,11 @@ export interface PaymentInfo {
   user_plan_id: number;
   razorpay_order_id: string | null;
   razorpay_payment_id: string | null;
-  amount_inr: number;
-  payment_method: string | null;
+  amountInr: number;
+  paymentMethod: string | null;
   note: string | null;
   status: string;
-  paid_at: string | null;
+  paidAt: string | null;
   created_at: string;
 }
 
@@ -33,12 +33,12 @@ export interface KitOrderInfo {
   user_id: number;
   user_plan_id: number;
   status: string;
-  is_replacement: boolean;
-  courier_name: string | null;
-  tracking_number: string | null;
-  tracking_url: string | null;
-  dispatched_at: string | null;
-  delivered_at: string | null;
+  isReplacement: boolean;
+  courierName: string | null;
+  trackingNumber: string | null;
+  trackingUrl: string | null;
+  dispatchedAt: string | null;
+  deliveredAt: string | null;
   created_at: string;
 }
 
@@ -47,23 +47,38 @@ export interface BloodTestInfo {
   user_id: number;
   user_plan_id: number;
   test_sequence: number;
-  vendor_name: string;
-  test_panel: string[] | null;
+  vendorName: string;
+  testPanel: string[] | null;
   status: string;
-  scheduled_at: string | null;
-  collected_at: string | null;
+  scheduledAt: string | null;
+  collectedAt: string | null;
   notes: string | null;
-  collection_address: { label?: string; [key: string]: unknown } | null;
+  collectionAddress: { label?: string; [key: string]: unknown } | null;
+  created_at: string;
+}
+
+export interface CallInfo {
+  id: number;
+  user_id: number;
+  user_plan_id: number;
+  callType: string;
+  status: string;
+  scheduledAt: string | null;
+  completedAt: string | null;
+  durationMinutes: number | null;
+  callerName: string | null;
+  outcome: string | null;
+  notes: string | null;
   created_at: string;
 }
 
 export interface DeviceInfo {
   user_id: string;
-  device_type: string;
+  deviceType: string;
   device_id: string;
   status: string;
-  battery_level: number | null;
-  mapped_at: string;
+  batteryLevel: number | null;
+  mappedAt: string;
 }
 
 export interface SupportSummary {
@@ -71,6 +86,7 @@ export interface SupportSummary {
   payments: PaymentInfo[];
   kit_orders: KitOrderInfo[];
   blood_tests: BloodTestInfo[];
+  calls: CallInfo[];
   devices: DeviceInfo[];
 }
 
@@ -125,6 +141,34 @@ export async function updateKitOrder(
   update: { status: string; courier_name?: string; tracking_number?: string; tracking_url?: string },
 ): Promise<KitOrderInfo> {
   return apiFetch(apiUrl(BACKEND_API_URL, `/dashboard/patient/${userId}/kit-orders/${kitOrderId}`), {
+    method: 'PATCH',
+    body: JSON.stringify(update),
+  });
+}
+
+export async function createWelcomeCall(
+  userId: string,
+  body: { user_plan_id: number; scheduled_at?: string },
+): Promise<CallInfo> {
+  return apiFetch(apiUrl(BACKEND_API_URL, `/dashboard/patient/${userId}/welcome-call`), {
+    method: 'POST',
+    body: JSON.stringify(body),
+  });
+}
+
+export async function updateWelcomeCall(
+  userId: string,
+  callId: number,
+  update: {
+    status: string;
+    outcome?: string;
+    notes?: string;
+    duration_minutes?: number;
+    caller_name?: string;
+    reason?: string;
+  },
+): Promise<CallInfo> {
+  return apiFetch(apiUrl(BACKEND_API_URL, `/dashboard/patient/${userId}/welcome-call/${callId}`), {
     method: 'PATCH',
     body: JSON.stringify(update),
   });
@@ -217,8 +261,8 @@ export async function assignDha(userId: string, dhaId: number | null): Promise<{
 export interface Plan {
   id: number;
   name: string;
-  duration_days: number;
-  price_inr: number;
+  durationDays: number;
+  priceInr: number;
   features: string[];
 }
 

@@ -29,7 +29,7 @@ class DeviceRepository(BaseRepository):
                 (
                     user_id,
                     data.get("sensorSerial"),
-                    data.get("deviceId"),
+                    data.get("device_id"),
                     data.get("vendor"),
                     data.get("pairedAt"),
                     data.get("pairedTz"),
@@ -64,7 +64,7 @@ class DeviceRepository(BaseRepository):
                     user_id,
                     data.get("bandSerial"),
                     data.get("name"),
-                    data.get("deviceId"),
+                    data.get("device_id"),
                     data.get("vendor"),
                     data.get("pairedAt"),
                     data.get("pairedTz"),
@@ -146,10 +146,10 @@ class DeviceRepository(BaseRepository):
             rows = await cur.fetchall()
             return [
                 {
-                    "userId": row["user_id"],
+                    "user_id": row["user_id"],
                     "mappedAt": row["mapped_at"],
                     "deviceType": row["device_type"],
-                    "deviceId": row["device_id"],
+                    "device_id": row["device_id"],
                     "sessionStartedAt": row["session_started_at"],
                     "expiresAt": row["expires_at"],
                     "status": row["status"],

@@ -73,7 +73,7 @@ class VoiceGlucoService:
 
     async def chat(self, request: VoiceGlucoChatRequest) -> VoiceGlucoChatResponse:
         intent = await self._classify(request.message)
-        user_id = request.userId or await self._find_default_user_id()
+        user_id = request.user_id or await self._find_default_user_id()
         window = await self._resolve_window(request, user_id, intent["metric"])
         patient = await self._get_patient(user_id)
 
@@ -88,12 +88,12 @@ class VoiceGlucoService:
 
         return VoiceGlucoChatResponse(
             intent=intent["intent"],
-            widgetId=result["widgetId"],
+            widget_id=result["widgetId"],
             spokenAnswer=spoken_answer,
             dataWindow=window,
             dataQuality=result["dataQuality"],
             widgetSpec=VoiceGlucoWidgetSpec(
-                widgetId=result["widgetId"],
+                widget_id=result["widgetId"],
                 title=result["title"],
                 data=result["data"],
             ),

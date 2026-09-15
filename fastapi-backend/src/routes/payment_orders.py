@@ -25,7 +25,7 @@ async def create_order(
     service: PaymentOrderService = Depends(get_payment_order_service),
 ):
     """Create a Razorpay order and store the local payment record."""
-    if actor.kind != "patient" or req.userId != actor.id:
+    if actor.kind != "patient" or req.user_id != actor.id:
         raise AuthorizationError("Cannot create an order for another user")
     return await service.create_order(req)
 
@@ -37,6 +37,6 @@ async def verify_payment(
     service: PaymentOrderService = Depends(get_payment_order_service),
 ):
     """Verify a Razorpay payment and activate the subscription."""
-    if actor.kind != "patient" or req.userId != actor.id:
+    if actor.kind != "patient" or req.user_id != actor.id:
         raise AuthorizationError("Cannot verify a payment for another user")
     return await service.verify_payment(req)

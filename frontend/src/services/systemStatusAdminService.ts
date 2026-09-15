@@ -6,7 +6,7 @@ export type CheckStatus = 'ok' | 'degraded' | 'down';
 export interface SystemCheck {
   status: CheckStatus;
   message: string;
-  latency_ms?: number;
+  latencyMs?: number;
   details?: Record<string, unknown>;
 }
 

@@ -1,9 +1,8 @@
 from __future__ import annotations
 
 import logging
-from typing import Optional
 
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends
 from ...constants import api_path
 from psycopg import AsyncConnection
 

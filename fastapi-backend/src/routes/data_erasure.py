@@ -69,7 +69,7 @@ async def request_erasure(
     )
 
     return {
-        "userId": user_id,
+        "user_id": user_id,
         "pendingErasureAt": now.isoformat(),
         "gracePeriodDays": ERASURE_GRACE_PERIOD_DAYS,
         "message": (
@@ -107,7 +107,7 @@ async def cancel_erasure(
         actor=actor, action="erasure.cancelled", resource_type="user", resource_id=user_id,
     )
 
-    return {"userId": user_id, "message": "Erasure request cancelled."}
+    return {"user_id": user_id, "message": "Erasure request cancelled."}
 
 
 @router.post("/{user_id}/finalize-erasure")

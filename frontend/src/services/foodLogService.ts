@@ -101,16 +101,16 @@ export function calculateDailyTotals(meals: Meal[]): DailySummary {
 function transformFoodItem(apiFoodItem: ApiFoodItem): FoodItem {
   return {
     name: apiFoodItem.name,
-    estimatedCalories: apiFoodItem.estimated_calories,
-    estimatedGrams: apiFoodItem.estimated_grams,
-    countOrServings: apiFoodItem.count_or_servings,
-    confidenceLevel: apiFoodItem.confidence_level as "High" | "Medium" | "Low",
-    preparationNotes: apiFoodItem.preparation_notes,
-    portionAssessment: apiFoodItem.portion_assessment,
-    nutritionalHighlights: apiFoodItem.nutritional_highlights,
+    estimatedCalories: apiFoodItem.estimatedCalories,
+    estimatedGrams: apiFoodItem.estimatedGrams,
+    countOrServings: apiFoodItem.countOrServings,
+    confidenceLevel: apiFoodItem.confidenceLevel as "High" | "Medium" | "Low",
+    preparationNotes: apiFoodItem.preparationNotes,
+    portionAssessment: apiFoodItem.portionAssessment,
+    nutritionalHighlights: apiFoodItem.nutritionalHighlights,
     calorieRange: {
-      minimum: apiFoodItem.calorie_range.minimum,
-      maximum: apiFoodItem.calorie_range.maximum
+      minimum: apiFoodItem.calorieRange.minimum,
+      maximum: apiFoodItem.calorieRange.maximum
     }
   };
 }
@@ -120,27 +120,27 @@ function transformFoodItem(apiFoodItem: ApiFoodItem): FoodItem {
  */
 export function transformMealsResponse(apiResponse: ApiMealResponse): MealsResponse {
   const meals: Meal[] = apiResponse.meals.map(apiMeal => ({
-    mealId: apiMeal.meal_id,
-    userId: apiMeal.user_id,
+    mealId: apiMeal.mealId,
+    userId: apiMeal.userId,
     timestamp: apiMeal.timestamp,
     timeFormatted: formatMealTime(apiMeal.timestamp),
     mealPeriod: getMealPeriod(apiMeal.timestamp),
-    imageUrl: apiMeal.image_url,
-    isProcessed: apiMeal.is_processed,
+    imageUrl: apiMeal.imageUrl,
+    isProcessed: apiMeal.isProcessed,
     note: apiMeal.note,
     nutrients: {
       calories: apiMeal.nutrients?.calories || 0,
-      proteinG: apiMeal.nutrients?.protein_g || 0,
-      carbsG: apiMeal.nutrients?.carbs_g || 0,
-      fiberG: apiMeal.nutrients?.fiber_g || 0,
-      sugarG: apiMeal.nutrients?.sugar_g || 0,
-      fatG: apiMeal.nutrients?.fat_g || 0,
-      satFatG: apiMeal.nutrients?.sat_fat_g || 0,
-      unsatFatG: apiMeal.nutrients?.unsat_fat_g || 0
+      proteinG: apiMeal.nutrients?.proteinG || 0,
+      carbsG: apiMeal.nutrients?.carbsG || 0,
+      fiberG: apiMeal.nutrients?.fiberG || 0,
+      sugarG: apiMeal.nutrients?.sugarG || 0,
+      fatG: apiMeal.nutrients?.fatG || 0,
+      satFatG: apiMeal.nutrients?.satFatG || 0,
+      unsatFatG: apiMeal.nutrients?.unsatFatG || 0
     },
-    foodItems: apiMeal.food_items ? apiMeal.food_items.map(transformFoodItem) : [],
+    foodItems: apiMeal.foodItems ? apiMeal.foodItems.map(transformFoodItem) : [],
     service: apiMeal.service,
-    updatedAt: apiMeal.meal_updated_at
+    updatedAt: apiMeal.mealUpdatedAt
   }));
 
   const dailySummary = calculateDailyTotals(meals);

@@ -2,7 +2,6 @@
 
 from .delegate import get_policy
 from datetime import datetime, timedelta
-import logging
 
 def optimize_daily_schedule(medications, supplements, lifestyle_constraints, meal_distribution=None):
     """
@@ -87,17 +86,17 @@ def create_initial_schedule(all_items, config):
     """
     time_slots = config["time_slots"]
     initial_schedule = {slot: [] for slot in time_slots.keys()}
-    
+
     for item in all_items:
         # Get preferred timing
         timing_preferences = item["timing_preference"]
-        
+
         # Find best time slot
         best_slot = find_best_time_slot(timing_preferences, time_slots)
-        
+
         # Add to schedule
         initial_schedule[best_slot].append(item)
-    
+
     return initial_schedule
 
 def find_best_time_slot(timing_preferences, time_slots):
@@ -107,7 +106,7 @@ def find_best_time_slot(timing_preferences, time_slots):
     # Priority mapping for timing preferences
     timing_mapping = {
         "morning_fasting": "morning_fasting",
-        "with_breakfast": "with_breakfast", 
+        "with_breakfast": "with_breakfast",
         "morning": "with_breakfast",
         "afternoon": "afternoon",
         "with_dinner": "with_dinner",
@@ -115,12 +114,12 @@ def find_best_time_slot(timing_preferences, time_slots):
         "bedtime": "bedtime",
         "with_meals": "with_breakfast"  # Default to breakfast
     }
-    
+
     # Find first matching preference
     for preference in timing_preferences:
         if preference in timing_mapping:
             return timing_mapping[preference]
-    
+
     # Default to with_breakfast
     return "with_breakfast"
 
@@ -130,28 +129,28 @@ def resolve_timing_conflicts(schedule, config):
     """
     interaction_rules = config["interaction_spacing"]
     conflict_free_schedule = {}
-    
+
     for time_slot, items in schedule.items():
         if len(items) <= 1:
             conflict_free_schedule[time_slot] = items
             continue
-        
+
         # Check for interactions between items in same time slot
         conflicts = find_interactions(items, interaction_rules)
-        
+
         if not conflicts:
             conflict_free_schedule[time_slot] = items
         else:
             # Move conflicting items to different time slots
             resolved_items, moved_items = resolve_conflicts(items, conflicts, config)
             conflict_free_schedule[time_slot] = resolved_items
-            
+
             # Place moved items in alternative slots
             for moved_item, alternative_slot in moved_items:
                 if alternative_slot not in conflict_free_schedule:
                     conflict_free_schedule[alternative_slot] = []
                 conflict_free_schedule[alternative_slot].append(moved_item)
-    
+
     return conflict_free_schedule
 
 def find_interactions(items, interaction_rules):
@@ -159,12 +158,12 @@ def find_interactions(items, interaction_rules):
     Find interaction conflicts between items in the same time slot
     """
     conflicts = []
-    
+
     for i, item1 in enumerate(items):
-        for j, item2 in enumerate(items[i+1:], i+1):
+        for _j, item2 in enumerate(items[i+1:], i+1):
             # Check if these items have spacing requirements
-            for rule_name, rule_details in interaction_rules.items():
-                if (item1["name"] in rule_details["medications"] and 
+            for _rule_name, rule_details in interaction_rules.items():
+                if (item1["name"] in rule_details["medications"] and
                     item2["name"] in rule_details["medications"]):
                     conflicts.append({
                         "item1": item1,
@@ -172,7 +171,7 @@ def find_interactions(items, interaction_rules):
                         "rule": rule_details,
                         "spacing_hours": rule_details["spacing_hours"]
                     })
-    
+
     return conflicts
 
 def resolve_conflicts(items, conflicts, config):
@@ -181,7 +180,7 @@ def resolve_conflicts(items, conflicts, config):
     """
     resolved_items = items.copy()
     moved_items = []
-    
+
     for conflict in conflicts:
         # Move the less critical item (supplements over prescriptions)
         if conflict["item1"]["category"] == "supplement":
@@ -191,34 +190,33 @@ def resolve_conflicts(items, conflicts, config):
         else:
             # Both prescriptions - move the one with more flexible timing
             item_to_move = conflict["item2"]  # Arbitrary choice
-        
+
         # Find alternative time slot
         alternative_slot = find_alternative_slot(item_to_move, config)
-        
+
         # Remove from current slot and mark for moving
         if item_to_move in resolved_items:
             resolved_items.remove(item_to_move)
             moved_items.append((item_to_move, alternative_slot))
-    
+
     return resolved_items, moved_items
 
 def find_alternative_slot(item, config):
     """
     Find alternative time slot for moved item
     """
-    time_slots = list(config["time_slots"].keys())
     current_preferences = item["timing_preference"]
-    
+
     # Try to find next best slot based on item characteristics
     if item["food_requirement"] == "with_food":
         meal_slots = ["with_breakfast", "with_dinner"]
         for slot in meal_slots:
             if slot not in current_preferences:
                 return slot
-    
+
     if item["food_requirement"] == "fasting":
         return "morning_fasting"
-    
+
     # Default alternative
     return "afternoon"
 
@@ -242,14 +240,14 @@ def apply_lifestyle_constraints(schedule, lifestyle_constraints):
 
     # Calculate actual times for each slot
     time_mappings = calculate_actual_times(wake_time, work_start, sleep_time, config)
-    
+
     # Adjust schedule if any times conflict with constraints
     adjusted_schedule = {}
-    
+
     for time_slot, items in schedule.items():
         if not items:  # Skip empty slots
             continue
-            
+
         actual_time = time_mappings.get(time_slot)
         if actual_time and is_time_feasible(actual_time, lifestyle_constraints):
             adjusted_schedule[time_slot] = {
@@ -264,9 +262,9 @@ def apply_lifestyle_constraints(schedule, lifestyle_constraints):
                 "items": items,
                 "time": alternative_time,
                 "feasible": False,
-                "note": f"Adjusted from optimal timing due to schedule constraints"
+                "note": "Adjusted from optimal timing due to schedule constraints"
             }
-    
+
     return adjusted_schedule
 def parse_time_str(time_str):
     for fmt in ("%H:%M", "%H:%M:%S"):
@@ -284,25 +282,25 @@ def calculate_actual_times(wake_time, work_start, sleep_time, config):
     wake_dt = parse_time_str(wake_time)
     work_dt = parse_time_str(work_start)
     sleep_dt = parse_time_str(sleep_time)
-    
+
     time_mappings = {}
-    
+
     # Morning fasting: 30-60 minutes after wake up
     time_mappings["morning_fasting"] = (wake_dt + timedelta(minutes=30)).strftime("%H:%M")
-    
+
     # With breakfast: 60-90 minutes after wake up
     time_mappings["with_breakfast"] = (wake_dt + timedelta(minutes=75)).strftime("%H:%M")
-    
+
     # Afternoon: Mid-afternoon, avoiding work conflicts
     afternoon_time = max(work_dt + timedelta(hours=4), datetime.strptime("13:00", "%H:%M"))
     time_mappings["afternoon"] = afternoon_time.strftime("%H:%M")
-    
+
     # With dinner: 2-3 hours before sleep
     time_mappings["with_dinner"] = (sleep_dt - timedelta(hours=2.5)).strftime("%H:%M")
-    
+
     # Bedtime: 30-60 minutes before sleep
     time_mappings["bedtime"] = (sleep_dt - timedelta(minutes=45)).strftime("%H:%M")
-    
+
     return time_mappings
 
 def is_time_feasible(time_str, lifestyle_constraints):
@@ -311,17 +309,17 @@ def is_time_feasible(time_str, lifestyle_constraints):
     """
     # Simple feasibility check - can be enhanced
     work_schedule = lifestyle_constraints.get("work_schedule", "09:00-17:00")
-    
+
     if "-" in work_schedule:
         work_start, work_end = work_schedule.split("-")
         work_start_dt = datetime.strptime(work_start, "%H:%M")
         work_end_dt = datetime.strptime(work_end, "%H:%M")
         time_dt = datetime.strptime(time_str, "%H:%M")
-        
+
         # Check if time falls during work hours
         if work_start_dt <= time_dt <= work_end_dt:
             return False
-    
+
     return True
 
 def find_feasible_time(time_slot, lifestyle_constraints, config):
@@ -330,14 +328,14 @@ def find_feasible_time(time_slot, lifestyle_constraints, config):
     """
     # Simple logic - can be enhanced
     work_schedule = lifestyle_constraints.get("work_schedule", "09:00-17:00")
-    
+
     if time_slot == "afternoon" and "-" in work_schedule:
         work_end = work_schedule.split("-")[1]
         # Schedule after work
         work_end_dt = datetime.strptime(work_end, "%H:%M")
         alternative_dt = work_end_dt + timedelta(minutes=30)
         return alternative_dt.strftime("%H:%M")
-    
+
     # Default return original mapping
     return config["default_times"].get(time_slot, "12:00")
 
@@ -413,11 +411,6 @@ def get_time_of_day_category(time_str, wake_time=None, sleep_time=None):
         wake_min = int(wake_parts[1]) if len(wake_parts) > 1 else 0
         wake_minutes = wake_hour * 60 + wake_min
 
-        sleep_parts = sleep_time.split(':')
-        sleep_hour = int(sleep_parts[0])
-        sleep_min = int(sleep_parts[1]) if len(sleep_parts) > 1 else 0
-        sleep_minutes = sleep_hour * 60 + sleep_min
-
         # Calculate boundaries based on wake time
         # Morning: wake to wake+6hrs
         morning_end = wake_minutes + (6 * 60)
@@ -460,7 +453,7 @@ def get_time_of_day_category(time_str, wake_time=None, sleep_time=None):
         # Everything else is night
         return "night"
 
-    except Exception as e:
+    except Exception:
         return "morning"  # Default fallback
 
 def format_medication_schedule(optimized_schedule, meal_distribution=None, lifestyle_constraints=None):
@@ -493,7 +486,7 @@ def format_medication_schedule(optimized_schedule, meal_distribution=None, lifes
 
     # First, handle medications with user-specified times OR frequency patterns
     user_timed_medications = []
-    for slot_key, slot_data in optimized_schedule.items():
+    for _slot_key, slot_data in optimized_schedule.items():
         if "items" in slot_data:
             for item in slot_data["items"]:
                 # Handle medications with specific times
@@ -513,7 +506,7 @@ def format_medication_schedule(optimized_schedule, meal_distribution=None, lifes
                                 "type": item["category"],  # "prescription" or "supplement"
                                 "emoji": get_medication_emoji(item["name"], item["category"]),
                                 "reason": "Medication" if item["category"] == "prescription" else "Supplement",
-                                "instructions": f"Take as prescribed"
+                                "instructions": "Take as prescribed"
                             }]
                         })
 
@@ -662,14 +655,14 @@ def get_medication_emoji(med_name, category):
     """
     emoji_map = {
         "metformin": "💊",
-        "r_ala": "💊", 
+        "r_ala": "💊",
         "omega3": "🐟",
         "vitamin_d3_k2": "☀",
         "magnesium_glycinate": "🌙",
         "b12_methylcobalamin": "💊",
         "coq10": "⚡"
     }
-    
+
     return emoji_map.get(med_name, "💊" if category == "prescription" else "🟡")
 
 def get_medication_reason(med_name):
@@ -679,13 +672,13 @@ def get_medication_reason(med_name):
     reasons = {
         "metformin": "Blood sugar control",
         "r_ala": "Antioxidant, insulin sensitivity, relieves neuropathy",
-        "omega3": "Anti-inflammatory, reduces triglycerides, improves cardiovascular health", 
+        "omega3": "Anti-inflammatory, reduces triglycerides, improves cardiovascular health",
         "vitamin_d3_k2": "Supports vascular health, reduces calcification, improves insulin sensitivity",
         "magnesium_glycinate": "Relaxes vascular smooth muscle, improves endothelial function, insulin cofactor",
         "b12_methylcobalamin": "Energy metabolism, prevents metformin-induced deficiency",
         "coq10": "Mitochondrial support, glucose uptake, statin-related muscle protection"
     }
-    
+
     return reasons.get(med_name, "Health optimization")
 
 def get_timing_instructions(time_slot, item):
@@ -693,15 +686,15 @@ def get_timing_instructions(time_slot, item):
     Get specific timing instructions for medication/supplement
     """
     instructions = {
-        "morning_fasting": f"Take on empty stomach, 45 min before breakfast",
-        "with_breakfast": f"Take with breakfast",
-        "afternoon": f"Take with or without food", 
-        "with_dinner": f"Take with dinner",
-        "bedtime": f"Take before bedtime"
+        "morning_fasting": "Take on empty stomach, 45 min before breakfast",
+        "with_breakfast": "Take with breakfast",
+        "afternoon": "Take with or without food",
+        "with_dinner": "Take with dinner",
+        "bedtime": "Take before bedtime"
     }
-    
+
     base_instruction = instructions.get(time_slot, "Take as directed")
-    
+
     # Add specific notes for certain medications
     if item["name"] == "magnesium_glycinate":
         return "Take before bedtime"
@@ -709,7 +702,7 @@ def get_timing_instructions(time_slot, item):
         return "Take on empty stomach, 45 min before breakfast"
     elif "omega3" in item["name"]:
         return "Take after breakfast"
-    
+
     return base_instruction
 
 def get_medication_spacing(med_name, timing_rules):

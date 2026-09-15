@@ -18,7 +18,7 @@ from __future__ import annotations
 
 import logging
 from datetime import datetime, timedelta, timezone
-from typing import Any, Optional
+from typing import Optional
 
 from psycopg import AsyncConnection
 
@@ -254,7 +254,6 @@ class PhaseEngineService:
         vfa_ok      = (vfa is not None and vfa_thresh is not None and vfa <= vfa_thresh)
 
         # No excessive weight regression from Phase 2 minimum
-        baseline_w  = targets.get("baseline_weight_kg")
         phase2_min_w= targets.get("phase2_achieved_min_weight_kg")  # written at Phase 2 exit
         current_w   = data.get("latest_weight_kg")
         if phase2_min_w and current_w:

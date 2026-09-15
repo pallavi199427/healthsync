@@ -320,9 +320,9 @@ class QuestionnaireRepository(BaseRepository):
             session = await cur.fetchone()
             if not session:
                 return None
-            
+
             session_dict = dict(session)
-            
+
             await cur.execute(
                 """
                 SELECT question_id, answer_id, answer, dha_id
@@ -347,9 +347,8 @@ class QuestionnaireRepository(BaseRepository):
             async with self.conn.cursor() as cur:
                 if status:
                     # Only set completed_at if changing to SUBMITTED
-                    completed_at_val = "NOW()" if status == "SUBMITTED" else "completed_at"
                     await cur.execute(
-                        f"""
+                        """
                         UPDATE questionnaire_sessions
                         SET status = %s,
                             updated_at = NOW(),
@@ -358,7 +357,7 @@ class QuestionnaireRepository(BaseRepository):
                         """,
                         (status, status, session_id, user_id)
                     )
-                    
+
                 if answers is not None:
                     # Update answers associated with this session
                     for ans in answers:
@@ -382,7 +381,7 @@ class QuestionnaireRepository(BaseRepository):
                                 ans.get("answer")
                             )
                         )
-                
+
         return await self.get_session(session_id, user_id)
 
     async def get_user_sessions(
@@ -866,7 +865,7 @@ class QuestionnaireRepository(BaseRepository):
     async def get_questionnaire_template(self) -> List[Dict[str, Any]]:
         """Fetch all questionnaire topics and their associated questions."""
         query = """
-            SELECT 
+            SELECT
                 qt.topic_id, qt.topic_name, qt.topic_order,
                 qq.question_id, qq.description as text, qq.optional_type,
                 qq.optionals, qq.question_order, qq.is_mandatory, qq.metadata

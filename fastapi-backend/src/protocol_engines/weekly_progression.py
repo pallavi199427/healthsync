@@ -59,7 +59,7 @@ def extract_baseline_metrics(patient_profile):
     """
     demographics = patient_profile["demographics"]
     metabolic = patient_profile["metabolic_baseline"]
-    
+
     # Use default values if metrics not available (common in real clinical settings)
     baseline = {
         "weight_kg": demographics["weight_kg"],
@@ -71,7 +71,7 @@ def extract_baseline_metrics(patient_profile):
         "ttb_min": 295, # Typical baseline time to baseline
         "lc_z": -0.2    # Typical baseline liver chatter
     }
-    
+
     return baseline
 
 def calculate_total_projections(baseline_metrics, daily_deficit, duration_weeks):
@@ -79,19 +79,19 @@ def calculate_total_projections(baseline_metrics, daily_deficit, duration_weeks)
     Calculate total expected changes using existing curve relationships
     """
     energy = get_policy("energy")
-    
+
     # Calculate total weight and body fat loss using existing energy model
     # Note: daily_deficit is already negative (e.g., -600), so gross_deficit will be negative
     days = duration_weeks * 7
     gross_deficit = daily_deficit * days
     fat_kg_loss = gross_deficit / energy["kcal_per_kg_fat"] * energy["adaptation_factor"]
     delta_bodyfat_pct = (fat_kg_loss / max(1e-6, baseline_metrics["weight_kg"])) * 100.0
-    
+
     # Use existing curves to project metabolic improvements
     projections = {}
     projections["delta_weight_kg"] = fat_kg_loss
     projections["delta_bodyfat_pct"] = delta_bodyfat_pct
-    
+
     # Use existing curve interpolation from interim.py
     projections["delta_ttb_min"] = _interp_table(
         get_curve("fatpct_to_ttb_delta"), "delta_bodyfat_pct", "delta_ttb_min", delta_bodyfat_pct
@@ -280,21 +280,21 @@ def detect_weekly_milestones(week, week_targets, baseline_metrics, patient_profi
     """
     Detect milestones and clinical decision points for specific week
     """
-    config = get_policy("milestone_triggers")
+    get_policy("milestone_triggers")
     milestones = []
-    
+
     # Medication review milestones
     if week % 4 == 0:  # Every 4 weeks
         hba1c_improvement = baseline_metrics["hba1c_pct"] - week_targets["hba1c_pct"]
         fbg_improvement = baseline_metrics["fbg_mgdl"] - week_targets["fbg_mgdl"]
-        
+
         if hba1c_improvement >= 0.5 or fbg_improvement >= 20:
             milestones.append({
                 "type": "medication_review",
                 "description": "Consider medication dose reduction due to glucose improvement",
                 "trigger": f"HbA1c improved by {hba1c_improvement:.1f}% or FBG improved by {fbg_improvement:.0f} mg/dL"
             })
-    
+
     # Phase transition milestones
     if week == 8:
         if week_targets["hba1c_pct"] < 7.0:
@@ -303,7 +303,7 @@ def detect_weekly_milestones(week, week_targets, baseline_metrics, patient_profi
                 "description": "Consider transition from intensive to moderate phase",
                 "trigger": "HbA1c below 7.0% at week 8"
             })
-    
+
     # Remission assessment milestone
     if week == duration_weeks:
         remission_criteria = get_policy("remission")
@@ -315,20 +315,20 @@ def detect_weekly_milestones(week, week_targets, baseline_metrics, patient_profi
                 "description": "Patient meets criteria for diabetes remission evaluation",
                 "trigger": "HbA1c and fasting glucose in remission range"
             })
-    
+
     # Weight loss rate milestones
     weeks_elapsed = week
     if weeks_elapsed >= 4:
         expected_weight_loss = (baseline_metrics["weight_kg"] - week_targets["weight_kg"])
         weekly_rate = expected_weight_loss / weeks_elapsed
-        
+
         if weekly_rate > 1.2:  # > 1.2 kg/week average
             milestones.append({
                 "type": "safety_review",
                 "description": "Weight loss rate above target - consider calorie increase",
                 "trigger": f"Average weight loss {weekly_rate:.1f} kg/week"
             })
-    
+
     return milestones
 
 def determine_monitoring_requirements(week, week_targets, patient_profile):
@@ -340,21 +340,21 @@ def determine_monitoring_requirements(week, week_targets, patient_profile):
         "weight_check": "weekly",
         "medication_review": False
     }
-    
+
     # Enhanced monitoring at key weeks
     if week % 4 == 0:  # Every 4 weeks
         base_monitoring["lab_tests"] = ["hba1c", "basic_metabolic_panel"]
         base_monitoring["medication_review"] = True
-    
+
     # Additional monitoring based on risk factors
     egfr = patient_profile["metabolic_baseline"].get("egfr", 90)
     if egfr < 60:
         base_monitoring["kidney_monitoring"] = "monthly_creatinine_egfr"
-    
+
     age = patient_profile["demographics"]["age"]
     if age > 65:
         base_monitoring["safety_check"] = "enhanced_symptom_monitoring"
-    
+
     return base_monitoring
 
 def calculate_overall_projections(baseline_metrics, total_projections, duration_weeks):
@@ -389,7 +389,7 @@ def estimate_remission_probability(baseline_metrics, total_projections):
     # Simple model based on expected HbA1c improvement
     final_hba1c = baseline_metrics["hba1c_pct"] + total_projections["delta_hba1c_pct"]
     hba1c_improvement = -total_projections["delta_hba1c_pct"]
-    
+
     # Probability increases with greater HbA1c improvement and lower final HbA1c
     if final_hba1c <= 6.0:
         probability = 0.9
@@ -399,13 +399,13 @@ def estimate_remission_probability(baseline_metrics, total_projections):
         probability = 0.5
     else:
         probability = 0.25
-    
+
     # Adjust based on magnitude of improvement
     if hba1c_improvement >= 2.0:
         probability = min(0.95, probability + 0.1)
     elif hba1c_improvement >= 1.5:
         probability = min(0.9, probability + 0.05)
-    
+
     return probability
 
 def calculate_program_safety_score(baseline_metrics, total_projections, duration_weeks):

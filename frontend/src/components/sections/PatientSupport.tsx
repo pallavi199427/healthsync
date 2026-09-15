@@ -8,6 +8,8 @@ import {
   recordManualPayment,
   createKitOrder,
   updateKitOrder,
+  createWelcomeCall,
+  updateWelcomeCall,
   scheduleBloodTest,
   updateBloodTest,
   uploadLabReport,
@@ -67,6 +69,14 @@ export function PatientSupport({ patient, config }: PatientSupportProps) {
   const [ktCourier, setKtCourier] = useState('');
   const [ktTracking, setKtTracking] = useState('');
   const [ktUrl, setKtUrl] = useState('');
+
+  const [editCallId, setEditCallId] = useState<number | null>(null);
+  const [callStatus, setCallStatus] = useState('completed');
+  const [callOutcome, setCallOutcome] = useState('');
+  const [callNotes, setCallNotes] = useState('');
+  const [callDuration, setCallDuration] = useState('');
+  const [callCallerName, setCallCallerName] = useState('');
+  const [callReason, setCallReason] = useState('');
 
   const [btVendor, setBtVendor] = useState(VENDOR_CATALOG[0]);
   const [btVendorOther, setBtVendorOther] = useState('');
@@ -140,10 +150,10 @@ export function PatientSupport({ patient, config }: PatientSupportProps) {
             <div className="pts-plan-row">
               <div>
                 <strong>{plan.name}</strong>
-                <span className={`pts-status-pill pts-status-${plan.user_plan_status}`}>{plan.user_plan_status}</span>
+                <span className={`pts-status-pill pts-status-${plan.userPlanStatus}`}>{plan.userPlanStatus}</span>
               </div>
               <div className="pts-plan-meta">
-                {formatMoney(plan.price_inr)} · {plan.duration_days} days · started {formatDate(plan.started_at)} · expires {formatDate(plan.expires_at)}
+                {formatMoney(plan.priceInr)} · {plan.durationDays} days · started {formatDate(plan.startedAt)} · expires {formatDate(plan.expiresAt)}
               </div>
             </div>
             <input
@@ -153,22 +163,22 @@ export function PatientSupport({ patient, config }: PatientSupportProps) {
               onChange={e => setPlanReason(e.target.value)}
             />
             <div className="pts-actions">
-              {plan.user_plan_status !== 'active' && (
+              {plan.userPlanStatus !== 'active' && (
                 <button
                   disabled={busy}
                   onClick={() => void withBusy(async () => {
-                    await activatePlan(patient.id, plan.user_plan_id, planReason || undefined);
+                    await activatePlan(patient.id, plan.userPlanId, planReason || undefined);
                     setPlanReason('');
                   })}
                 >
                   Activate Plan
                 </button>
               )}
-              {plan.user_plan_status === 'active' && (
+              {plan.userPlanStatus === 'active' && (
                 <button
                   disabled={busy}
                   onClick={() => void withBusy(async () => {
-                    await expirePlan(patient.id, plan.user_plan_id, planReason || undefined);
+                    await expirePlan(patient.id, plan.userPlanId, planReason || undefined);
                     setPlanReason('');
                   })}
                 >
@@ -184,7 +194,7 @@ export function PatientSupport({ patient, config }: PatientSupportProps) {
               <select value={selectedPlanId} onChange={e => setSelectedPlanId(e.target.value ? Number(e.target.value) : '')}>
                 <option value="">Select a plan…</option>
                 {plans.map(p => (
-                  <option key={p.id} value={p.id}>{p.name} — {formatMoney(p.price_inr)}</option>
+                  <option key={p.id} value={p.id}>{p.name} — {formatMoney(p.priceInr)}</option>
                 ))}
               </select>
               <input
@@ -216,11 +226,11 @@ export function PatientSupport({ patient, config }: PatientSupportProps) {
               {(summary?.payments || []).map(p => (
                 <Fragment key={p.id}>
                   <tr>
-                    <td>{formatMoney(p.amount_inr)}</td>
+                    <td>{formatMoney(p.amountInr)}</td>
                     <td><span className={`pts-status-pill pts-status-${p.status}`}>{p.status}</span></td>
-                    <td>{p.payment_method || '—'}</td>
+                    <td>{p.paymentMethod || '—'}</td>
                     <td>{p.note || '—'}</td>
-                    <td>{formatDate(p.paid_at)}</td>
+                    <td>{formatDate(p.paidAt)}</td>
                     <td>
                       {p.status === 'captured' && (
                         <button
@@ -246,7 +256,7 @@ export function PatientSupport({ patient, config }: PatientSupportProps) {
                             className="pts-refund-btn"
                             disabled={busy || !refundReason.trim()}
                             onClick={() => void withBusy(async () => {
-                              await requestRefund(patient.id, p.id, p.amount_inr, refundReason);
+                              await requestRefund(patient.id, p.id, p.amountInr, refundReason);
                               setRefundOpenFor(null);
                               setRefundReason('');
                             })}
@@ -282,7 +292,7 @@ export function PatientSupport({ patient, config }: PatientSupportProps) {
               disabled={busy || !plan || !mpAmount}
               onClick={() => void withBusy(async () => {
                 await recordManualPayment(patient.id, {
-                  user_plan_id: plan!.user_plan_id,
+                  user_plan_id: plan!.userPlanId,
                   amount: Number(mpAmount),
                   method: mpMethod,
                   note: mpNote || undefined,
@@ -311,12 +321,12 @@ export function PatientSupport({ patient, config }: PatientSupportProps) {
               {(summary?.kit_orders || []).map(k => (
                 <Fragment key={k.id}>
                   <tr>
-                    <td>{k.is_replacement ? 'Replacement' : 'Initial'}</td>
+                    <td>{k.isReplacement ? 'Replacement' : 'Initial'}</td>
                     <td><span className={`pts-status-pill pts-status-${k.status}`}>{k.status}</span></td>
-                    <td>{k.courier_name || '—'}</td>
-                    <td>{k.tracking_number ? (k.tracking_url ? <a href={k.tracking_url} target="_blank" rel="noreferrer">{k.tracking_number}</a> : k.tracking_number) : '—'}</td>
-                    <td>{formatDate(k.dispatched_at)}</td>
-                    <td>{formatDate(k.delivered_at)}</td>
+                    <td>{k.courierName || '—'}</td>
+                    <td>{k.trackingNumber ? (k.trackingUrl ? <a href={k.trackingUrl} target="_blank" rel="noreferrer">{k.trackingNumber}</a> : k.trackingNumber) : '—'}</td>
+                    <td>{formatDate(k.dispatchedAt)}</td>
+                    <td>{formatDate(k.deliveredAt)}</td>
                     <td>
                       <button
                         disabled={busy}
@@ -324,9 +334,9 @@ export function PatientSupport({ patient, config }: PatientSupportProps) {
                           if (editKitOrderId === k.id) { setEditKitOrderId(null); return; }
                           setEditKitOrderId(k.id);
                           setKtStatus(k.status === 'pending' ? 'dispatched' : k.status);
-                          setKtCourier(k.courier_name || '');
-                          setKtTracking(k.tracking_number || '');
-                          setKtUrl(k.tracking_url || '');
+                          setKtCourier(k.courierName || '');
+                          setKtTracking(k.trackingNumber || '');
+                          setKtUrl(k.trackingUrl || '');
                         }}
                       >
                         {editKitOrderId === k.id ? 'Cancel' : 'Update'}
@@ -373,10 +383,99 @@ export function PatientSupport({ patient, config }: PatientSupportProps) {
             <button
               disabled={busy}
               onClick={() => void withBusy(() =>
-                createKitOrder(patient.id, { user_plan_id: plan.user_plan_id, is_replacement: (summary?.kit_orders.length || 0) > 0 }).then(() => undefined)
+                createKitOrder(patient.id, { user_plan_id: plan.userPlanId, is_replacement: (summary?.kit_orders.length || 0) > 0 }).then(() => undefined)
               )}
             >
               {(summary?.kit_orders.length || 0) > 0 ? 'Send Replacement Kit' : 'Create Kit Order'}
+            </button>
+          </div>
+        )}
+      </section>
+
+      {/* Welcome Call */}
+      <section className="pts-section">
+        <h3 className="pts-section-title">Welcome Call</h3>
+        <div className="pts-table-wrap">
+          <table className="pts-table">
+            <thead><tr><th>Status</th><th>Scheduled</th><th>Completed</th><th>Caller</th><th>Outcome</th><th>Action</th></tr></thead>
+            <tbody>
+              {(summary?.calls || []).filter(c => c.callType === 'welcome_call').length === 0 && (
+                <tr><td colSpan={6} className="pts-empty-row">No welcome call logged</td></tr>
+              )}
+              {(summary?.calls || []).filter(c => c.callType === 'welcome_call').map(c => (
+                <Fragment key={c.id}>
+                  <tr>
+                    <td><span className={`pts-status-pill pts-status-${c.status}`}>{c.status}</span></td>
+                    <td>{formatDateTime(c.scheduledAt)}</td>
+                    <td>{formatDateTime(c.completedAt)}</td>
+                    <td>{c.callerName || '—'}</td>
+                    <td>{c.outcome || '—'}</td>
+                    <td>
+                      <button
+                        disabled={busy}
+                        onClick={() => {
+                          if (editCallId === c.id) { setEditCallId(null); return; }
+                          setEditCallId(c.id);
+                          setCallStatus(c.status === 'completed' ? 'pending' : 'completed');
+                          setCallOutcome(c.outcome || '');
+                          setCallNotes(c.notes || '');
+                          setCallDuration(c.durationMinutes ? String(c.durationMinutes) : '');
+                          setCallCallerName(c.callerName || '');
+                          setCallReason('');
+                        }}
+                      >
+                        {editCallId === c.id ? 'Cancel' : (c.status === 'completed' ? 'Revert' : 'Mark Done')}
+                      </button>
+                    </td>
+                  </tr>
+                  {editCallId === c.id && (
+                    <tr className="pts-inline-form-row">
+                      <td colSpan={6}>
+                        <div className="pts-inline-form">
+                          {callStatus === 'completed' ? (
+                            <>
+                              <input placeholder="Caller name" value={callCallerName} onChange={e => setCallCallerName(e.target.value)} />
+                              <input placeholder="Outcome" value={callOutcome} onChange={e => setCallOutcome(e.target.value)} />
+                              <input placeholder="Duration (min)" type="number" value={callDuration} onChange={e => setCallDuration(e.target.value)} />
+                              <input placeholder="Notes" value={callNotes} onChange={e => setCallNotes(e.target.value)} />
+                            </>
+                          ) : (
+                            <input placeholder="Reason for revert" value={callReason} onChange={e => setCallReason(e.target.value)} />
+                          )}
+                          <button
+                            disabled={busy}
+                            onClick={() => void withBusy(async () => {
+                              await updateWelcomeCall(patient.id, c.id, {
+                                status: callStatus,
+                                outcome: callOutcome || undefined,
+                                notes: callNotes || undefined,
+                                duration_minutes: callDuration ? Number(callDuration) : undefined,
+                                caller_name: callCallerName || undefined,
+                                reason: callReason || undefined,
+                              });
+                              setEditCallId(null);
+                            })}
+                          >
+                            Save
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  )}
+                </Fragment>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        {plan && (summary?.calls || []).filter(c => c.callType === 'welcome_call').length === 0 && (
+          <div className="pts-form-row">
+            <button
+              disabled={busy}
+              onClick={() => void withBusy(() =>
+                createWelcomeCall(patient.id, { user_plan_id: plan.userPlanId }).then(() => undefined)
+              )}
+            >
+              Schedule Welcome Call
             </button>
           </div>
         )}
@@ -395,12 +494,12 @@ export function PatientSupport({ patient, config }: PatientSupportProps) {
               {(summary?.blood_tests || []).map(b => (
                 <Fragment key={b.id}>
                   <tr>
-                    <td>{b.vendor_name}</td>
-                    <td className="pts-test-panel">{Array.isArray(b.test_panel) ? b.test_panel.join(', ') : '—'}</td>
-                    <td>{b.collection_address?.label || '—'}</td>
+                    <td>{b.vendorName}</td>
+                    <td className="pts-test-panel">{Array.isArray(b.testPanel) ? b.testPanel.join(', ') : '—'}</td>
+                    <td>{b.collectionAddress?.label || '—'}</td>
                     <td><span className={`pts-status-pill pts-status-${b.status}`}>{b.status}</span></td>
-                    <td>{formatDateTime(b.scheduled_at)}</td>
-                    <td>{formatDateTime(b.collected_at)}</td>
+                    <td>{formatDateTime(b.scheduledAt)}</td>
+                    <td>{formatDateTime(b.collectedAt)}</td>
                     <td className="pts-lab-actions">
                       {b.status !== 'completed' && b.status !== 'sample_collected' && (
                         <button
@@ -478,7 +577,7 @@ export function PatientSupport({ patient, config }: PatientSupportProps) {
               disabled={busy || (btVendor === 'Other' && !btVendorOther) || (btTestType === 'other' && !btTestTypeOther)}
               onClick={() => void withBusy(async () => {
                 await scheduleBloodTest(patient.id, {
-                  user_plan_id: plan.user_plan_id,
+                  user_plan_id: plan.userPlanId,
                   vendor_name: btVendor === 'Other' ? btVendorOther : btVendor,
                   test_type: btTestType,
                   test_type_other: btTestType === 'other' ? btTestTypeOther : undefined,
@@ -509,10 +608,10 @@ export function PatientSupport({ patient, config }: PatientSupportProps) {
               )}
               {(summary?.devices || []).map((d, i) => (
                 <tr key={i}>
-                  <td>{d.device_type}</td>
+                  <td>{d.deviceType}</td>
                   <td><span className={`pts-status-pill pts-status-${d.status}`}>{d.status}</span></td>
-                  <td>{d.battery_level != null ? `${d.battery_level}%` : '—'}</td>
-                  <td>{formatDate(d.mapped_at)}</td>
+                  <td>{d.batteryLevel != null ? `${d.batteryLevel}%` : '—'}</td>
+                  <td>{formatDate(d.mappedAt)}</td>
                 </tr>
               ))}
             </tbody>

@@ -11,11 +11,11 @@ interface ReportViewProps {
 
 // ── Types ──────────────────────────────────────────────────────────────
 interface EligibilityData {
-  can_proceed: boolean;
-  patient_name: string;
-  age_sex: string;
-  exclusion_reasons: string[];
-  picked_up_findings: string[];
+  canProceed: boolean;
+  patientName: string;
+  ageSex: string;
+  exclusionReasons: string[];
+  pickedUpFindings: string[];
 }
 
 interface ProcessedData {
@@ -95,19 +95,19 @@ function identifyCriticalMarkers(rawData: ProcessedData['rawData']) {
   return critical.sort((a, b) => a.priority - b.priority);
 }
 
-function processPriorityConditions(conditions: Record<string, { is_detected?: boolean; match_percentage?: number; matched_indicators?: string[]; description?: string; suggestion?: string }>, analysisResults: Record<string, unknown>) {
+function processPriorityConditions(conditions: Record<string, { isDetected?: boolean; matchPercentage?: number; matchedIndicators?: string[]; description?: string; suggestion?: string }>, analysisResults: Record<string, unknown>) {
   const priority: ProcessedData['priorityConditions'] = [];
   Object.entries(conditions).forEach(([name, condition]) => {
-    if (condition.is_detected) {
+    if (condition.isDetected) {
       const insights = MEDICAL_INSIGHTS.CONDITIONS[name] || { description: condition.description || 'Condition detected', priority: 'info', recommendations: [condition.suggestion || 'Consult provider'] };
-      priority.push({ name, description: insights.description, priority: insights.priority, score: Math.round(condition.match_percentage || 0), recommendations: insights.recommendations, markers: condition.matched_indicators || [] });
+      priority.push({ name, description: insights.description, priority: insights.priority, score: Math.round(condition.matchPercentage || 0), recommendations: insights.recommendations, markers: condition.matchedIndicators || [] });
     }
   });
-  const phenotypes = (analysisResults?.phenotypes as Record<string, { match_percentage: number; matched_markers: string[] }>) || {};
+  const phenotypes = (analysisResults?.phenotypes as Record<string, { matchPercentage: number; matchedMarkers: string[] }>) || {};
   Object.entries(phenotypes).forEach(([name, data]) => {
-    if (data.match_percentage >= 80 && name in MEDICAL_INSIGHTS.CONDITIONS) {
+    if (data.matchPercentage >= 80 && name in MEDICAL_INSIGHTS.CONDITIONS) {
       const insights = MEDICAL_INSIGHTS.CONDITIONS[name];
-      priority.push({ name: name.replace(/_/g, ' '), description: insights.description, priority: insights.priority, score: Math.round(data.match_percentage), recommendations: insights.recommendations, markers: data.matched_markers || [] });
+      priority.push({ name: name.replace(/_/g, ' '), description: insights.description, priority: insights.priority, score: Math.round(data.matchPercentage), recommendations: insights.recommendations, markers: data.matchedMarkers || [] });
     }
   });
   return priority.sort((a, b) => {
@@ -135,18 +135,18 @@ function processBiomarkerCategories(analyticDrivers: ProcessedData['analyticDriv
   });
 }
 
-function processPathways(pathways: Record<string, { match_percentage: number; matched_markers: string[] }>): ProcessedData['pathways'] {
+function processPathways(pathways: Record<string, { matchPercentage: number; matchedMarkers: string[] }>): ProcessedData['pathways'] {
   return Object.entries(pathways).map(([name, data]) => {
     const insights = MEDICAL_INSIGHTS.PATHWAYS[name] || { name: name.replace(/_/g, ' '), description: 'Analysis', impact: 'Monitor' };
-    return { ...insights, percentage: Math.round(data.match_percentage || 0), markers: data.matched_markers || [] };
+    return { ...insights, percentage: Math.round(data.matchPercentage || 0), markers: data.matchedMarkers || [] };
   }).sort((a, b) => b.percentage - a.percentage);
 }
 
-function processComplications(complications: Record<string, { match_percentage?: number; matched_markers?: string[] }>): ProcessedData['complications'] {
+function processComplications(complications: Record<string, { matchPercentage?: number; matchedMarkers?: string[] }>): ProcessedData['complications'] {
   return Object.entries(complications).map(([name, data]) => ({
     name: name.replace(/[/_]/g, ' '),
-    percentage: Math.round(data.match_percentage || 0),
-    markers: data.matched_markers || [],
+    percentage: Math.round(data.matchPercentage || 0),
+    markers: data.matchedMarkers || [],
   })).sort((a, b) => b.percentage - a.percentage);
 }
 
@@ -168,25 +168,25 @@ function processHealthData(analysis: Record<string, unknown>): ProcessedData {
   const patient = (analysis.patientInfo as Record<string, string>) || {};
   const rawData = (analysis.rawData as ProcessedData['rawData']) || {};
   const analysisResults = (analysis.analysisResults as Record<string, unknown>) || {};
-  const conditions = (analysis.conditionsSummary as Record<string, { is_detected?: boolean; match_percentage?: number; matched_indicators?: string[] }>) || {};
+  const conditions = (analysis.conditionsSummary as Record<string, { isDetected?: boolean; matchPercentage?: number; matchedIndicators?: string[] }>) || {};
   const analyticDrivers = (analysis.analyticDrivers as ProcessedData['analyticDrivers']) || {};
   const riskScore = Number((analysisResults.overallRiskScore as number) ?? 0);
 
   return {
-    patient: { name: patient.name || 'Patient', meta: patient.age_sex || 'Unknown', reportDate: (analysis.reportDate as string) || patient.report_date || '' },
+    patient: { name: patient.name || 'Patient', meta: patient.ageSex || 'Unknown', reportDate: (analysis.reportDate as string) || patient.reportDate || '' },
     risk: { score: riskScore, level: getRiskLevel(riskScore), bucket: getRiskBucket(riskScore), percentage: Math.min(100, (riskScore / 10) * 100), trend: 'stable' },
     rawData,
     criticalMarkers: identifyCriticalMarkers(rawData),
     priorityConditions: processPriorityConditions(conditions, analysisResults),
     biomarkerCategories: processBiomarkerCategories(analyticDrivers),
-    pathways: processPathways((analysisResults.pathways as Record<string, { match_percentage: number; matched_markers: string[] }>) || {}),
-    complications: processComplications((analysisResults.complications as Record<string, { match_percentage?: number; matched_markers?: string[] }>) || {}),
+    pathways: processPathways((analysisResults.pathways as Record<string, { matchPercentage: number; matchedMarkers: string[] }>) || {}),
+    complications: processComplications((analysisResults.complications as Record<string, { matchPercentage?: number; matchedMarkers?: string[] }>) || {}),
     insights: generateHealthInsights(analysis),
     overallStatus: (() => {
       const criticalMarkers = identifyCriticalMarkers(rawData);
       const hasCritical = criticalMarkers.some(m => m.status === 'critical');
-      const detectedConditions = Object.values(conditions).filter(c => c.is_detected);
-      const hasCriticalConditions = detectedConditions.some(c => (c.match_percentage || 0) >= 80);
+      const detectedConditions = Object.values(conditions).filter(c => c.isDetected);
+      const hasCriticalConditions = detectedConditions.some(c => (c.matchPercentage || 0) >= 80);
       if (hasCritical || hasCriticalConditions || riskScore >= 7) return { text: 'Requires Immediate Attention', class: 'critical' };
       if (criticalMarkers.length > 0 || detectedConditions.length > 0 || riskScore >= 4) return { text: 'Monitoring Recommended', class: 'warning' };
       return { text: 'Generally Stable', class: 'stable' };
@@ -338,13 +338,13 @@ function ReportHeader({ data, onAddReport }: { data: ProcessedData; onAddReport:
 }
 
 function EligibilityCard({ elig }: { elig: EligibilityData }) {
-  const statusClass = elig.can_proceed ? 'eligible' : 'not-eligible';
-  const statusIcon  = elig.can_proceed ? '✅' : '🚫';
-  const statusText  = elig.can_proceed ? 'Eligible for Program' : 'Not Currently Eligible';
+  const statusClass = elig.canProceed ? 'eligible' : 'not-eligible';
+  const statusIcon  = elig.canProceed ? '✅' : '🚫';
+  const statusText  = elig.canProceed ? 'Eligible for Program' : 'Not Currently Eligible';
 
-  const normal  = elig.picked_up_findings.filter(f => f.startsWith('✅'));
-  const flagged = elig.picked_up_findings.filter(f => f.startsWith('🔴'));
-  const missing = elig.picked_up_findings.filter(f => f.startsWith('⚪'));
+  const normal  = elig.pickedUpFindings.filter(f => f.startsWith('✅'));
+  const flagged = elig.pickedUpFindings.filter(f => f.startsWith('🔴'));
+  const missing = elig.pickedUpFindings.filter(f => f.startsWith('⚪'));
 
   return (
     <div className={`elig-card ${statusClass}`}>
@@ -353,16 +353,16 @@ function EligibilityCard({ elig }: { elig: EligibilityData }) {
           <span className="elig-status-icon">{statusIcon}</span>
           <span className="elig-status-text">{statusText}</span>
         </div>
-        {elig.exclusion_reasons.length > 0 && (
+        {elig.exclusionReasons.length > 0 && (
           <div className="elig-excl-row">
-            {elig.exclusion_reasons.map((r, i) => (
+            {elig.exclusionReasons.map((r, i) => (
               <span key={i} className="elig-excl-tag">{r}</span>
             ))}
           </div>
         )}
       </div>
       <details className="elig-details">
-        <summary className="elig-summary">🔬 View screening findings ({elig.picked_up_findings.length})</summary>
+        <summary className="elig-summary">🔬 View screening findings ({elig.pickedUpFindings.length})</summary>
         <div className="elig-findings-wrap">
           <div className="elig-findings-grid">
             {flagged.map((f, i) => <div key={i} className="elig-finding flagged">{f}</div>)}
@@ -657,8 +657,8 @@ function ReportModal({ modal, onClose }: { modal: ModalState; onClose: () => voi
 // ── Types ──────────────────────────────────────────────────────────────
 interface ReportListItem {
   id: number;
-  report_date: string | null;
-  generated_at: string | null;
+  reportDate: string | null;
+  generatedAt: string | null;
 }
 
 // ── Main component ─────────────────────────────────────────────────────
@@ -836,9 +836,9 @@ const ReportView: React.FC<ReportViewProps> = ({ userId }) => {
               >
                 {reportList.map(r => (
                   <option key={r.id} value={r.id}>
-                    {r.report_date
-                      ? new Date(r.report_date + 'T00:00:00').toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })
-                      : r.generated_at?.split('T')[0] ?? `Report #${r.id}`}
+                    {r.reportDate
+                      ? new Date(r.reportDate + 'T00:00:00').toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })
+                      : r.generatedAt?.split('T')[0] ?? `Report #${r.id}`}
                   </option>
                 ))}
               </select>

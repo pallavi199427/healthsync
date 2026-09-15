@@ -60,11 +60,11 @@ function TeamManagement({ onStaffApproved }: TeamManagementProps) {
     setBusyId(item.id);
     setError(null);
     try {
-      const updated = await setStaffActive(item.id, !item.is_active);
+      const updated = await setStaffActive(item.id, !item.isActive);
       setStaff(prev => prev.map(s => (s.id === updated.id ? updated : s)));
       const wasPending = pending.some(s => s.id === updated.id);
       setPending(prev => prev.filter(s => s.id !== updated.id));
-      if (wasPending && updated.is_active) {
+      if (wasPending && updated.isActive) {
         onStaffApproved?.();
       }
     } catch (err) {
@@ -93,7 +93,7 @@ function TeamManagement({ onStaffApproved }: TeamManagementProps) {
     setError(null);
     try {
       const result = await resetStaffPassword(item.id);
-      setResetResult({ staffId: item.id, email: item.email, password: result.temporary_password });
+      setResetResult({ staffId: item.id, email: item.email, password: result.temporaryPassword });
     } catch (err) {
       setError(err instanceof ApiCallError ? err.apiError.message : 'Failed to reset password');
     } finally {
@@ -116,7 +116,7 @@ function TeamManagement({ onStaffApproved }: TeamManagementProps) {
         <div className="tm-pending-banner">
           <strong>{pending.length} account{pending.length === 1 ? '' : 's'} awaiting approval</strong>
           <span className="tm-pending-names">
-            {pending.map(p => p.full_name || p.email).join(', ')}
+            {pending.map(p => p.fullName || p.email).join(', ')}
           </span>
         </div>
       )}
@@ -151,8 +151,8 @@ function TeamManagement({ onStaffApproved }: TeamManagementProps) {
             </thead>
             <tbody>
               {staff.map(item => (
-                <tr key={item.id} className={item.is_active ? '' : 'tm-row-inactive'}>
-                  <td>{item.full_name || '—'}</td>
+                <tr key={item.id} className={item.isActive ? '' : 'tm-row-inactive'}>
+                  <td>{item.fullName || '—'}</td>
                   <td>{item.email}</td>
                   <td>
                     <select
@@ -172,15 +172,15 @@ function TeamManagement({ onStaffApproved }: TeamManagementProps) {
                   <td>
                     <button
                       type="button"
-                      className={`tm-status-toggle ${item.is_active ? 'tm-status-active' : 'tm-status-inactive'}`}
+                      className={`tm-status-toggle ${item.isActive ? 'tm-status-active' : 'tm-status-inactive'}`}
                       disabled={busyId === item.id}
                       onClick={() => void handleToggleActive(item)}
-                      title={item.is_active ? 'Click to deactivate this account' : 'Click to reactivate this account'}
+                      title={item.isActive ? 'Click to deactivate this account' : 'Click to reactivate this account'}
                     >
-                      {item.is_active ? '● Active' : '○ Inactive'}
+                      {item.isActive ? '● Active' : '○ Inactive'}
                     </button>
                   </td>
-                  <td>{formatDate(item.created_at)}</td>
+                  <td>{formatDate(item.createdAt)}</td>
                   <td>
                     <button
                       type="button"

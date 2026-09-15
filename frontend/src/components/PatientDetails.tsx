@@ -114,14 +114,14 @@ function PatientDetails({ patient, config, onBack, onLogout, initialPage = null 
       setJourney({
         currentMilestoneKey: data.currentMilestoneId ?? null,
         milestones: (data.milestones ?? []).map((m: any) => ({
-          milestoneKey: m.milestone_key,
+          milestoneKey: m.milestoneKey,
           title: m.title,
           kind: m.kind,
           phase: m.phase ?? 'onboarding',
           status: m.status,
-          sortOrder: m.sort_order ?? m.order ?? 0,
+          sortOrder: m.sortOrder ?? m.order ?? 0,
           meta: m.meta ?? {},
-          completedAt: m.completed_at ?? null,
+          completedAt: m.completedAt ?? null,
         })),
       });
     } catch (_) {

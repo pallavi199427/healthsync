@@ -237,18 +237,18 @@ function SensorPanel({ sessions, idx }: { sessions: ClinicalAuditSession[]; idx:
     <>
       {/* TIR visual — most important metric, shown prominently */}
       <div className="pv-tir-section">
-        <TIRBar tir={m.tir_pct} tar={m.tar_pct} tbr={m.tbr_pct} />
+        <TIRBar tir={m.tirPct} tar={m.tarPct} tbr={m.tbrPct} />
         <div className="pv-tir-meta">
           <span>{fmtPillDate(session.start)} – {fmtPillDate(session.end)}</span>
-          <span>{m.reading_count.toLocaleString()} readings</span>
+          <span>{m.readingCount.toLocaleString()} readings</span>
         </div>
       </div>
 
       <SensorMetricRow rowKey="avg"     label="Avg Glucose"          unit="mg/dL" value={m.avg}      prevVal={pm?.avg      ?? null} prevLabel={prevLabel} />
       <SensorMetricRow rowKey="gmi"     label="GMI (HbA1c est.)"     unit="%"     value={m.gmi}      prevVal={pm?.gmi      ?? null} prevLabel={prevLabel} tag={gmiTag} />
-      <SensorMetricRow rowKey="cv_pct"  label="Glucose Variability"  unit="CV%"   value={m.cv_pct}   prevVal={pm?.cv_pct   ?? null} prevLabel={prevLabel} />
-      <SensorMetricRow rowKey="tbr_pct" label="Time Below Range"      unit="TBR%"  value={m.tbr_pct}  prevVal={pm?.tbr_pct  ?? null} prevLabel={prevLabel} />
-      <SensorMetricRow rowKey="tar_pct" label="Time Above Range"      unit="TAR%"  value={m.tar_pct}  prevVal={pm?.tar_pct  ?? null} prevLabel={prevLabel} />
+      <SensorMetricRow rowKey="cv_pct"  label="Glucose Variability"  unit="CV%"   value={m.cvPct}   prevVal={pm?.cvPct   ?? null} prevLabel={prevLabel} />
+      <SensorMetricRow rowKey="tbr_pct" label="Time Below Range"      unit="TBR%"  value={m.tbrPct}  prevVal={pm?.tbrPct  ?? null} prevLabel={prevLabel} />
+      <SensorMetricRow rowKey="tar_pct" label="Time Above Range"      unit="TAR%"  value={m.tarPct}  prevVal={pm?.tarPct  ?? null} prevLabel={prevLabel} />
     </>
   );
 }
@@ -406,7 +406,7 @@ function ProgressView({ patient, onBack }: ProgressViewProps) {
                   >
                     <span>Sensor {i + 1}</span>
                     <span>{fmtPillDate(s.start)} – {fmtPillDate(s.end)}</span>
-                    {s.metrics && <span className="pv-nodata-tir">TIR {s.metrics.tir_pct}%</span>}
+                    {s.metrics && <span className="pv-nodata-tir">TIR {s.metrics.tirPct}%</span>}
                   </button>
                 ))}
               </div>
@@ -490,8 +490,8 @@ function ProgressView({ patient, onBack }: ProgressViewProps) {
                     <div key={i} className="pv-coverage-row">
                       <div className="pv-coverage-label">Sensor {i + 1}</div>
                       <div className="pv-coverage-dates">{fmtPillDate(s.start)} – {fmtPillDate(s.end)}</div>
-                      <div className={`pv-coverage-tir ${!s.metrics ? 'pv-coverage-tir--na' : s.metrics.tir_pct >= 70 ? 'pv-coverage-tir--good' : 'pv-coverage-tir--warn'}`}>
-                        {s.metrics ? `TIR ${s.metrics.tir_pct}%` : 'No data'}
+                      <div className={`pv-coverage-tir ${!s.metrics ? 'pv-coverage-tir--na' : s.metrics.tirPct >= 70 ? 'pv-coverage-tir--good' : 'pv-coverage-tir--warn'}`}>
+                        {s.metrics ? `TIR ${s.metrics.tirPct}%` : 'No data'}
                       </div>
                     </div>
                   ))}
@@ -516,7 +516,7 @@ function ProgressView({ patient, onBack }: ProgressViewProps) {
                     </button>
                     {audit.sessions.map((s, i) => {
                       const isActive = sensorWindow.kind === 'sensor' && sensorWindow.idx === i;
-                      const tir = s.metrics?.tir_pct;
+                      const tir = s.metrics?.tirPct;
                       const tirColor = !tir ? '#94A3B8' : tir >= 70 ? '#16A34A' : tir >= 50 ? '#D97706' : '#DC2626';
                       return (
                         <button

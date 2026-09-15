@@ -1,46 +1,34 @@
 # server/src/routes/nutrition.py
 from __future__ import annotations
 
-import time
-import os
-import sys
 import uuid
 import logging
 from typing import Optional, Union
 from datetime import datetime, timezone
 
-# Import worker from food_worker package
-_food_worker_path = '/opt/healthsync'
-if _food_worker_path not in sys.path:
-    sys.path.insert(0, _food_worker_path)
-
 from food_worker.worker import process_user_meals
-
-logger = logging.getLogger(__name__)
 
 from fastapi import APIRouter, Depends, Query, UploadFile, File, Form, BackgroundTasks
 from ..constants import api_path
-from psycopg import AsyncConnection
 from botocore.exceptions import ClientError
 from starlette.status import HTTP_201_CREATED
 
 from ..cognito_auth import Actor
 from ..services.daily_metrics_service import fetch_daily_metrics
 from .deps import get_actor, require_patient_access, get_health_repo, get_nutrition_repo, get_user_repo
-from ..db import get_db
-from ..exceptions import AuthorizationError, ExternalAPIError, HealthSyncError, ValidationError
-from ..schemas.nutrition import MealsUpsertItem, MealNutrientItem, UpsertMealNutrientsRequest, FoodItemDetail
+from ..exceptions import AuthorizationError, ExternalAPIError, HealthSyncError
+from ..schemas.nutrition import MealsUpsertItem, MealNutrientItem, UpsertMealNutrientsRequest
 from ..repositories import HealthRepository, NutritionRepository, UserRepository
 from ..compute.local_engine import LocalEngine
-from ..core.s3 import upload_fileobj, build_s3_url
+from ..core.s3 import upload_fileobj
 from ..services.compute_trigger import trigger_compute
 from ..services.food_iq_service import compute_food_iq
 from ..config import COMPUTE_MODE_DEFAULT, COMPUTE_AWAIT_MS_DEFAULT
 from ..utils.time_utils import yyyymmdd_from_ts, resolve_user_tz
 from ..utils.file_validation import validate_food_image, get_file_extension
-from ..settings import settings
-from psycopg import rows
 from starlette.concurrency import run_in_threadpool
+
+logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix=api_path("nutrition"), tags=["nutrition"])
 
@@ -70,7 +58,7 @@ async def upsert_meals(
     touched_days = await nutrition_repo.upsert_meals(x_user_id, [i.model_dump() for i in items], now)
 
     runner = LocalEngine(health_repo)
-    compute_meta = await trigger_compute(
+    await trigger_compute(
         user_id=x_user_id,
         days=touched_days,
         mode=compute_mode or COMPUTE_MODE_DEFAULT,
@@ -253,7 +241,7 @@ async def upload_meal_with_photo(
             meal_ts = now
 
         meal_data = {
-            "mealId": meal_id,
+            "meal_id": meal_id,
             "ts": meal_ts,
             "tag": tag,
             "imageUrl": image_url,
@@ -264,7 +252,7 @@ async def upload_meal_with_photo(
 
         # Step 3: Trigger nutrition computation
         runner = LocalEngine(health_repo)
-        compute_meta = await trigger_compute(
+        await trigger_compute(
             user_id=x_user_id,
             days=touched_days,
             mode=compute_mode or COMPUTE_MODE_DEFAULT,
@@ -285,8 +273,8 @@ async def upload_meal_with_photo(
         raise
     except ClientError as e:
         logger.exception("S3 upload failed")
-        raise ExternalAPIError(f"S3 upload failed: {e}")
-    except Exception as e:
+        raise ExternalAPIError(f"S3 upload failed: {e}") from e
+    except Exception:
         logger.exception("Upload failed")
         raise
 
@@ -295,7 +283,6 @@ def _is_valid_yyyymmdd(d: int) -> bool:
     """Basic validation for YYYYMMDD format"""
     if d < 19000101 or d > 21001231:
         return False
-    year = d // 10000
     month = (d % 10000) // 100
     day = d % 100
     return 1 <= month <= 12 and 1 <= day <= 31

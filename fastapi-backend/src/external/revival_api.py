@@ -4,7 +4,6 @@ Handles authentication and API calls to Revival365 services
 """
 from __future__ import annotations
 
-import time
 from typing import Optional, Dict, Any
 from datetime import datetime, timedelta, timezone
 

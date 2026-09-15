@@ -29,7 +29,7 @@ def create_calendar(doctor_id: str) -> str:
         raise GoogleAPIError(
             f"Failed to create calendar for doctor '{doctor_id}'",
             details={"http_status": e.resp.status, "reason": str(e)},
-        )
+        ) from e
 
 
 @google_retry
@@ -67,8 +67,8 @@ def delete_all_events(calendar_id: str) -> int:
             raise CalendarNotFoundError(
                 f"Calendar not found: {calendar_id}",
                 details={"calendar_id": calendar_id},
-            )
+            ) from e
         raise GoogleAPIError(
             "Failed to delete calendar events",
             details={"calendar_id": calendar_id, "http_status": e.resp.status},
-        )
+        ) from e

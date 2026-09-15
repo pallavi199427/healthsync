@@ -15,8 +15,11 @@ def compute_now(cgm_samples, meals=None, activities=None, labs=None, body=None):
     fbg = float(np.mean(vals[:12])) if vals.size>=12 else float(vals[0])  # naive
 
     # placeholders (swap with real event engine later)
-    ttb_min = 280.0; delta_peak_med = 48.0; auc_med = 5000.0
-    lc_energy = 0.74; lc_z = -0.2
+    ttb_min = 280.0
+    delta_peak_med = 48.0
+    auc_med = 5000.0
+    lc_energy = 0.74
+    lc_z = -0.2
 
     hba1c = labs.get("hba1c_pct") if labs else None
     eag = 28.7 * hba1c - 46.7 if hba1c is not None else None
@@ -27,7 +30,8 @@ def compute_now(cgm_samples, meals=None, activities=None, labs=None, body=None):
     if ratio is not None:
         for row in get_band("tg_hdl_bands"):
             if ratio <= row["max_ratio"]:
-                ir_band = row["label"]; break
+                ir_band = row["label"]
+                break
 
     out_vals = {
         "fbg_mgdl": round(fbg,0),
@@ -50,8 +54,10 @@ def compute_now(cgm_samples, meals=None, activities=None, labs=None, body=None):
     sources = {"fbg_mgdl":"observed","mean_glucose_mgdl":"observed","cv_pct":"observed","tir_pct":"observed",
                "ttb_min":"observed","delta_peak_med_mgdl":"observed","auc_med":"observed",
                "lc_energy":"observed","lc_z":"observed"}
-    if hba1c is not None: sources["eag_mgdl"] = "formula:adag"
-    if ratio is not None: sources["insulin_sensitivity_band"] = "band:tg_hdl_bands"
+    if hba1c is not None:
+        sources["eag_mgdl"] = "formula:adag"
+    if ratio is not None:
+        sources["insulin_sensitivity_band"] = "band:tg_hdl_bands"
 
     quality = {"coverage_pct": round(100*len(vals)/288,1), "gaps": 0, "flags": []}
     return {"as_of": None, "values": out_vals, "sources": sources, "quality": quality}

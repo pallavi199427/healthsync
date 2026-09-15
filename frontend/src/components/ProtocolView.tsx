@@ -89,7 +89,7 @@ interface ProgramConfig {
 interface TDEEPreview {
   tdee: number;
   bmr: number;
-  adjusted_intake: number;
+  adjustedIntake: number;
   deficit_kcal: number;
 }
 
@@ -97,8 +97,8 @@ interface DeficitRange {
   min: number;
   max: number;
   recommended: number;
-  target_weight_loss_kg?: number;
-  weekly_target_kg?: number;
+  targetWeightLossKg?: number;
+  weeklyTargetKg?: number;
 }
 
 const EMPTY_BASELINE: BaselineForm = {
@@ -1102,43 +1102,43 @@ export default function ProtocolView({ patient, config: _config, onBack }: Proto
       // Load patient data
       try {
         const data = await apiFetch<any>(apiUrl(API_CONFIG.BACKEND_API_URL, `/users/${patient.id}/bootstrap`));
-        if (data.form_data) {
-          const fd = data.form_data;
+        if (data.formData) {
+          const fd = data.formData;
           const demo = fd.demographics ?? fd;
           const meta = fd.metabolic ?? fd;
-          const labs = fd.lab_results ?? fd;
+          const labs = fd.labResults ?? fd;
           const life = fd.lifestyle ?? fd;
-          const body = fd.body_measurements ?? fd;
+          const body = fd.bodyMeasurements ?? fd;
           const meds = fd.medications ?? [];
           const sups = fd.supplements ?? [];
           setForm(prev => ({
             ...prev,
             age: demo.age ?? prev.age,
             gender: demo.gender ?? prev.gender,
-            height_cm: demo.height_cm ?? prev.height_cm,
-            weight_kg: demo.weight_kg ?? prev.weight_kg,
-            hba1c_pct: meta.hba1c_pct ?? prev.hba1c_pct,
-            fasting_blood_glucose_mg_dl: meta.fbg_mgdl ?? meta.fasting_blood_glucose_mg_dl ?? prev.fasting_blood_glucose_mg_dl,
-            triglycerides_mg_dl: meta.tg_mg_dl ?? meta.triglycerides_mg_dl ?? prev.triglycerides_mg_dl,
-            hdl_cholesterol_mg_dl: meta.hdl_mg_dl ?? meta.hdl_cholesterol_mg_dl ?? prev.hdl_cholesterol_mg_dl,
-            ldl_cholesterol_mg_dl: meta.ldl_mg_dl ?? meta.ldl_cholesterol_mg_dl ?? prev.ldl_cholesterol_mg_dl,
-            bodyfat_pct: meta.bodyfat_pct ?? prev.bodyfat_pct,
-            egfr_ml_min: meta.egfr ?? meta.egfr_ml_min ?? prev.egfr_ml_min,
-            creatinine_mg_dl: meta.creatinine_mg_dl ?? prev.creatinine_mg_dl,
-            waist_circumference: body.waist_cm ?? body.waist_circumference ?? prev.waist_circumference,
-            neck_circumference: body.neck_cm ?? body.neck_circumference ?? prev.neck_circumference,
-            hip_circumference: body.hip_cm ?? body.hip_circumference ?? prev.hip_circumference,
-            vitamin_b12_pg_ml: labs.vitamin_b12 ?? labs.vitamin_b12_pg_ml ?? prev.vitamin_b12_pg_ml,
-            vitamin_d_ng_ml: labs.vitamin_d ?? labs.vitamin_d_ng_ml ?? prev.vitamin_d_ng_ml,
-            wake_time: life.wake_time ?? prev.wake_time,
-            sleep_time: life.sleep_time ?? prev.sleep_time,
-            work_start: life.work_start ?? prev.work_start,
-            work_end: life.work_end ?? prev.work_end,
-            diet_preferences: life.diet_preferences ?? prev.diet_preferences,
-            cultural_food_preference: life.cultural_food_preference ?? prev.cultural_food_preference,
-            allergies_intolerances: life.allergies_intolerances ?? prev.allergies_intolerances,
-            activity_level: life.activity_level ?? prev.activity_level,
-            physical_activities: life.physical_activities ?? prev.physical_activities,
+            height_cm: demo.heightCm ?? prev.height_cm,
+            weight_kg: demo.weightKg ?? prev.weight_kg,
+            hba1c_pct: meta.hba1cPct ?? prev.hba1c_pct,
+            fasting_blood_glucose_mg_dl: meta.fbgMgdl ?? meta.fastingBloodGlucoseMgDl ?? prev.fasting_blood_glucose_mg_dl,
+            triglycerides_mg_dl: meta.tgMgDl ?? meta.triglyceridesMgDl ?? prev.triglycerides_mg_dl,
+            hdl_cholesterol_mg_dl: meta.hdlMgDl ?? meta.hdlCholesterolMgDl ?? prev.hdl_cholesterol_mg_dl,
+            ldl_cholesterol_mg_dl: meta.ldlMgDl ?? meta.ldlCholesterolMgDl ?? prev.ldl_cholesterol_mg_dl,
+            bodyfat_pct: meta.bodyfatPct ?? prev.bodyfat_pct,
+            egfr_ml_min: meta.egfr ?? meta.egfrMlMin ?? prev.egfr_ml_min,
+            creatinine_mg_dl: meta.creatinineMgDl ?? prev.creatinine_mg_dl,
+            waist_circumference: body.waistCm ?? body.waistCircumference ?? prev.waist_circumference,
+            neck_circumference: body.neckCm ?? body.neckCircumference ?? prev.neck_circumference,
+            hip_circumference: body.hipCm ?? body.hipCircumference ?? prev.hip_circumference,
+            vitamin_b12_pg_ml: labs.vitaminB12 ?? labs.vitaminB12PgMl ?? prev.vitamin_b12_pg_ml,
+            vitamin_d_ng_ml: labs.vitaminD ?? labs.vitaminDNgMl ?? prev.vitamin_d_ng_ml,
+            wake_time: life.wakeTime ?? prev.wake_time,
+            sleep_time: life.sleepTime ?? prev.sleep_time,
+            work_start: life.workStart ?? prev.work_start,
+            work_end: life.workEnd ?? prev.work_end,
+            diet_preferences: life.dietPreferences ?? prev.diet_preferences,
+            cultural_food_preference: life.culturalFoodPreference ?? prev.cultural_food_preference,
+            allergies_intolerances: life.allergiesIntolerances ?? prev.allergies_intolerances,
+            activity_level: life.activityLevel ?? prev.activity_level,
+            physical_activities: life.physicalActivities ?? prev.physical_activities,
             medications: meds,
             supplements: sups,
             contraindications: fd.contraindications ?? prev.contraindications,
@@ -1176,7 +1176,7 @@ export default function ProtocolView({ patient, config: _config, onBack }: Proto
         method: 'POST',
         body: JSON.stringify({ enhanced_baseline: buildEnhancedBaseline(f, patient.name, patient.id) }),
       });
-      return d.deficit_range ?? d;
+      return d.deficitRange ?? d;
     } catch { /* silent */ }
     return null;
   }, [patient.id, patient.name]);
@@ -1207,7 +1207,7 @@ export default function ProtocolView({ patient, config: _config, onBack }: Proto
           method: 'POST',
           body: JSON.stringify({ enhanced_baseline: buildEnhancedBaseline(form, patient.name, patient.id) }),
         });
-        const recs = d.recommended_supplements ?? d.supplements ?? d.recommendations ?? [];
+        const recs = d.recommendedSupplements ?? d.supplements ?? d.recommendations ?? [];
         setRecommendedSupplements(Array.isArray(recs) ? recs : []);
       } catch { /* silent */ }
     };
@@ -1269,7 +1269,7 @@ export default function ProtocolView({ patient, config: _config, onBack }: Proto
         body: JSON.stringify(payload),
       });
       setProtocol(d.protocol ?? d);
-      setWeeklyProgression(d.weekly_progression ?? null);
+      setWeeklyProgression(d.weeklyProgression ?? null);
       setStep('results');
     } catch (e) {
       logger.error('Protocol generation error:', e);
@@ -1802,16 +1802,16 @@ export default function ProtocolView({ patient, config: _config, onBack }: Proto
                       <span className="pv-deficit-label">Recommended Deficit</span>
                       <span className="pv-deficit-val">{reviewDeficit.recommended} kcal/day</span>
                     </div>
-                    {reviewDeficit.target_weight_loss_kg != null && (
+                    {reviewDeficit.targetWeightLossKg != null && (
                       <div className="pv-deficit-card">
                         <span className="pv-deficit-label">Target Weight Loss</span>
-                        <span className="pv-deficit-val">{reviewDeficit.target_weight_loss_kg} kg over program</span>
+                        <span className="pv-deficit-val">{reviewDeficit.targetWeightLossKg} kg over program</span>
                       </div>
                     )}
-                    {reviewDeficit.weekly_target_kg != null && (
+                    {reviewDeficit.weeklyTargetKg != null && (
                       <div className="pv-deficit-card">
                         <span className="pv-deficit-label">Weekly Target</span>
-                        <span className="pv-deficit-val">{reviewDeficit.weekly_target_kg} kg/week</span>
+                        <span className="pv-deficit-val">{reviewDeficit.weeklyTargetKg} kg/week</span>
                       </div>
                     )}
                   </div>
@@ -1967,7 +1967,7 @@ export default function ProtocolView({ patient, config: _config, onBack }: Proto
               </div>
               <div className="pv-tdee-col pv-tdee-col-right">
                 <div className="pv-tdee-label-text">ADJUSTED INTAKE TARGET</div>
-                <div className="pv-tdee-big pv-tdee-big-gold">{Math.round(tdeePreview.adjusted_intake)} kcal</div>
+                <div className="pv-tdee-big pv-tdee-big-gold">{Math.round(tdeePreview.adjustedIntake)} kcal</div>
                 <div className="pv-tdee-sub">TDEE - Deficit</div>
               </div>
             </div>
@@ -2129,14 +2129,14 @@ function ProtocolResults({
   activeTab: ResultsTab;
 }) {
   const p = protocol;
-  const macros = (p.macro_targets ?? p.macros ?? p.daily_macros) as Record<string, unknown> | undefined;
-  const phase = (p.metabolic_phase ?? p.phase ?? p.program_type) as string | undefined;
-  const meds = (p.medication_schedule ?? p.medications ?? []) as unknown[];
-  const sups = (p.supplement_plan ?? p.supplements ?? []) as unknown[];
-  const meals = (p.meal_plan ?? p.meals ?? []) as unknown[];
-  const activities = (p.activity_schedule ?? p.activities ?? []) as unknown[];
-  const safety = (p.safety_protocol ?? p.safety ?? p.monitoring ?? {}) as Record<string, unknown>;
-  const programSummary = (p.program_summary ?? p.summary ?? {}) as Record<string, unknown>;
+  const macros = (p.macroTargets ?? p.macros ?? p.dailyMacros) as Record<string, unknown> | undefined;
+  const phase = (p.metabolicPhase ?? p.phase ?? p.programType) as string | undefined;
+  const meds = (p.medicationSchedule ?? p.medications ?? []) as unknown[];
+  const sups = (p.supplementPlan ?? p.supplements ?? []) as unknown[];
+  const meals = (p.mealPlan ?? p.meals ?? []) as unknown[];
+  const activities = (p.activitySchedule ?? p.activities ?? []) as unknown[];
+  const safety = (p.safetyProtocol ?? p.safety ?? p.monitoring ?? {}) as Record<string, unknown>;
+  const programSummary = (p.programSummary ?? p.summary ?? {}) as Record<string, unknown>;
 
   if (activeTab === 'daily') {
     return (
@@ -2153,12 +2153,12 @@ function ProtocolResults({
             <h4>Daily Nutrition Targets</h4>
             <div className="pv-macro-row">
               {[
-                { key: 'protein_g', label: 'Protein', unit: 'g', color: '#3b82f6' },
-                { key: 'carb_g', label: 'Carbs', unit: 'g', color: '#f59e0b' },
-                { key: 'fat_g', label: 'Fat', unit: 'g', color: '#10b981' },
-                { key: 'total_calories', label: 'Calories', unit: 'kcal', color: '#8b5cf6' },
+                { key: 'proteinG', label: 'Protein', unit: 'g', color: '#3b82f6' },
+                { key: 'carbG', label: 'Carbs', unit: 'g', color: '#f59e0b' },
+                { key: 'fatG', label: 'Fat', unit: 'g', color: '#10b981' },
+                { key: 'totalCalories', label: 'Calories', unit: 'kcal', color: '#8b5cf6' },
               ].map(({ key, label, unit, color }) => {
-                const val = macros[key] ?? macros[key.replace('_g','s_g')] ?? macros[key+'s'];
+                const val = macros[key] ?? macros[key.replace('G','sG')] ?? macros[key+'s'];
                 if (val == null) return null;
                 return (
                   <div key={key} className="pv-macro-card" style={{ borderTop: `3px solid ${color}` }}>
@@ -2181,13 +2181,13 @@ function ProtocolResults({
                 return (
                   <div key={i} className="pv-meal-result">
                     <div className="pv-meal-result-header">
-                      <span className="pv-result-label">{String(meal.name ?? meal.meal_name ?? `Meal ${i + 1}`)}</span>
+                      <span className="pv-result-label">{String(meal.name ?? meal.mealName ?? `Meal ${i + 1}`)}</span>
                       <span className="pv-result-detail">
                         {meal.time ? String(meal.time) : ''}
-                        {meal.calories_kcal ? ` · ${Math.round(Number(meal.calories_kcal))} kcal` : ''}
-                        {meal.protein_g ? ` · P: ${Math.round(Number(meal.protein_g))}g` : ''}
-                        {meal.carbs_g ? ` · C: ${Math.round(Number(meal.carbs_g))}g` : ''}
-                        {meal.fat_g ? ` · F: ${Math.round(Number(meal.fat_g))}g` : ''}
+                        {meal.caloriesKcal ? ` · ${Math.round(Number(meal.caloriesKcal))} kcal` : ''}
+                        {meal.proteinG ? ` · P: ${Math.round(Number(meal.proteinG))}g` : ''}
+                        {meal.carbsG ? ` · C: ${Math.round(Number(meal.carbsG))}g` : ''}
+                        {meal.fatG ? ` · F: ${Math.round(Number(meal.fatG))}g` : ''}
                       </span>
                     </div>
                     {foods.length > 0 && (
@@ -2261,7 +2261,7 @@ function ProtocolResults({
 
   if (activeTab === 'weekly') {
     const weeks = weeklyProgression
-      ? (weeklyProgression.weeks ?? weeklyProgression.weekly_targets ?? weeklyProgression) as unknown
+      ? (weeklyProgression.weeks ?? weeklyProgression.weeklyTargets ?? weeklyProgression) as unknown
       : null;
     const weekArr = Array.isArray(weeks) ? weeks : (weeklyProgression ? Object.entries(weeklyProgression) : []);
 
@@ -2283,12 +2283,12 @@ function ProtocolResults({
                 <tbody>
                   {weekArr.map((w, i) => {
                     const week = (Array.isArray(w) ? w[1] : w) as Record<string, unknown>;
-                    const weekNum = (week.week ?? week.week_number ?? i + 1);
+                    const weekNum = (week.week ?? week.weekNumber ?? i + 1);
                     return (
                       <tr key={i}>
                         <td>Week {String(weekNum)}</td>
-                        <td>{week.target_weight_kg != null ? `${Number(week.target_weight_kg).toFixed(1)} kg` : '—'}</td>
-                        <td>{week.calories_kcal != null ? String(week.calories_kcal) : week.total_calories != null ? String(week.total_calories) : '—'}</td>
+                        <td>{week.targetWeightKg != null ? `${Number(week.targetWeightKg).toFixed(1)} kg` : '—'}</td>
+                        <td>{week.caloriesKcal != null ? String(week.caloriesKcal) : week.totalCalories != null ? String(week.totalCalories) : '—'}</td>
                         <td>{String(week.notes ?? week.phase ?? '')}</td>
                       </tr>
                     );
@@ -2305,9 +2305,9 @@ function ProtocolResults({
   }
 
   if (activeTab === 'safety') {
-    const monitoringSchedule = (safety.monitoring_schedule ?? safety.schedule ?? []) as unknown[];
-    const warningSigns = (safety.warning_signs ?? safety.alerts ?? []) as unknown[];
-    const safetyNotes = (safety.notes ?? safety.instructions ?? safety.safety_notes ?? '') as string;
+    const monitoringSchedule = (safety.monitoringSchedule ?? safety.schedule ?? []) as unknown[];
+    const warningSigns = (safety.warningSigns ?? safety.alerts ?? []) as unknown[];
+    const safetyNotes = (safety.notes ?? safety.instructions ?? safety.safetyNotes ?? '') as string;
 
     return (
       <div className="pv-results">
@@ -2361,14 +2361,14 @@ function ProtocolResults({
           <h4>Program Overview</h4>
           <div className="pv-summary-grid">
             {[
-              { label: 'Program Type', value: String(p.program_type ?? p.phase ?? programSummary.program_type ?? '—').replace(/_/g, ' ') },
-              { label: 'Duration', value: `${p.duration_weeks ?? programSummary.duration_weeks ?? '—'} weeks` },
+              { label: 'Program Type', value: String(p.programType ?? p.phase ?? programSummary.programType ?? '—').replace(/_/g, ' ') },
+              { label: 'Duration', value: `${p.durationWeeks ?? programSummary.durationWeeks ?? '—'} weeks` },
               { label: 'Phase', value: String(phase ?? '—').replace(/_/g, ' ') },
-              { label: 'Calorie Target', value: macros ? `${Math.round(Number(macros.total_calories ?? 0))} kcal/day` : '—' },
-              { label: 'Protein Target', value: macros ? `${Math.round(Number(macros.protein_g ?? 0))}g/day` : '—' },
-              { label: 'Carb Target', value: macros ? `${Math.round(Number(macros.carb_g ?? 0))}g/day` : '—' },
-              { label: 'Fat Target', value: macros ? `${Math.round(Number(macros.fat_g ?? 0))}g/day` : '—' },
-              { label: 'Meals/Day', value: String(p.meal_count ?? programSummary.meal_count ?? '—') },
+              { label: 'Calorie Target', value: macros ? `${Math.round(Number(macros.totalCalories ?? 0))} kcal/day` : '—' },
+              { label: 'Protein Target', value: macros ? `${Math.round(Number(macros.proteinG ?? 0))}g/day` : '—' },
+              { label: 'Carb Target', value: macros ? `${Math.round(Number(macros.carbG ?? 0))}g/day` : '—' },
+              { label: 'Fat Target', value: macros ? `${Math.round(Number(macros.fatG ?? 0))}g/day` : '—' },
+              { label: 'Meals/Day', value: String(p.mealCount ?? programSummary.mealCount ?? '—') },
             ].map(({ label, value }) => (
               <div key={label} className="pv-summary-item">
                 <span className="pv-summary-label">{label}</span>

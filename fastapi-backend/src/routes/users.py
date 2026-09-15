@@ -26,7 +26,7 @@ async def create_user(
     if not body.id:
         raise ValidationError("id is required to create a user")
     user_id = body.id
-    await repo.create_user(user_id=user_id, external_id=(body.externalId or None))
+    await repo.create_user(user_id=user_id, external_id=(body.external_id or None))
 
     profile_fetched = False
     profile_error = None

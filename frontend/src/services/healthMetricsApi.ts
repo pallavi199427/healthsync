@@ -435,32 +435,33 @@ export interface ClinicalAuditSession {
   end: string;             // ISO date
   metrics: {
     avg: number;
-    tir_pct: number;
-    tbr_pct: number;
-    tar_pct: number;
+    tirPct: number;
+    tbrPct: number;
+    tarPct: number;
     gmi: number;
-    cv_pct: number;
-    reading_count: number;
-    data_sufficiency_pct: number;
+    cvPct: number;
+    readingCount: number;
+    dataSufficiencyPct: number;
   } | null;                // null = insufficient coverage (<70%)
 }
 
 /**
  * Clinical Audit data structures — v2 (sensor-session-aware)
+ * (camelCased by apiClient's apiFetch)
  */
 export interface ClinicalAuditData {
   status: 'ok' | 'no_data' | 'insufficient_data' | 'error';
   message?: string;
 
   summary: {
-    patient_id: string;
-    audit_date: string;
-    session_count: number;
-    valid_session_count: number;
-    baseline_label: string;
-    recent_label: string;
-    baseline_dates: string;
-    recent_dates: string;
+    patientId: string;
+    auditDate: string;
+    sessionCount: number;
+    validSessionCount: number;
+    baselineLabel: string;
+    recentLabel: string;
+    baselineDates: string;
+    recentDates: string;
   };
 
   sessions: ClinicalAuditSession[];
@@ -468,26 +469,26 @@ export interface ClinicalAuditData {
   comparison: {
     baseline: ClinicalAuditSession['metrics'] & {};
     recent: ClinicalAuditSession['metrics'] & {};
-    delta_tir: number;
-    delta_gmi: number;
-    delta_cv: number;
-    delta_tbr: number;
+    deltaTir: number;
+    deltaGmi: number;
+    deltaCv: number;
+    deltaTbr: number;
   };
 
   correlations: {
-    activity_delta: number;
-    carb_delta: number;
-    baseline_steps: number;
-    recent_steps: number;
-    baseline_carbs: number;
-    recent_carbs: number;
-    correlation_steps: number;
-    correlation_carbs: number;
-    p_value_steps: number;
+    activityDelta: number;
+    carbDelta: number;
+    baselineSteps: number;
+    recentSteps: number;
+    baselineCarbs: number;
+    recentCarbs: number;
+    correlationSteps: number;
+    correlationCarbs: number;
+    pValueSteps: number;
     insight: string;
   };
 
-  medication_delta: Array<{
+  medicationDelta: Array<{
     date: string;
     med: string;
     change: string;

@@ -139,11 +139,11 @@ export default function PhaseJourneyTracker({ data }: Props) {
           <div className="pjt-score-breakdown">
             <span className="pjt-breakdown-title">Score Breakdown</span>
             {[
-              { key: 'base_pts',   label: 'Phase Base' },
-              { key: 'weight_pts', label: 'Weight' },
-              { key: 'hba1c_pts',  label: 'HbA1c' },
-              { key: 'tir_pts',    label: 'TIR' },
-              { key: 'penalty',    label: 'Penalty' },
+              { key: 'basePts',   label: 'Phase Base' },
+              { key: 'weightPts', label: 'Weight' },
+              { key: 'hba1cPts',  label: 'HbA1c' },
+              { key: 'tirPts',    label: 'TIR' },
+              { key: 'penalty',   label: 'Penalty' },
             ].map(({ key, label }) => {
               const val = scoreBreakdown?.[key] ?? 0;
               const isNeg = val < 0;

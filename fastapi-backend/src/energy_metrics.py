@@ -2,7 +2,7 @@ from typing import Dict, Any, List
 from datetime import timezone, timedelta, datetime
 from dateutil import parser
 from .energy_utils import extract_energy_parameters
-from .nutrition_targets import get_nutrition_targets 
+from .nutrition_targets import get_nutrition_targets
 
 # Define IST timezone
 IST = timezone(timedelta(hours=5, minutes=30))

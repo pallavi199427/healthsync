@@ -13,7 +13,7 @@ from ..core.google_client import get_google_service, google_retry
 from ..core.lock import booking_lock
 from ...exceptions import GoogleAPIError, SlotUnavailableError, PastDateError, NotFoundError
 from ..utils.time_utils import IST, now_ist, parse_slot_time, format_time, format_date, iso_utc, start_of_day_ist, end_of_day_ist
-from ..utils.notifications import AppointmentNotification, notify_booking, notify_cancellation, notify_reschedule
+from ..utils.notifications import AppointmentNotification, notify_booking, notify_reschedule
 from ..schemas.appointments import AppointmentItem, UpcomingEventItem
 from ..repositories import appointment_repo
 
@@ -97,7 +97,7 @@ async def book_appointment(
             raise GoogleAPIError(
                 "Failed to create appointment",
                 details={"http_status": e.resp.status, "reason": str(e)},
-            )
+            ) from e
 
         appointment_id = created["id"]
         logger.info(
@@ -149,11 +149,11 @@ def _gcal_cancel(calendar_id: str, appointment_id: str) -> dict:
             raise NotFoundError(
                 f"Appointment '{appointment_id}' not found.",
                 details={"appointment_id": appointment_id, "calendar_id": calendar_id},
-            )
+            ) from e
         raise GoogleAPIError(
             "Failed to cancel appointment",
             details={"appointment_id": appointment_id, "http_status": e.resp.status},
-        )
+        ) from e
 
 
 async def cancel_appointment(
@@ -190,8 +190,8 @@ async def reschedule_appointment(
             raise NotFoundError(
                 f"Appointment '{appointment_id}' not found.",
                 details={"appointment_id": appointment_id},
-            )
-        raise GoogleAPIError("Failed to fetch appointment", details={"reason": str(e)})
+            ) from e
+        raise GoogleAPIError("Failed to fetch appointment", details={"reason": str(e)}) from e
 
     patient_id = old_event.get("extendedProperties", {}).get("private", {}).get("patient_id", "Unknown")
     title = old_event.get("summary", "Appointment")
@@ -264,11 +264,11 @@ async def get_appointment(
                     raise NotFoundError(
                         f"Appointment '{appointment_id}' not found.",
                         details={"appointment_id": appointment_id, "doctor_id": doctor_id},
-                    )
-                raise GoogleAPIError("Failed to fetch appointment", details={"reason": str(e)})
+                    ) from e
+                raise GoogleAPIError("Failed to fetch appointment", details={"reason": str(e)}) from e
             return _event_to_item(event, doctor_id)
         return _fetch(), False
-    except GoogleAPIError:
+    except GoogleAPIError as e:
         if conn is None:
             raise
         logger.warning("Google Calendar unreachable for get_appointment %s — using local cache", appointment_id)
@@ -277,7 +277,7 @@ async def get_appointment(
             raise NotFoundError(
                 f"Appointment '{appointment_id}' not found.",
                 details={"appointment_id": appointment_id, "doctor_id": doctor_id},
-            )
+            ) from e
         return cached, True
 
 
@@ -356,7 +356,7 @@ def _list_appointments_gcal(
         raise GoogleAPIError(
             "Failed to list appointments",
             details={"calendar_id": calendar_id, "http_status": e.resp.status},
-        )
+        ) from e
 
     return items
 

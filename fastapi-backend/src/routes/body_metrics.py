@@ -53,7 +53,7 @@ async def create_body_metric(
         return metric
 
     except ValueError as e:
-        raise ValidationError(str(e))
+        raise ValidationError(str(e)) from e
     except HealthSyncError:
         raise
     except Exception:
@@ -137,7 +137,7 @@ async def update_body_metric(
     except (NotFoundError, ValidationError):
         raise
     except ValueError as e:
-        raise ValidationError(str(e))
+        raise ValidationError(str(e)) from e
     except Exception:
         raise
 

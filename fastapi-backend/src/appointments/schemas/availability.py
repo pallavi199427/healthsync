@@ -21,8 +21,8 @@ class DayAvailabilityInput(BaseModel):
         from datetime import datetime
         try:
             datetime.strptime(v, "%Y-%m-%d")
-        except ValueError:
-            raise ValueError("date must be in YYYY-MM-DD format")
+        except ValueError as e:
+            raise ValueError("date must be in YYYY-MM-DD format") from e
         return v
 
 
@@ -66,8 +66,8 @@ class YearScheduleEntry(BaseModel):
         from datetime import datetime
         try:
             datetime.strptime(v, "%Y-%m-%d")
-        except ValueError:
-            raise ValueError("date must be in YYYY-MM-DD format")
+        except ValueError as e:
+            raise ValueError("date must be in YYYY-MM-DD format") from e
         return v
 
 

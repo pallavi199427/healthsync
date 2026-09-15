@@ -7,6 +7,8 @@ from .base import BaseRepository
 
 class DashboardRepository(BaseRepository):
 
+    _ASSIGNMENT_COLUMNS = {"assigned_doctor_id", "assigned_dha_id"}
+
     async def get_patients_list(self, assigned_to: tuple[str, str] | None = None):
         """
         assigned_to: optional (column, staff_id) filter, e.g. ("assigned_doctor_id", "42"),
@@ -16,6 +18,8 @@ class DashboardRepository(BaseRepository):
         params: Dict[str, Any] = {}
         if assigned_to is not None:
             column, staff_id = assigned_to
+            if column not in self._ASSIGNMENT_COLUMNS:
+                raise ValueError(f"Invalid assignment column: {column}")
             where_clause = f"WHERE u.{column} = %(staff_id)s"
             params["staff_id"] = staff_id
 

@@ -129,14 +129,14 @@ function SleepTimeline({ data }: { data: SleepReading[] }) {
 export function SleepSection({ userId, selectedDate }: SleepSectionProps) {
   const sleep = useHealthMetrics<SleepReading>({ userId, metricType: 'sleep', date: selectedDate });
   const summary = sleep.summary;
-  const bd = summary?.sleep_breakdown;
+  const bd = summary?.sleepBreakdown;
 
   const stats = [
-    { dot: '#0EA5E9', label: 'Total',  val: summary ? formatDuration(summary.total_sleep_hours || 0) : null },
-    { dot: '#1E40AF', label: 'Deep',   val: bd ? formatDuration(bd.deep_hours  || 0) : null },
-    { dot: '#60A5FA', label: 'Light',  val: bd ? formatDuration(bd.light_hours || 0) : null },
-    { dot: '#8B5CF6', label: 'REM',    val: bd ? formatDuration(bd.rem_hours   || 0) : null },
-    { dot: '#F59E0B', label: 'Awake',  val: bd && (bd.awake_hours ?? 0) > 0 ? formatDuration(bd.awake_hours!) : null },
+    { dot: '#0EA5E9', label: 'Total',  val: summary ? formatDuration(summary.totalSleepHours || 0) : null },
+    { dot: '#1E40AF', label: 'Deep',   val: bd ? formatDuration(bd.deepHours  || 0) : null },
+    { dot: '#60A5FA', label: 'Light',  val: bd ? formatDuration(bd.lightHours || 0) : null },
+    { dot: '#8B5CF6', label: 'REM',    val: bd ? formatDuration(bd.remHours   || 0) : null },
+    { dot: '#F59E0B', label: 'Awake',  val: bd && (bd.awakeHours ?? 0) > 0 ? formatDuration(bd.awakeHours!) : null },
   ].filter(s => s.val !== null);
 
   return (

@@ -150,7 +150,7 @@ export default function PhaseCriteriaCard({ data, onBookAppointment, onAddNote, 
   const phase3plus = currentPhase >= 3;
 
   // derive values from scoreBreakdown where possible
-  const hba1cSource = (scoreBreakdown as Record<string, unknown>)?.hba1c_source as string | undefined;
+  const hba1cSource = (scoreBreakdown as Record<string, unknown>)?.hba1cSource as string | undefined;
   const isEstimated = hba1cSource === 'cgm_derived_gmi';
 
   return (
@@ -265,8 +265,8 @@ export default function PhaseCriteriaCard({ data, onBookAppointment, onAddNote, 
               <BarRow
                 label="HbA1c Drop"
                 sourceLabel={isEstimated ? 'Estimated (GMI)' : 'Lab Report'}
-                value={targets.phase2_hba1c_drop_target ? (data.lastLabHba1c ? +((+(targets.baseline_hba1c ?? 0) - data.lastLabHba1c).toFixed(2)) : null) : null}
-                target={targets.phase2_hba1c_drop_target ?? 1.0}
+                value={targets.phase2Hba1cDropTarget ? (data.lastLabHba1c ? +((+(targets.baselineHba1c ?? 0) - data.lastLabHba1c).toFixed(2)) : null) : null}
+                target={targets.phase2Hba1cDropTarget ?? 1.0}
                 unit="%"
                 higherIsBetter
                 estimated={isEstimated}
@@ -274,11 +274,11 @@ export default function PhaseCriteriaCard({ data, onBookAppointment, onAddNote, 
               <BarRow
                 label="Weight Loss"
                 sourceLabel="Body Metrics"
-                value={targets.baseline_weight_kg && data.latestWeightKg != null
-                  ? +((+(targets.baseline_weight_kg ?? 0) - data.latestWeightKg).toFixed(2))
+                value={targets.baselineWeightKg && data.latestWeightKg != null
+                  ? +((+(targets.baselineWeightKg ?? 0) - data.latestWeightKg).toFixed(2))
                   : null}
-                target={targets.baseline_weight_kg && targets.phase2_weight_target_kg
-                  ? +((+(targets.baseline_weight_kg ?? 0) - +(targets.phase2_weight_target_kg ?? 0)).toFixed(2))
+                target={targets.baselineWeightKg && targets.phase2WeightTargetKg
+                  ? +((+(targets.baselineWeightKg ?? 0) - +(targets.phase2WeightTargetKg ?? 0)).toFixed(2))
                   : null}
                 unit="kg"
                 higherIsBetter
@@ -287,15 +287,15 @@ export default function PhaseCriteriaCard({ data, onBookAppointment, onAddNote, 
                 label="Visceral Fat Area (VFA)"
                 sourceLabel="Anthropometrics"
                 value={data.latestVfaCm2 ?? null}
-                target={targets.healthy_vfa_threshold_cm2 ?? null}
+                target={targets.healthyVfaThresholdCm2 ?? null}
                 unit="cm²"
                 higherIsBetter={false}
               />
               <BarRow
                 label="Time In Range (TIR)"
                 sourceLabel="CGM (last 14d)"
-                value={cgmReady ? (scoreBreakdown?.tir_pts ? +(scoreBreakdown.tir_pts / 5) * (targets.target_tir_pct ?? 75) : null) : null}
-                target={targets.target_tir_pct ?? 75}
+                value={cgmReady ? (scoreBreakdown?.tirPts ? +(scoreBreakdown.tirPts / 5) * (targets.targetTirPct ?? 75) : null) : null}
+                target={targets.targetTirPct ?? 75}
                 unit="%"
                 higherIsBetter
                 disabled={!cgmReady}
@@ -304,7 +304,7 @@ export default function PhaseCriteriaCard({ data, onBookAppointment, onAddNote, 
               {phase3plus && (
                 <BoolRow
                   label="Medications Tapered"
-                  met={targets.medications_tapered === 1 || !!(targets as Record<string, unknown>).medications_tapered}
+                  met={targets.medicationsTapered === 1 || !!(targets as Record<string, unknown>).medicationsTapered}
                 />
               )}
             </div>

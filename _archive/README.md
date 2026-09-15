@@ -6,9 +6,8 @@ Do not run services from here for the current application unless you are explici
 
 Current active runtimes remain at the repository root:
 
-- `fastapi-backend/`
+- `fastapi-backend/` (includes `food_worker/`)
 - `frontend/`
-- `food_worker/`
 - `webrtc/signalling_server/`
 
 See `../docs/ACTIVE_LEGACY_STATUS.md` for the full status inventory.

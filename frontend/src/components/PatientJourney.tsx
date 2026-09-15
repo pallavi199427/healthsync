@@ -16,6 +16,7 @@ const LOCKED_COLOR = '#E4E7EF';
 function getMilestoneSubDetail(ms: JourneyMilestone): string | null {
   const diag = ms.meta?.diagnostic;
   const log  = ms.meta?.logistics;
+  const call = ms.meta?.call;
 
   if (ms.milestoneKey === 'medical_diagnostic' && diag?.appointmentTs && diag.status === 'scheduled') {
     return new Date(diag.appointmentTs).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
@@ -25,6 +26,12 @@ function getMilestoneSubDetail(ms: JourneyMilestone): string | null {
   }
   if (ms.milestoneKey === 'logistics' && log?.shipmentId) {
     return `#${log.shipmentId}`;
+  }
+  if (ms.milestoneKey === 'welcome_call' && call?.status === 'completed') {
+    return call.outcome ? String(call.outcome) : 'Completed';
+  }
+  if (ms.milestoneKey === 'welcome_call' && call?.status === 'scheduled') {
+    return 'Scheduled';
   }
   return null;
 }

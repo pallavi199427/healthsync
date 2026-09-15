@@ -226,7 +226,6 @@ def distribute_fat(total_fat, total_calories, protein_per_meal, carb_distributio
     # Calculate total calories per meal proportionally
     total_carb_calories = sum([c * 4 for c in carb_distribution])
     total_protein_calories = protein_per_meal * 4 * meal_count
-    total_fat_calories = total_calories - total_carb_calories - total_protein_calories
 
     for i in range(meal_count):
         protein_calories = protein_per_meal * 4

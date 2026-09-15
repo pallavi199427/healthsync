@@ -72,9 +72,9 @@ VITE_SIGNALING_API_URL=http://localhost:8080/api
 ## Food Worker Setup
 
 ```bash
-cd food_worker
+cd fastapi-backend
 pip install -r requirements.txt
-python worker.py
+python -m food_worker.worker
 ```
 
 The worker needs DB, API, S3, and AI credentials. It polls pending meals every 30 seconds as a fallback/safety net.
@@ -172,7 +172,7 @@ Run focused tests while developing; run broader suites before merging changes th
 ### Process A Meal Photo
 
 1. Upload/log a meal through the nutrition routes.
-2. Run `food_worker/worker.py`.
+2. Run `fastapi-backend/food_worker/worker.py`.
 3. Watch worker logs for `pending -> processing -> done`.
 4. Confirm nutrient rows through `/v1/nutrition/meals` or daily nutrition metrics.
 
@@ -232,7 +232,7 @@ If Google Calendar read APIs fail, some list/get paths fall back to the local DB
 
 Check:
 
-- DB credentials in `food_worker/.env`
+- DB credentials in `fastapi-backend/food_worker/.env`
 - `API_BASE_URL`
 - S3 bucket and AWS credentials
 - OpenAI/Google API keys

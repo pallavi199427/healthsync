@@ -16,6 +16,8 @@ from ..schemas.patient_support import (
     ExpirePlanBody,
     UpdateKitOrderBody,
     CreateKitOrderBody,
+    CreateWelcomeCallBody,
+    UpdateWelcomeCallBody,
     ScheduleBloodTestBody,
     UpdateBloodTestBody,
     RefundRequestBody,
@@ -174,6 +176,37 @@ async def update_patient_kit_order(
     return result
 
 
+@router.post("/{user_id}/welcome-call")
+async def create_patient_welcome_call(
+    body: CreateWelcomeCallBody,
+    user_id: int = Path(...),
+    token_data: dict = Depends(require_program_admin),
+    service: PatientSupportService = Depends(get_patient_support_service),
+):
+    result = await service.create_welcome_call(
+        user_id, body.user_plan_id, scheduled_at=body.scheduled_at, created_by=token_data.get("sub"),
+    )
+    logger.info("Welcome call created for user=%s by staff=%s", user_id, token_data.get("sub"))
+    return result
+
+
+@router.patch("/{user_id}/welcome-call/{call_id}")
+async def update_patient_welcome_call(
+    body: UpdateWelcomeCallBody,
+    user_id: int = Path(...),
+    call_id: int = Path(...),
+    token_data: dict = Depends(require_program_admin),
+    service: PatientSupportService = Depends(get_patient_support_service),
+):
+    result = await service.update_welcome_call(
+        user_id, call_id, body.status,
+        outcome=body.outcome, notes=body.notes, duration_minutes=body.duration_minutes,
+        caller_name=body.caller_name, reason=body.reason,
+    )
+    logger.info("Welcome call %s updated to %s for user=%s by staff=%s", call_id, body.status, user_id, token_data.get("sub"))
+    return result
+
+
 @router.post("/{user_id}/blood-tests")
 async def schedule_patient_blood_test(
     body: ScheduleBloodTestBody,
@@ -249,7 +282,7 @@ async def upload_patient_lab_report(
         raise
     except ClientError as e:
         logger.exception("Lab report S3 upload failed")
-        raise ExternalAPIError(f"Lab report upload failed: {e}")
+        raise ExternalAPIError(f"Lab report upload failed: {e}") from e
     finally:
         tmp.close()
 

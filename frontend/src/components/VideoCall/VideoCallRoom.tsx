@@ -274,7 +274,7 @@ function VideoCallRoom({ patient, config, onBack }: VideoCallRoomProps) {
       const p = protocolData.protocol || protocolData;
       const targets = p?.targets || {};
       const meds: ClinicalMedication[] = (p?.medications || []).map((m: any) => ({
-        name: m.name || m.medication_name || '',
+        name: m.name || m.medicationName || '',
         dosage: m.dosage || '',
         frequency: m.frequency || (m.times ? m.times.join(', ') : ''),
         status: m.status || 'active',
@@ -309,24 +309,24 @@ function VideoCallRoom({ patient, config, onBack }: VideoCallRoomProps) {
       .filter((m: any) => {
         // Keep only active status (status===1) and deduplicate by medication_record_id
         if (m.status !== 1 && m.status !== 'active') return false;
-        if (seenRecordIds.has(m.medication_record_id)) return false;
-        seenRecordIds.add(m.medication_record_id);
+        if (seenRecordIds.has(m.medicationRecordId)) return false;
+        seenRecordIds.add(m.medicationRecordId);
         return true;
       })
       .map((m: any) => ({
-        name: m.medication_name || m.name || '',
+        name: m.medicationName || m.name || '',
         dosage: m.dosage || '',
         frequency: formatFrequency(m.frequency || ''),
         status: 'active',
-        medicationType: m.medication_type || 'Medication',
+        medicationType: m.medicationType || 'Medication',
       }));
 
     // Devices
     const devices: ClinicalDevice[] = (devicesData?.devices || []).map((d: any) => ({
-      type: d.device_type || 'Unknown',
-      status: d.device_data?.status || 'unknown',
-      expiresAt: d.device_data?.expiresAt || '',
-      deviceId: d.device_data?.sensorSerial || String(d.device_id || ''),
+      type: d.deviceType || 'Unknown',
+      status: d.deviceData?.status || 'unknown',
+      expiresAt: d.deviceData?.expiresAt || '',
+      deviceId: d.deviceData?.sensorSerial || String(d.deviceId || ''),
     }));
 
     // Past notes
@@ -335,20 +335,20 @@ function VideoCallRoom({ patient, config, onBack }: VideoCallRoomProps) {
       .map((n: any) => ({
         id: n.id,
         content: n.content,
-        noteType: n.note_type || 'general',
+        noteType: n.noteType || 'general',
         priority: n.priority || 'normal',
-        createdAt: n.created_at,
-        createdBy: n.created_by || 'doctor',
+        createdAt: n.createdAt,
+        createdBy: n.createdBy || 'doctor',
       }));
 
     // Past appointments
     const pastAppointments: ClinicalAppointment[] = (apptData?.appointments || [])
       .map((a: any) => ({
-        appointmentId: a.appointment_id,
+        appointmentId: a.appointmentId,
         date: a.date,
         title: a.title || 'Consultation',
-        startTime: a.start_time,
-        endTime: a.end_time,
+        startTime: a.startTime,
+        endTime: a.endTime,
         description: a.description,
       }))
       .sort((a: ClinicalAppointment, b: ClinicalAppointment) => b.date.localeCompare(a.date));

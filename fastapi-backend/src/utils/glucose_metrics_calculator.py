@@ -155,10 +155,7 @@ def detect_glucose_dips(readings: List[Dict[str, Any]], threshold: float = 70) -
     dip_start = None
     dip_readings = []
 
-    for i, reading in enumerate(sorted_readings):
-        dt_utc = datetime.fromisoformat(reading['timestamp'].replace('Z', '+00:00'))
-        dt_ist = dt_utc.astimezone(ist)
-
+    for _i, reading in enumerate(sorted_readings):
         if reading['value'] < threshold:
             if dip_start is None:
                 dip_start = reading

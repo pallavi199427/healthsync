@@ -1,5 +1,6 @@
 
-import os, json
+import os
+import json
 from functools import lru_cache
 
 REL_ROOT = os.path.join(os.path.dirname(__file__), "relationships")

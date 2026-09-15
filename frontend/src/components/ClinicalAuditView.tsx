@@ -59,7 +59,7 @@ const ClinicalAuditView: React.FC<ClinicalAuditViewProps> = ({ userId }) => {
 
   if (!data) return null;
 
-  const { summary, sessions, comparison, correlations, medication_delta } = data;
+  const { summary, sessions, comparison, correlations, medicationDelta } = data;
   const validSessions = sessions.filter(s => s.metrics !== null);
   const { baseline, recent } = comparison;
 
@@ -75,15 +75,15 @@ const ClinicalAuditView: React.FC<ClinicalAuditViewProps> = ({ userId }) => {
         <div className="ca-header-left">
           <div className="ca-badge-row">
             <span className="ca-badge ca-badge-audit">360° METABOLIC AUDIT</span>
-            <span className="ca-badge ca-badge-sessions">{summary.session_count} SENSOR SESSIONS</span>
+            <span className="ca-badge ca-badge-sessions">{summary.sessionCount} SENSOR SESSIONS</span>
           </div>
           <h1 className="ca-title">Glycemic Reversal Synthesis</h1>
-          <p className="ca-subtitle">{summary.baseline_label} <span className="ca-date-range">({summary.baseline_dates})</span> → {summary.recent_label} <span className="ca-date-range">({summary.recent_dates})</span></p>
+          <p className="ca-subtitle">{summary.baselineLabel} <span className="ca-date-range">({summary.baselineDates})</span> → {summary.recentLabel} <span className="ca-date-range">({summary.recentDates})</span></p>
         </div>
         <div className="ca-header-kpis">
-          <KPIChip label="TIR Δ" value={`${sign(comparison.delta_tir)}${fmt(comparison.delta_tir)}%`} good={comparison.delta_tir > 0} />
-          <KPIChip label="GMI Δ" value={`${sign(comparison.delta_gmi)}${fmt(comparison.delta_gmi, 2)}%`} good={comparison.delta_gmi < 0} />
-          <KPIChip label="Audit" value={new Date(summary.audit_date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })} neutral />
+          <KPIChip label="TIR Δ" value={`${sign(comparison.deltaTir)}${fmt(comparison.deltaTir)}%`} good={comparison.deltaTir > 0} />
+          <KPIChip label="GMI Δ" value={`${sign(comparison.deltaGmi)}${fmt(comparison.deltaGmi, 2)}%`} good={comparison.deltaGmi < 0} />
+          <KPIChip label="Audit" value={new Date(summary.auditDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })} neutral />
         </div>
       </div>
 
@@ -92,7 +92,7 @@ const ClinicalAuditView: React.FC<ClinicalAuditViewProps> = ({ userId }) => {
       <div className="ca-sessions-grid">
         {sessions.map((s, i) => {
           const m = s.metrics;
-          const tir = m?.tir_pct ?? 0;
+          const tir = m?.tirPct ?? 0;
           const grade = m ? tirGrade(tir) : 'bad';
           const isActive = i === activeIdx;
           const r = 46;
@@ -134,7 +134,7 @@ const ClinicalAuditView: React.FC<ClinicalAuditViewProps> = ({ userId }) => {
               {m ? (
                 <div className="ca-session-pills">
                   <span className="ca-pill">GMI {m.gmi}%</span>
-                  <span className="ca-pill">CV {m.cv_pct}%</span>
+                  <span className="ca-pill">CV {m.cvPct}%</span>
                   <span className="ca-pill">Avg {m.avg}</span>
                 </div>
               ) : (
@@ -148,10 +148,10 @@ const ClinicalAuditView: React.FC<ClinicalAuditViewProps> = ({ userId }) => {
         {validSessions.length >= 2 && (
           <div className="ca-trend-panel">
             <div className="ca-trend-label">SESSION ΔELTA</div>
-            <TrendStat label="TIR" delta={comparison.delta_tir} unit="%" invertGood={false} />
-            <TrendStat label="GMI" delta={comparison.delta_gmi} unit="%" invertGood={true} />
-            <TrendStat label="CV%" delta={comparison.delta_cv} unit="%" invertGood={true} />
-            <TrendStat label="TBR" delta={comparison.delta_tbr} unit="%" invertGood={true} />
+            <TrendStat label="TIR" delta={comparison.deltaTir} unit="%" invertGood={false} />
+            <TrendStat label="GMI" delta={comparison.deltaGmi} unit="%" invertGood={true} />
+            <TrendStat label="CV%" delta={comparison.deltaCv} unit="%" invertGood={true} />
+            <TrendStat label="TBR" delta={comparison.deltaTbr} unit="%" invertGood={true} />
           </div>
         )}
       </div>
@@ -166,19 +166,19 @@ const ClinicalAuditView: React.FC<ClinicalAuditViewProps> = ({ userId }) => {
               <div className="ca-card-icon">📊</div>
               <div>
                 <div className="ca-card-title">Glycemic Progression</div>
-                <div className="ca-card-sub">{summary.baseline_label} → {summary.recent_label}</div>
+                <div className="ca-card-sub">{summary.baselineLabel} → {summary.recentLabel}</div>
               </div>
             </div>
             <div className="ca-metrics-stack">
-              <MetricBar label="Time in Range" unit="%" baseline={baseline.tir_pct} recent={recent.tir_pct} delta={comparison.delta_tir} invertGood={false} target={70} />
-              <MetricBar label="GMI (est. HbA1c)" unit="%" baseline={baseline.gmi} recent={recent.gmi} delta={comparison.delta_gmi} invertGood={true} target={6.5} />
-              <MetricBar label="Glycemic Variability (CV%)" unit="%" baseline={baseline.cv_pct} recent={recent.cv_pct} delta={comparison.delta_cv} invertGood={true} target={36} />
-              <MetricBar label="Below Range (TBR)" unit="%" baseline={baseline.tbr_pct} recent={recent.tbr_pct} delta={comparison.delta_tbr} invertGood={true} target={4} />
+              <MetricBar label="Time in Range" unit="%" baseline={baseline.tirPct} recent={recent.tirPct} delta={comparison.deltaTir} invertGood={false} target={70} />
+              <MetricBar label="GMI (est. HbA1c)" unit="%" baseline={baseline.gmi} recent={recent.gmi} delta={comparison.deltaGmi} invertGood={true} target={6.5} />
+              <MetricBar label="Glycemic Variability (CV%)" unit="%" baseline={baseline.cvPct} recent={recent.cvPct} delta={comparison.deltaCv} invertGood={true} target={36} />
+              <MetricBar label="Below Range (TBR)" unit="%" baseline={baseline.tbrPct} recent={recent.tbrPct} delta={comparison.deltaTbr} invertGood={true} target={4} />
             </div>
-            <div className={`ca-narrative ${comparison.delta_tir >= 0 ? 'ca-narrative-pos' : 'ca-narrative-neg'}`}>
-              TIR {comparison.delta_tir >= 0 ? 'improved' : 'declined'} by <strong>{Math.abs(comparison.delta_tir)}%</strong>
-              {comparison.delta_gmi < 0 && <>, GMI dropped by <strong>{Math.abs(comparison.delta_gmi)}%</strong></>}
-              {' '}— indicating a <strong>{comparison.delta_tir >= 0 ? 'positive' : 'negative'}</strong> glycemic trajectory.
+            <div className={`ca-narrative ${comparison.deltaTir >= 0 ? 'ca-narrative-pos' : 'ca-narrative-neg'}`}>
+              TIR {comparison.deltaTir >= 0 ? 'improved' : 'declined'} by <strong>{Math.abs(comparison.deltaTir)}%</strong>
+              {comparison.deltaGmi < 0 && <>, GMI dropped by <strong>{Math.abs(comparison.deltaGmi)}%</strong></>}
+              {' '}— indicating a <strong>{comparison.deltaTir >= 0 ? 'positive' : 'negative'}</strong> glycemic trajectory.
             </div>
           </div>
 
@@ -195,23 +195,23 @@ const ClinicalAuditView: React.FC<ClinicalAuditViewProps> = ({ userId }) => {
               <div className="ca-lifestyle-stat">
                 <div className="ca-ls-label">STEPS / DAY</div>
                 <div className="ca-ls-compare">
-                  <span className="ca-ls-base">{(correlations.baseline_steps ?? 0).toLocaleString()}</span>
+                  <span className="ca-ls-base">{(correlations.baselineSteps ?? 0).toLocaleString()}</span>
                   <span className="ca-ls-arrow">→</span>
-                  <span className="ca-ls-recent">{(correlations.recent_steps ?? 0).toLocaleString()}</span>
+                  <span className="ca-ls-recent">{(correlations.recentSteps ?? 0).toLocaleString()}</span>
                 </div>
-                <span className={`ca-ls-delta ${correlations.activity_delta >= 0 ? 'ca-delta-pos' : 'ca-delta-neg'}`}>
-                  {sign(correlations.activity_delta)}{correlations.activity_delta.toLocaleString()} steps
+                <span className={`ca-ls-delta ${correlations.activityDelta >= 0 ? 'ca-delta-pos' : 'ca-delta-neg'}`}>
+                  {sign(correlations.activityDelta)}{correlations.activityDelta.toLocaleString()} steps
                 </span>
               </div>
               <div className="ca-lifestyle-stat">
                 <div className="ca-ls-label">CARBS / DAY</div>
                 <div className="ca-ls-compare">
-                  <span className="ca-ls-base">{correlations.baseline_carbs ?? 0}g</span>
+                  <span className="ca-ls-base">{correlations.baselineCarbs ?? 0}g</span>
                   <span className="ca-ls-arrow">→</span>
-                  <span className="ca-ls-recent">{correlations.recent_carbs ?? 0}g</span>
+                  <span className="ca-ls-recent">{correlations.recentCarbs ?? 0}g</span>
                 </div>
-                <span className={`ca-ls-delta ${correlations.carb_delta <= 0 ? 'ca-delta-pos' : 'ca-delta-neg'}`}>
-                  {sign(correlations.carb_delta)}{correlations.carb_delta}g carbs
+                <span className={`ca-ls-delta ${correlations.carbDelta <= 0 ? 'ca-delta-pos' : 'ca-delta-neg'}`}>
+                  {sign(correlations.carbDelta)}{correlations.carbDelta}g carbs
                 </span>
               </div>
             </div>
@@ -221,15 +221,15 @@ const ClinicalAuditView: React.FC<ClinicalAuditViewProps> = ({ userId }) => {
                 <p>{correlations.insight}</p>
               </div>
             )}
-            {(correlations.correlation_steps !== 0 || correlations.correlation_carbs !== 0) && (
+            {(correlations.correlationSteps !== 0 || correlations.correlationCarbs !== 0) && (
               <div className="ca-corr-row">
                 <div className="ca-corr-item">
                   <span className="ca-corr-label">Steps↔TIR Spearman r</span>
-                  <span className="ca-corr-val">{correlations.correlation_steps}</span>
+                  <span className="ca-corr-val">{correlations.correlationSteps}</span>
                 </div>
                 <div className="ca-corr-item">
                   <span className="ca-corr-label">Carbs↔TIR Spearman r</span>
-                  <span className="ca-corr-val">{correlations.correlation_carbs}</span>
+                  <span className="ca-corr-val">{correlations.correlationCarbs}</span>
                 </div>
               </div>
             )}
@@ -244,9 +244,9 @@ const ClinicalAuditView: React.FC<ClinicalAuditViewProps> = ({ userId }) => {
                 <div className="ca-card-sub">Tapering correlated with glycemic reversal</div>
               </div>
             </div>
-            {medication_delta.length > 0 ? (
+            {medicationDelta.length > 0 ? (
               <div className="ca-med-grid">
-                {medication_delta.map((m, i) => (
+                {medicationDelta.map((m, i) => (
                   <div key={i} className="ca-med-item">
                     <div className="ca-med-accent" />
                     <div className="ca-med-body">
@@ -271,7 +271,7 @@ const ClinicalAuditView: React.FC<ClinicalAuditViewProps> = ({ userId }) => {
         </div>
       )}
 
-      <div className="ca-footer">⚠️ Specialist Use Only — Synthesised from {summary.session_count} CGM sensor session{summary.session_count !== 1 ? 's' : ''}. For clinical decision support only, not for autonomous clinical action.</div>
+      <div className="ca-footer">⚠️ Specialist Use Only — Synthesised from {summary.sessionCount} CGM sensor session{summary.sessionCount !== 1 ? 's' : ''}. For clinical decision support only, not for autonomous clinical action.</div>
     </div>
   );
 };

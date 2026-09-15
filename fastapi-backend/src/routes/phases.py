@@ -14,9 +14,9 @@ from __future__ import annotations
 
 import logging
 from datetime import datetime, timedelta, timezone
-from typing import Any, Optional
+from typing import Optional
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends
 from psycopg import AsyncConnection
 from pydantic import BaseModel, Field
 
@@ -75,7 +75,7 @@ def _format_phase_response(record: dict, history: list[dict]) -> dict:
     days_remaining = (deadline_at - now).days if deadline_at else None
 
     return {
-        "userId":              record["user_id"],
+        "user_id":             record["user_id"],
         "currentPhase":        record["current_phase"],
         "phaseStatus":         record["phase_status"],
         "dataTier":            record["data_tier"],
@@ -132,9 +132,9 @@ async def get_phase(
         return response
     except NotFoundError:
         raise
-    except Exception:
+    except Exception as e:
         logger.exception("Failed to fetch phase for user=%s", user_id)
-        raise InternalServerError("Failed to fetch phase data")
+        raise InternalServerError("Failed to fetch phase data") from e
 
 
 @router.post("/{user_id}/enroll")
@@ -154,9 +154,9 @@ async def enroll_patient(
         history = await PhaseRepository.get_phase_history(conn, user_id, limit=5)
         logger.info("Patient enrolled in phase engine user=%s by=%s", user_id, actor)
         return _format_phase_response(record, history)
-    except Exception:
+    except Exception as e:
         logger.exception("Failed to enroll patient user=%s", user_id)
-        raise InternalServerError("Failed to enroll patient")
+        raise InternalServerError("Failed to enroll patient") from e
 
 
 @router.post("/{user_id}/confirm-baseline")
@@ -198,9 +198,9 @@ async def confirm_baseline(
         return _format_phase_response(updated, history)
     except (NotFoundError, ValidationError):
         raise
-    except Exception:
+    except Exception as e:
         logger.exception("Failed to confirm baseline user=%s", user_id)
-        raise InternalServerError("Failed to confirm baseline")
+        raise InternalServerError("Failed to confirm baseline") from e
 
 
 @router.post("/{user_id}/mark-medications-tapered")
@@ -222,12 +222,12 @@ async def mark_medications_tapered(
 
         await PhaseRepository.mark_medications_tapered(conn, user_id, changed_by=actor)
         logger.info("Medications marked tapered user=%s by=%s", user_id, actor)
-        return {"ok": True, "userId": user_id, "message": "Medications marked as tapered."}
+        return {"ok": True, "user_id": user_id, "message": "Medications marked as tapered."}
     except (NotFoundError, ValidationError):
         raise
-    except Exception:
+    except Exception as e:
         logger.exception("Failed to mark medications tapered user=%s", user_id)
-        raise InternalServerError("Failed to mark medications tapered")
+        raise InternalServerError("Failed to mark medications tapered") from e
 
 
 @router.post("/{user_id}/confirm-advance")
@@ -266,9 +266,9 @@ async def confirm_advance(
         return _format_phase_response(updated, history)
     except (NotFoundError, ValidationError):
         raise
-    except Exception:
+    except Exception as e:
         logger.exception("Failed to confirm advance user=%s", user_id)
-        raise InternalServerError("Failed to confirm phase advance")
+        raise InternalServerError("Failed to confirm phase advance") from e
 
 
 @router.post("/{user_id}/override-status")
@@ -302,9 +302,9 @@ async def override_status(
         return _format_phase_response(updated, history)
     except NotFoundError:
         raise
-    except Exception:
+    except Exception as e:
         logger.exception("Failed to override phase status user=%s", user_id)
-        raise InternalServerError("Failed to override phase status")
+        raise InternalServerError("Failed to override phase status") from e
 
 
 @router.post("/{user_id}/evaluate")
@@ -331,6 +331,6 @@ async def manual_evaluate(
         return _format_phase_response(record, history)
     except NotFoundError:
         raise
-    except Exception:
+    except Exception as e:
         logger.exception("Failed to evaluate patient user=%s", user_id)
-        raise InternalServerError("Failed to run phase evaluation")
+        raise InternalServerError("Failed to run phase evaluation") from e

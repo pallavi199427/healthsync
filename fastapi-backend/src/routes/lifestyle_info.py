@@ -55,7 +55,7 @@ async def create_or_update_lifestyle_info(
         return info
 
     except ValueError as e:
-        raise ValidationError(str(e))
+        raise ValidationError(str(e)) from e
     except HealthSyncError:
         raise
     except Exception:

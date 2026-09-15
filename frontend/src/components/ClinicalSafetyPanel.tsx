@@ -99,7 +99,7 @@ function ClinicalSafetyPanel({ userId, currentUserName }: ClinicalSafetyPanelPro
                   </div>
                   <h3>{alert.title}</h3>
                   <p>{alert.message}</p>
-                  <Evidence evidence={alert.evidence_json} />
+                  <Evidence evidence={alert.evidenceJson} />
                 </div>
                 <div className="csp-actions">
                   {alert.status === 'active' && (
@@ -125,14 +125,14 @@ function ClinicalSafetyPanel({ userId, currentUserName }: ClinicalSafetyPanelPro
                 <div className="csp-item-main">
                   <div className="csp-item-top">
                     <span className="csp-badge">{problem.severity}</span>
-                    <span className="csp-muted">{problem.source} / {problem.review_status}</span>
+                    <span className="csp-muted">{problem.source} / {problem.reviewStatus}</span>
                   </div>
-                  <h3>{problem.problem_name}</h3>
+                  <h3>{problem.problemName}</h3>
                   <p>Status: {problem.status.replace('_', ' ')}</p>
-                  <Evidence evidence={problem.evidence_json} />
+                  <Evidence evidence={problem.evidenceJson} />
                 </div>
                 <div className="csp-actions">
-                  {problem.review_status === 'pending' && (
+                  {problem.reviewStatus === 'pending' && (
                     <button onClick={() => handleProblem(problem.id, 'accept')}>Accept</button>
                   )}
                   <button onClick={() => handleProblem(problem.id, 'resolve')}>Resolve</button>

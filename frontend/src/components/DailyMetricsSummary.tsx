@@ -11,9 +11,9 @@ interface MetricValue {
 }
 
 interface DailyMetrics {
-  ehba1c_value?: MetricValue;
-  gss_day?: MetricValue;
-  gss_night?: MetricValue;
+  ehba1cValue?: MetricValue;
+  gssDay?: MetricValue;
+  gssNight?: MetricValue;
 }
 
 interface DailyMetricsResponse {
@@ -114,21 +114,21 @@ const DailyMetricsSummary: React.FC<DailyMetricsSummaryProps> = ({ userId, selec
         <div className="metric-card">
           <div className="metric-label">eHbA1c</div>
           <div className="metric-value">
-            {formatMetricValue(metrics?.ehba1c_value)}
+            {formatMetricValue(metrics?.ehba1cValue)}
           </div>
         </div>
 
         <div className="metric-card">
           <div className="metric-label">GSS Day</div>
           <div className="metric-value">
-            {formatMetricValue(metrics?.gss_day)}
+            {formatMetricValue(metrics?.gssDay)}
           </div>
         </div>
 
         <div className="metric-card">
           <div className="metric-label">GSS Night</div>
           <div className="metric-value">
-            {formatMetricValue(metrics?.gss_night)}
+            {formatMetricValue(metrics?.gssNight)}
           </div>
         </div>
       </div>

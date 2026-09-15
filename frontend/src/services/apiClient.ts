@@ -32,6 +32,24 @@ export function getApiAuthToken(): string | null {
   return _authToken;
 }
 
+function snakeToCamel(key: string): string {
+  return key.replace(/_([a-z0-9])/g, (_, c: string) => c.toUpperCase());
+}
+
+function deepCamelCase(value: unknown): unknown {
+  if (Array.isArray(value)) {
+    return value.map(deepCamelCase);
+  }
+  if (value && typeof value === 'object' && !(value instanceof Date)) {
+    const result: Record<string, unknown> = {};
+    for (const [key, val] of Object.entries(value as Record<string, unknown>)) {
+      result[snakeToCamel(key)] = deepCamelCase(val);
+    }
+    return result;
+  }
+  return value;
+}
+
 async function parseResponseBody(res: Response): Promise<unknown> {
   if (res.status === 204 || res.status === 205) return undefined;
 
@@ -67,9 +85,9 @@ function normalizeApiError(statusCode: number, body: unknown): ApiError {
       error: typeof obj.error === 'string' ? obj.error : 'http_error',
       message,
       details: obj.details && typeof obj.details === 'object'
-        ? obj.details as Record<string, unknown>
+        ? deepCamelCase(obj.details) as Record<string, unknown>
         : detail && typeof detail === 'object'
-          ? { detail }
+          ? { detail: deepCamelCase(detail) }
           : undefined,
     };
   }
@@ -105,11 +123,11 @@ export async function apiFetch<T>(url: string, options?: RequestInit): Promise<T
     headers,
   });
 
-  const body = await parseResponseBody(res);
+  const rawBody = await parseResponseBody(res);
 
   if (!res.ok) {
-    throw new ApiCallError(res.status, normalizeApiError(res.status, body));
+    throw new ApiCallError(res.status, normalizeApiError(res.status, rawBody));
   }
 
-  return body as T;
+  return deepCamelCase(rawBody) as T;
 }

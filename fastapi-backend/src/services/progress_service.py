@@ -5,7 +5,7 @@ Extracted from routes/health.py:_compute_dynamic_progress for modularity.
 import asyncio
 import logging
 from collections import defaultdict
-from datetime import datetime, date, timedelta, timezone
+from datetime import datetime, date, timedelta
 from typing import Optional, Dict, List, Any
 
 from ..repositories import (

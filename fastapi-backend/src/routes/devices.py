@@ -1,16 +1,15 @@
 from __future__ import annotations
 
-from typing import Optional
 from datetime import datetime, timezone, timedelta
 
 from fastapi import APIRouter, Depends
 
 from ..cognito_auth import Actor
 from ..constants import api_path
-from ..exceptions import AuthorizationError, ConflictError, ValidationError
+from ..exceptions import AuthorizationError, ConflictError
 from ..repositories import DeviceRepository, UserRepository
 from ..schemas.devices import DeviceUpsertBody, FitnessBandBatteryBody
-from .deps import get_actor, require_patient_access, get_device_repo, get_user_repo
+from .deps import require_patient_actor, require_patient_access, get_device_repo, get_user_repo
 
 router = APIRouter(prefix=api_path("devices"), tags=["devices"])
 
@@ -18,12 +17,10 @@ router = APIRouter(prefix=api_path("devices"), tags=["devices"])
 @router.post("")
 async def upsert_device(
     body: DeviceUpsertBody,
-    actor: Actor = Depends(get_actor),
+    actor: Actor = Depends(require_patient_actor),
     device_repo: DeviceRepository = Depends(get_device_repo),
     user_repo: UserRepository = Depends(get_user_repo),
 ):
-    if actor.kind != "patient":
-        raise AuthorizationError("This action is only available to the patient's own account")
     if body.user_id and str(body.user_id) != actor.id:
         raise AuthorizationError("Cannot pair a device to another user")
     user_id = actor.id
@@ -54,7 +51,7 @@ async def upsert_device(
         await device_repo.upsert_cgm_sensor(
             user_id=user_id,
             data={
-                "sensorSerial": body.tag_id, "deviceId": None, "vendor": None,
+                "sensorSerial": body.tag_id, "device_id": None, "vendor": None,
                 "pairedAt": paired_at.isoformat(), "pairedTz": None,
                 "expiresAt": expires_at.isoformat() if expires_at else None,
                 "status": "active", "deviceType": body.device_type,
@@ -65,7 +62,7 @@ async def upsert_device(
         await device_repo.upsert_fitness_band(
             user_id=user_id,
             data={
-                "bandSerial": body.tag_id, "name": None, "deviceId": None, "vendor": None,
+                "bandSerial": body.tag_id, "name": None, "device_id": None, "vendor": None,
                 "pairedAt": paired_at.isoformat(), "pairedTz": None,
                 "status": "active", "deviceType": body.device_type,
                 "sessionStartedAt": paired_at.isoformat(),
@@ -83,11 +80,9 @@ async def upsert_device(
 async def post_band_battery(
     bandSerial: str,
     body: FitnessBandBatteryBody,
-    actor: Actor = Depends(get_actor),
+    actor: Actor = Depends(require_patient_actor),
     device_repo: DeviceRepository = Depends(get_device_repo),
 ):
-    if actor.kind != "patient":
-        raise AuthorizationError("This action is only available to the patient's own account")
     await device_repo.insert_fitness_band_battery(
         user_id=actor.id, band_serial=bandSerial,
         level_percent=body.levelPercent, ts=body.ts,

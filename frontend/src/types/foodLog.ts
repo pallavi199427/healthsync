@@ -61,48 +61,49 @@ export interface MealsResponse {
   dailySummary: DailySummary;
 }
 
-// API Response types (from FastAPI)
+// API response types (as delivered by apiFetch, already camelCased at the
+// API client boundary — see services/apiClient.ts's deepCamelCase)
 export interface ApiMealResponse {
   meals: ApiMeal[];
 }
 
 export interface ApiMeal {
-  meal_id: string;
-  user_id: number;
+  mealId: string;
+  userId: number;
   timestamp: string;
-  date_yyyymmdd: number;
+  dateYyyymmdd: number;
   tag: string | null;
-  image_url: string;
+  imageUrl: string;
   note: string | null;
-  is_processed: boolean;
+  isProcessed: boolean;
   nutrients: ApiNutrients;
-  food_items: ApiFoodItem[];
+  foodItems: ApiFoodItem[];
   service: string | null;
-  meal_updated_at: string;
+  mealUpdatedAt: string;
 }
 
 interface ApiNutrients {
   calories: number;
-  protein_g: number;
-  carbs_g: number;
-  fiber_g: number | null;
-  sugar_g: number | null;
-  fat_g: number;
-  sat_fat_g: number | null;
-  unsat_fat_g: number | null;
+  proteinG: number;
+  carbsG: number;
+  fiberG: number | null;
+  sugarG: number | null;
+  fatG: number;
+  satFatG: number | null;
+  unsatFatG: number | null;
 }
 
 export interface ApiFoodItem {
   name: string;
-  calorie_range: {
+  calorieRange: {
     maximum: number;
     minimum: number;
   };
-  estimated_grams: number;
-  confidence_level: string;
-  count_or_servings: string;
-  preparation_notes: string;
-  estimated_calories: number;
-  portion_assessment: string;
-  nutritional_highlights: string;
+  estimatedGrams: number;
+  confidenceLevel: string;
+  countOrServings: string;
+  preparationNotes: string;
+  estimatedCalories: number;
+  portionAssessment: string;
+  nutritionalHighlights: string;
 }

@@ -107,7 +107,7 @@ async def sync_questionnaire_data(
             error_message=error_message,
             sync_started_at=sync_started_at
         )
-        raise ExternalAPIError(f"Failed to sync questionnaire data: {error_message}")
+        raise ExternalAPIError(f"Failed to sync questionnaire data: {error_message}") from e
 
 
 @router.post("/{user_id}/medications/sync", response_model=SyncResponse)
@@ -187,7 +187,7 @@ async def sync_medications_data(
             error_message=error_message,
             sync_started_at=sync_started_at
         )
-        raise ExternalAPIError(f"Failed to sync medications: {error_message}")
+        raise ExternalAPIError(f"Failed to sync medications: {error_message}") from e
 
 
 @router.post("/{user_id}/sync-all", response_model=SyncResponse)
@@ -253,7 +253,7 @@ async def sync_all_data(
             error_message=error_message,
             sync_started_at=sync_started_at
         )
-        raise ExternalAPIError(f"Failed to sync data: {error_message}")
+        raise ExternalAPIError(f"Failed to sync data: {error_message}") from e
 
 
 @router.get("/templates/active", response_model=QuestionnaireTemplateResponse)
@@ -266,7 +266,7 @@ async def get_active_questionnaire_template(
     """
     try:
         rows = await repo.get_questionnaire_template()
-        
+
         # Group flat rows into nested structure
         topics_map = {}
         for row in rows:
@@ -288,15 +288,15 @@ async def get_active_questionnaire_template(
                     "metadata": row['metadata'],
                     "order": row['question_order']
                 })
-        
+
         topics_list = list(topics_map.values())
         total_questions = sum(len(t["questions"]) for t in topics_list)
-        
+
         return QuestionnaireTemplateResponse(
             topics=topics_list,
             total_questions=total_questions
         )
-    except Exception as e:
+    except Exception:
         raise
 
 
@@ -326,7 +326,7 @@ async def get_questionnaire_responses(
             total_responses=len(responses)
         )
 
-    except Exception as e:
+    except Exception:
         raise
 
 
@@ -355,7 +355,7 @@ async def create_questionnaire_session(
         session['answers'] = []
         session['session_id'] = str(session['session_id'])
         return QuestionnaireSessionResponse(**session)
-    except Exception as e:
+    except Exception:
         raise
 
 
@@ -378,7 +378,7 @@ async def get_user_sessions(
             if 'answers' not in s:
                 s['answers'] = []
         return [QuestionnaireSessionResponse(**s) for s in sessions]
-    except Exception as e:
+    except Exception:
         raise
 
 
@@ -400,7 +400,7 @@ async def get_questionnaire_session(
             raise NotFoundError("Session not found")
         session['session_id'] = str(session['session_id'])
         return QuestionnaireSessionResponse(**session)
-    except Exception as e:
+    except Exception:
         raise
 
 
@@ -422,7 +422,7 @@ async def update_questionnaire_session(
         existing_session = await repo.get_session(session_id=session_id, user_id=user_id)
         if not existing_session:
             raise NotFoundError("Session not found")
-            
+
         session = await repo.update_session(
             session_id=session_id,
             user_id=user_id,
@@ -431,7 +431,7 @@ async def update_questionnaire_session(
         )
         session['session_id'] = str(session['session_id'])
         return QuestionnaireSessionResponse(**session)
-    except Exception as e:
+    except Exception:
         raise
 
 
@@ -461,7 +461,7 @@ async def get_medications(
             total_medications=len(medications)
         )
 
-    except Exception as e:
+    except Exception:
         raise
 
 
@@ -492,7 +492,7 @@ async def get_sync_history(
             history=history
         )
 
-    except Exception as e:
+    except Exception:
         raise
 
 
@@ -547,7 +547,7 @@ async def create_medication(
             message=f"Successfully created {request.medication_type.lower()}: {request.medication_name}"
         )
 
-    except Exception as e:
+    except Exception:
         raise
 
 
@@ -602,7 +602,7 @@ async def update_medication(
         )
 
     except ValueError as e:
-        raise ValidationError(str(e))
+        raise ValidationError(str(e)) from e
     except Exception:
         raise
 

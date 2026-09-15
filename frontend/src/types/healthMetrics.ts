@@ -89,22 +89,22 @@ export interface TemperatureReading extends BaseReading {
   unit: '°C';
 }
 
-// Sleep summary data (returned by sleep API)
+// Sleep summary data (returned by sleep API, camelCased by apiClient's apiFetch)
 export interface SleepSummary {
-  total_sleep_hours?: number;
-  sleep_breakdown?: {
-    deep_hours?: number;
-    light_hours?: number;
-    rem_hours?: number;
-    awake_hours?: number;
+  totalSleepHours?: number;
+  sleepBreakdown?: {
+    deepHours?: number;
+    lightHours?: number;
+    remHours?: number;
+    awakeHours?: number;
   };
 }
 
-// API Response format (consistent across all endpoints)
+// API Response format (consistent across all endpoints; camelCased by apiClient's apiFetch)
 export interface HealthMetricResponse<T = any> {
-  user_id: string;
-  start_date: string;
-  end_date: string;
+  userId: string;
+  startDate: string;
+  endDate: string;
   count: number;
   readings: T[];
   summary?: SleepSummary; // Optional summary field (currently only used by sleep endpoint)

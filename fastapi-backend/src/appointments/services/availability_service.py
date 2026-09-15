@@ -4,7 +4,6 @@ import logging
 from datetime import datetime, timedelta
 
 from ..core.google_client import get_google_service, google_retry
-from ...exceptions import GoogleAPIError
 from ..utils.time_utils import IST, parse_slot_time, start_of_day_ist, end_of_day_ist, format_time, iso_utc
 from ..schemas.availability import (
     TimeSlotInput,

@@ -11,7 +11,7 @@ interface WireSlot {
 
 interface WireWeekDay {
   day: string;
-  available_slots: WireSlot[];
+  availableSlots: WireSlot[];
 }
 
 interface WeekPatternResponse {
@@ -23,8 +23,13 @@ interface WireDayAvailability {
   available_slots: WireSlot[];
 }
 
+interface WireDayAvailabilityResponse {
+  date: string;
+  availableSlots: WireSlot[];
+}
+
 interface AvailabilityRangeResponse {
-  availability: WireDayAvailability[];
+  availability: WireDayAvailabilityResponse[];
 }
 
 // ── Day name mapping ─────────────────────────────────────────────────────────
@@ -137,7 +142,7 @@ export async function getLeaves(
     );
     // Consecutive blocked days are collapsed into a single LeaveEntry
     const blockedDates = data.availability
-      .filter(d => d.available_slots.length === 0)
+      .filter(d => d.availableSlots.length === 0)
       .map(d => d.date)
       .sort();
 
@@ -212,13 +217,13 @@ export function applyWeekPatternToDays(
 
   return localDays.map(d => {
     const wire = byDay.get(SHORT_TO_FULL[d.day]);
-    if (!wire || wire.available_slots.length === 0) {
+    if (!wire || wire.availableSlots.length === 0) {
       return { ...d, enabled: false, slots: [] };
     }
     return {
       ...d,
       enabled: true,
-      slots: wire.available_slots.map((s, i) => ({ id: String(i), start: s.start, end: s.end })),
+      slots: wire.availableSlots.map((s, i) => ({ id: String(i), start: s.start, end: s.end })),
     };
   });
 }

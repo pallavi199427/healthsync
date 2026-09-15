@@ -6,15 +6,15 @@ import './PatientNotes.css';
 interface Note {
   id: number;
   user_id: number;
-  note_type: string;
+  noteType: string;
   title: string | null;
   content: string;
   tags: string | null;
   priority: string;
-  created_by: string;
-  created_at: string;
-  updated_by: string | null;
-  updated_at: string | null;
+  createdBy: string;
+  createdAt: string;
+  updatedBy: string | null;
+  updatedAt: string | null;
   is_deleted: boolean;
   deleted_by: string | null;
   deleted_at: string | null;
@@ -103,7 +103,7 @@ function PatientNotes({ userId, onBack: _onBack, currentUserName }: PatientNotes
         await apiFetch(apiUrl(API_CONFIG.BACKEND_API_URL, `/dashboard/notes`), {
           method: 'POST',
           body: JSON.stringify({
-            userId: parseInt(userId),
+            user_id: parseInt(userId),
             noteType: formData.noteType,
             title: null,
             content: formData.content,
@@ -131,7 +131,7 @@ function PatientNotes({ userId, onBack: _onBack, currentUserName }: PatientNotes
   const handleEdit = (note: Note) => {
     setEditingNote(note);
     setFormData({
-      noteType: note.note_type,
+      noteType: note.noteType,
       content: note.content,
       priority: note.priority,
     });
@@ -287,8 +287,8 @@ function PatientNotes({ userId, onBack: _onBack, currentUserName }: PatientNotes
           <div key={note.id} className="note-card">
             <div className="note-card-header">
               <div className="note-type-badge">
-                <span className="note-icon">{getNoteTypeIcon(note.note_type)}</span>
-                <span className="note-type-label">{note.note_type}</span>
+                <span className="note-icon">{getNoteTypeIcon(note.noteType)}</span>
+                <span className="note-type-label">{note.noteType}</span>
               </div>
               <div
                 className="note-priority-badge"
@@ -302,8 +302,8 @@ function PatientNotes({ userId, onBack: _onBack, currentUserName }: PatientNotes
 
             <div className="note-footer">
               <div className="note-meta">
-                {formatDate(note.created_at)} · {note.created_by}
-                {note.updated_at && <span> · edited</span>}
+                {formatDate(note.createdAt)} · {note.createdBy}
+                {note.updatedAt && <span> · edited</span>}
               </div>
               <div className="note-actions">
                 <button className="btn-edit"   onClick={() => handleEdit(note)}>Edit</button>

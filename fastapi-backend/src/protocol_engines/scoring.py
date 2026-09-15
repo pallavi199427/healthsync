@@ -18,9 +18,12 @@ def compute_scores(now, interim, final, prp, scoring_policy):
             lo = target_band.get("lo", -float("inf"))
             d_raw = max(0.0, lo - current_val)
         else:
-            lo = target_band.get("lo", -float("inf")); hi = target_band.get("hi", float("inf"))
-            if lo <= current_val <= hi: d_raw = 0.0
-            else: d_raw = min(abs(current_val - lo), abs(current_val - hi))
+            lo = target_band.get("lo", -float("inf"))
+            hi = target_band.get("hi", float("inf"))
+            if lo <= current_val <= hi:
+                d_raw = 0.0
+            else:
+                d_raw = min(abs(current_val - lo), abs(current_val - hi))
         if scale_name == "prp_mad":
             mad = prp.get("metrics", {}).get(metric, {}).get("mad", 10) or 10
             z = d_raw / max(1e-6, mad)
@@ -31,13 +34,16 @@ def compute_scores(now, interim, final, prp, scoring_policy):
         return logistic(z-1.0, clip), 1.0
 
     def score_against(targets):
-        comps = []; total_w = 0.0; total = 0.0
+        comps = []
+        total_w = 0.0
+        total = 0.0
         for m, cfg in metrics.items():
             cur = now["values"].get(m) if m in now["values"] else None
             clos, conf = closeness(m, cur, targets.get(m, {}), cfg["direction"], cfg["scale"])
             w = cfg["weight"] * conf
             comps.append({"metric": m, "closeness": round(clos,3), "weight": cfg["weight"], "confidence": conf})
-            total += w * clos; total_w += w
+            total += w * clos
+            total_w += w
         goal = 100.0 * (total / total_w) if total_w>0 else 0.0
         return round(goal,1), comps
 

@@ -19,9 +19,9 @@ Start with [`docs/INDEX.md`](docs/INDEX.md) for the full developer documentation
 ```
 healthsync/
 ├── fastapi-backend/          # Main REST API (FastAPI, Python)
+│   └── food_worker/          # Background meal analysis service (Python, polling-based)
 ├── frontend/                 # Staff/doctor SPA (React 19, TypeScript, Vite)
 ├── webrtc/signalling_server/ # WebRTC signaling + push notifications (Node.js)
-├── food_worker/              # Background meal analysis service (Python, polling-based)
 ├── _archive/legacy/          # Legacy code not used as current runtime
 ├── documents/                # Staff credential documents
 ├── run_compute.py            # Standalone compute trigger script (bypasses HTTP, targets patient 111)
@@ -87,7 +87,7 @@ Protocol algorithms are data-driven — curves, formulas, policies, and target r
 
 ### AI-Powered Meal Analysis
 - Patient uploads a meal photo via the app
-- A background worker (`food_worker/`) polls the database every 30 seconds for pending meals
+- A background worker (`fastapi-backend/food_worker/`) polls the database every 30 seconds for pending meals
 - Calls OpenAI Vision (GPT-4o-mini) and Google Gemini (gemini-2.5-flash) APIs
 - Detects non-food images and cleans up S3 + DB automatically
 - Extracts: calories, macros (protein/carbs/fat), fiber, sugar, and micronutrients
@@ -191,9 +191,9 @@ node server.js    # runs on port 8080
 ### Food Worker
 
 ```bash
-cd food_worker
+cd fastapi-backend
 pip install -r requirements.txt
-python worker.py    # polls DB every 30 seconds
+python -m food_worker.worker    # polls DB every 30 seconds
 ```
 
 ### Seed Test Data

@@ -1,8 +1,8 @@
-from typing import List, Dict, Any
+from typing import List, Dict
 from ..repositories.base import BaseRepository
 from ..repositories.health_repo import HealthRepository
 from ..repositories.user_repo import UserRepository
-from ..utils.time_utils import yyyymmdd_from_ts, resolve_user_tz
+from ..utils.time_utils import resolve_user_tz
 from datetime import datetime, timezone
 from .glucose_metrics import compute_glucose_metrics
 from .heart_metrics import compute_heart_metrics
@@ -157,6 +157,5 @@ class LocalEngine:
             clamped = max(lo, min(hi, avg_sdnn))
             stress = (1.0 - (clamped - lo) / (hi - lo)) * 100.0
         return [{"dateYYYYMMDD": day, "metric": "stress_index", "value": stress, "version": 1, "updatedAt": now}]
-     
-     
-    
+
+

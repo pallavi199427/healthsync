@@ -47,7 +47,7 @@ Patient meal upload
 FastAPI nutrition routes -> S3 + nutrition_meals row
         |
         v
-food_worker polls pending meals -> OpenAI/Gemini analysis -> FastAPI nutrient API
+fastapi-backend/food_worker polls pending meals -> OpenAI/Gemini analysis -> FastAPI nutrient API
 
 Telehealth
         |
@@ -115,8 +115,8 @@ Safety boundaries:
 
 1. Frontend logs or uploads a meal through `src/routes/nutrition.py`.
 2. Backend stores meal metadata and image information, typically involving S3 for uploaded photos.
-3. `food_worker/worker.py` polls `nutrition_meals` for `processed = false` and `status = 'pending'`.
-4. `food_worker/calorie_processor.py` downloads or decodes the image, runs a quick food-image check, and then runs full nutrition analysis.
+3. `fastapi-backend/food_worker/worker.py` polls `nutrition_meals` for `processed = false` and `status = 'pending'`.
+4. `fastapi-backend/food_worker/calorie_processor.py` downloads or decodes the image, runs a quick food-image check, and then runs full nutrition analysis.
 5. Non-food images are deleted from S3 and removed from related DB rows.
 6. Valid meal nutrition is sent back to FastAPI through `POST /v1/nutrition/meals/{mealId}/nutrients`.
 7. Backend updates nutrients and can trigger daily metric recompute.

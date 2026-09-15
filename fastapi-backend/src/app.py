@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import logging
-import sys
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -16,15 +15,20 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 env_path = Path(__file__).parent.parent / ".env"
 load_dotenv(dotenv_path=env_path)
 
-from .settings import settings
-from .logging_config import configure_logging
+# noqa: E402 — .settings reads env vars at import time, so it must be imported
+# only after load_dotenv() has populated them above.
+from .settings import settings  # noqa: E402
+from .logging_config import configure_logging  # noqa: E402
 
 configure_logging(settings.ENVIRONMENT)
 
-from .db import lifespan
-from .exceptions import HealthSyncError
-from .middleware import CorrelationIDMiddleware
-from .routes.api import api_router
+# noqa: E402 — these must be imported only after configure_logging() has run
+# above, so that any import-time logging in .db/.exceptions/.middleware/.routes
+# uses the configured logging setup.
+from .db import lifespan  # noqa: E402
+from .exceptions import HealthSyncError  # noqa: E402
+from .middleware import CorrelationIDMiddleware  # noqa: E402
+from .routes.api import api_router  # noqa: E402
 
 _logger = logging.getLogger(__name__)
 

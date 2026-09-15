@@ -1,4 +1,4 @@
-from typing import List, Dict, Any
+from typing import List, Dict
 from abc import ABC, abstractmethod
 
 class ComputeRunner(ABC):

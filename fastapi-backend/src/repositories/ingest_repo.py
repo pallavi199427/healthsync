@@ -93,7 +93,7 @@ class IngestRepository(BaseRepository):
             start = s.get("start")
             end = s.get("end") or start
             source = s.get("source")
-            device_id = s.get("deviceId")
+            device_id = s.get("device_id")
             sensor_serial = s.get("sensorSerial")
             value = s.get("value")
 

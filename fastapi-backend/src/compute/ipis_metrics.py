@@ -11,7 +11,7 @@ import numpy as np
 import pandas as pd
 from datetime import datetime, timezone, timedelta
 from sklearn.linear_model import LinearRegression
-from typing import Optional, Dict, List, Tuple
+from typing import Optional, Dict, List
 import psycopg
 from zoneinfo import ZoneInfo
 

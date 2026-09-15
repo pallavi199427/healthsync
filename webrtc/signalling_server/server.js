@@ -3,6 +3,7 @@ const fs = require('fs');           // Needed to read certs
 const https = require('https');     // Use HTTPS
 const http = require('http');       // Use HTTP for local dev
 const express = require('express');
+const helmet = require('helmet');
 const cors = require('cors');
 const path = require('path');
 const jwt = require('jsonwebtoken');
@@ -51,6 +52,7 @@ const allowedOrigins = (process.env.CORS_ALLOWED_ORIGINS || 'http://localhost:51
   .map((origin) => origin.trim())
   .filter(Boolean);
 
+app.use(helmet());
 app.use(cors({
   origin(origin, callback) {
     // No Origin header (native app HTTP clients, curl, server-to-server) — allow.

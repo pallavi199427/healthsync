@@ -128,7 +128,7 @@ function WorklistTable({ patients, onPatientClick, isAdmin, doctors, dhaStaff, o
                     >
                       <option value="">Unassigned doctor</option>
                       {(doctors ?? []).map(d => (
-                        <option key={d.id} value={d.id}>{d.full_name || d.email}</option>
+                        <option key={d.id} value={d.id}>{d.fullName || d.email}</option>
                       ))}
                     </select>
                     <select
@@ -138,7 +138,7 @@ function WorklistTable({ patients, onPatientClick, isAdmin, doctors, dhaStaff, o
                     >
                       <option value="">Unassigned DHA</option>
                       {(dhaStaff ?? []).map(d => (
-                        <option key={d.id} value={d.id}>{d.full_name || d.email}</option>
+                        <option key={d.id} value={d.id}>{d.fullName || d.email}</option>
                       ))}
                     </select>
                   </div>
@@ -624,7 +624,7 @@ function PatientSelection({ patients, config, onLogout }: PatientSelectionProps)
                   >
                     <option value="">All doctors</option>
                     {doctors.map(d => (
-                      <option key={d.id} value={d.id}>{d.full_name || d.email}</option>
+                      <option key={d.id} value={d.id}>{d.fullName || d.email}</option>
                     ))}
                   </select>
                 )}
@@ -637,7 +637,7 @@ function PatientSelection({ patients, config, onLogout }: PatientSelectionProps)
                   >
                     <option value="">All DHAs</option>
                     {dhaStaff.map(d => (
-                      <option key={d.id} value={d.id}>{d.full_name || d.email}</option>
+                      <option key={d.id} value={d.id}>{d.fullName || d.email}</option>
                     ))}
                   </select>
                 )}

@@ -20,7 +20,7 @@ Use this before changing or deleting files. If a status is wrong, update this do
 |---|---|---|
 | `fastapi-backend/` | `ACTIVE` | Main backend service. Owns the active REST API, database access, compute engine, protocol engine, appointments, payments, dashboard, staff auth, and patient workflows. |
 | `frontend/` | `ACTIVE` | Staff/doctor React dashboard. Uses FastAPI for business data and the signaling server for telehealth. |
-| `food_worker/` | `ACTIVE` | Background worker for meal photo analysis. Polls pending meals and writes nutrients back through FastAPI. |
+| `fastapi-backend/food_worker/` | `ACTIVE` | Background worker for meal photo analysis. Polls pending meals and writes nutrients back through FastAPI. |
 | `webrtc/signalling_server/` | `ACTIVE` | Node.js telehealth signaling service. REST API handles call initiation and push; WebSocket server handles offer/answer/ICE forwarding. |
 | `docs/` | `ACTIVE` | Current developer documentation. |
 | `documents/` | `REFERENCE` | Product, clinical, credentials, and API reference documents. Not runtime code. |
@@ -71,12 +71,12 @@ Use this before changing or deleting files. If a status is wrong, update this do
 
 | Path | Status | Notes |
 |---|---|---|
-| `food_worker/worker.py` | `ACTIVE` | Main polling worker entrypoint. |
-| `food_worker/calorie_processor.py` | `ACTIVE` | Meal image processing entrypoint. |
-| `food_worker/meal_analyzer.py`, `food_worker/prompt.py`, `food_worker/utils.py`, `food_worker/api_client.py`, `food_worker/config.py` | `ACTIVE` | Worker support modules. |
-| `food_worker/.env.example` | `SUPPORT` | Example worker configuration. |
-| `food_worker/.env` | `GENERATED/LOCAL` | Local secrets/config. Do not commit real values. |
-| `food_worker/__pycache__/` | `GENERATED/LOCAL` | Python cache artifacts. |
+| `fastapi-backend/food_worker/worker.py` | `ACTIVE` | Main polling worker entrypoint. |
+| `fastapi-backend/food_worker/calorie_processor.py` | `ACTIVE` | Meal image processing entrypoint. |
+| `fastapi-backend/food_worker/meal_analyzer.py`, `fastapi-backend/food_worker/prompt.py`, `fastapi-backend/food_worker/utils.py`, `fastapi-backend/food_worker/api_client.py`, `fastapi-backend/food_worker/config.py` | `ACTIVE` | Worker support modules. |
+| `fastapi-backend/food_worker/.env.example` | `SUPPORT` | Example worker configuration. |
+| `fastapi-backend/food_worker/.env` | `GENERATED/LOCAL` | Local secrets/config. Do not commit real values. |
+| `fastapi-backend/food_worker/__pycache__/` | `GENERATED/LOCAL` | Python cache artifacts. |
 
 ## WebRTC Signaling Detail
 
@@ -86,7 +86,6 @@ Use this before changing or deleting files. If a status is wrong, update this do
 | `webrtc/signalling_server/websocket.js` | `ACTIVE` | WebSocket signaling server. |
 | `webrtc/signalling_server/push-ios.js`, `push-android.js`, `push-web.js` | `ACTIVE` | Push notification adapters. |
 | `webrtc/signalling_server/public/`, `test/`, `test-*.js`, `verify-token.js` | `SUPPORT` | Test clients, diagnostics, and manual verification helpers. |
-| `webrtc/signalling_server/server-back-extracted/` | `LEGACY` | Extracted old server bundle/reference. Do not use as current runtime. |
 | `webrtc/signalling_server/node_modules/` | `GENERATED/LOCAL` | Local dependency artifact if present. |
 
 ## Protocol Folder Detail

@@ -9,6 +9,7 @@ patient-facing client exists, via the same self-or-staff pattern used by bootstr
 """
 from __future__ import annotations
 
+import logging
 from datetime import datetime, timezone
 from typing import Optional
 
@@ -31,6 +32,7 @@ from ..repositories import (
 from .deps import require_patient_access
 
 router = APIRouter(prefix=api_path("users"), tags=["data-export"])
+logger = logging.getLogger(__name__)
 
 # Health time-series readings included in the export. Capped to the last 365 days per
 # metric by default — DPDP's Right to Access implies the complete record, but an
@@ -71,39 +73,46 @@ async def export_user_data(
         try:
             questionnaire_responses = await questionnaire_repo.get_questionnaire_responses(numeric_id)
         except Exception:
+            logger.exception("Data export: failed to fetch questionnaire responses (user_id=%s)", user_id)
             questionnaire_responses = []
         try:
             medications_result = await questionnaire_repo.get_medications(numeric_id)
             medications = medications_result if isinstance(medications_result, list) else medications_result.get("medications", [])
         except Exception:
+            logger.exception("Data export: failed to fetch medications (user_id=%s)", user_id)
             medications = []
         try:
             medication_history = await questionnaire_repo.get_medication_history(user_id=numeric_id, medication_id=None)
         except Exception:
+            logger.exception("Data export: failed to fetch medication history (user_id=%s)", user_id)
             medication_history = []
 
     lifestyle_info = None
     try:
         lifestyle_info = await lifestyle_repo.get_lifestyle_info(numeric_id) if numeric_id is not None else None
     except Exception:
+        logger.exception("Data export: failed to fetch lifestyle info (user_id=%s)", user_id)
         lifestyle_info = None
 
     body_metrics = []
     try:
         body_metrics = await body_metrics_repo.get_body_metrics(numeric_id, limit=10000) if numeric_id is not None else []
     except Exception:
+        logger.exception("Data export: failed to fetch body metrics (user_id=%s)", user_id)
         body_metrics = []
 
     notes = []
     try:
         notes = await dashboard_repo.get_notes(numeric_id, include_deleted=True) if numeric_id is not None else []
     except Exception:
+        logger.exception("Data export: failed to fetch notes (user_id=%s)", user_id)
         notes = []
 
     protocol = None
     try:
         protocol = await dashboard_repo.get_protocol(numeric_id) if numeric_id is not None else None
     except Exception:
+        logger.exception("Data export: failed to fetch protocol (user_id=%s)", user_id)
         protocol = None
 
     payments, kit_orders, blood_tests = [], [], []
@@ -111,20 +120,24 @@ async def export_user_data(
         try:
             payments = await payment_repo.list_payments_for_user(numeric_id)
         except Exception:
+            logger.exception("Data export: failed to fetch payments (user_id=%s)", user_id)
             payments = []
         try:
             kit_orders = await payment_repo.list_kit_orders_for_user(numeric_id)
         except Exception:
+            logger.exception("Data export: failed to fetch kit orders (user_id=%s)", user_id)
             kit_orders = []
         try:
             blood_tests = await payment_repo.list_blood_tests_for_user(numeric_id)
         except Exception:
+            logger.exception("Data export: failed to fetch blood tests (user_id=%s)", user_id)
             blood_tests = []
 
     meals = []
     try:
         meals = await nutrition_repo.get_meal_nutrients(user_id, limit=10000)
     except Exception:
+        logger.exception("Data export: failed to fetch meals (user_id=%s)", user_id)
         meals = []
 
     end_date = datetime.now(timezone.utc).date().isoformat()
@@ -140,12 +153,13 @@ async def export_user_data(
                 user_id=user_id, start_date=start_date, end_date=end_date, limit=None,
             )
         except Exception:
+            logger.exception("Data export: failed to fetch %s readings (user_id=%s)", metric, user_id)
             health_readings[metric] = {"error": "unavailable"}
 
     return {
         "exportedAt": datetime.now(timezone.utc).isoformat(),
         "exportedBy": format_actor(actor),
-        "userId": user_id,
+        "user_id": user_id,
         "profile": profile,
         "questionnaireResponses": questionnaire_responses,
         "medications": medications,

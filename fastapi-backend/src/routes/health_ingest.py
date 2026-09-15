@@ -6,10 +6,10 @@ from typing import Optional, List
 from fastapi import APIRouter, Depends, Query
 
 from ..cognito_auth import Actor
-from ..exceptions import AuthorizationError, ValidationError
+from ..exceptions import ValidationError
 from ..schemas.health import UploadBody, MetricsUpsertBody
 from ..repositories import HealthRepository, NutritionRepository, UserRepository
-from .deps import get_actor, require_staff_actor, require_patient_access, get_health_repo, get_nutrition_repo, get_user_repo
+from .deps import require_patient_actor, require_staff_actor, require_patient_access, get_health_repo, get_nutrition_repo, get_user_repo
 from ..compute.local_engine import LocalEngine
 from ..services.compute_trigger import trigger_compute
 from ..config import COMPUTE_MODE_DEFAULT, COMPUTE_AWAIT_MS_DEFAULT
@@ -22,7 +22,7 @@ router = APIRouter(prefix=api_path("health"), tags=["health"])
 @router.post("/samples/upload")
 async def upload_samples(
     body: UploadBody,
-    actor: Actor = Depends(get_actor),
+    actor: Actor = Depends(require_patient_actor),
     health_repo: HealthRepository = Depends(get_health_repo),
     nutrition_repo: NutritionRepository = Depends(get_nutrition_repo),
     user_repo: UserRepository = Depends(get_user_repo),
@@ -35,8 +35,6 @@ async def upload_samples(
     - Triggers daily metric compute (per compute_mode).
     - Returns **latest daily metrics for today only**.
     """
-    if actor.kind != "patient":
-        raise AuthorizationError("This action is only available to the patient's own account")
     x_user_id = actor.id
     await user_repo.ensure_user(x_user_id)
     now = datetime.now(timezone.utc)
@@ -93,12 +91,10 @@ async def get_daily_metrics(
 @router.post("/metrics/daily")
 async def upsert_metrics(
     body: MetricsUpsertBody,
-    actor: Actor = Depends(get_actor),
+    actor: Actor = Depends(require_patient_actor),
     health_repo: HealthRepository = Depends(get_health_repo),
 ):
     """Upsert a batch of daily metrics for the caller's own account."""
-    if actor.kind != "patient":
-        raise AuthorizationError("This action is only available to the patient's own account")
     rows = [r.model_dump() for r in body.rows]
     await health_repo.upsert_metrics(actor.id, rows)
     return {"ok": True, "upserted": len(rows)}
@@ -106,13 +102,11 @@ async def upsert_metrics(
 
 @router.post("/compute")
 async def recompute_metrics(
-    actor: Actor = Depends(get_actor),
+    actor: Actor = Depends(require_patient_actor),
     health_repo: HealthRepository = Depends(get_health_repo),
     days: List[int] = Query(..., description="YYYYMMDD days to recompute, e.g. ?days=20260314&days=20260315"),
 ):
     """Recompute daily metrics for the caller's own account on specified days."""
-    if actor.kind != "patient":
-        raise AuthorizationError("This action is only available to the patient's own account")
     runner = LocalEngine(health_repo)
     result = await runner.run_for_days(actor.id, days)
     return {"ok": True, **result}

@@ -53,11 +53,11 @@ function AuditLogViewer() {
               <tbody>
                 {entries.map(entry => (
                   <tr key={entry.id} style={{ borderBottom: '1px solid var(--r365-border-soft)' }}>
-                    <td style={{ padding: '8px 6px', whiteSpace: 'nowrap' }}>{new Date(entry.occurred_at).toLocaleString()}</td>
+                    <td style={{ padding: '8px 6px', whiteSpace: 'nowrap' }}>{new Date(entry.occurredAt).toLocaleString()}</td>
                     <td style={{ padding: '8px 6px' }}>{entry.actor}</td>
                     <td style={{ padding: '8px 6px' }}>{entry.action}</td>
                     <td style={{ padding: '8px 6px' }}>
-                      {entry.resource_type ? `${entry.resource_type}${entry.resource_id ? `:${entry.resource_id}` : ''}` : '—'}
+                      {entry.resourceType ? `${entry.resourceType}${entry.resourceId ? `:${entry.resourceId}` : ''}` : '—'}
                     </td>
                     <td style={{ padding: '8px 6px', fontFamily: 'monospace', fontSize: '0.72rem', maxWidth: 260, overflow: 'hidden', textOverflow: 'ellipsis' }}>
                       {entry.metadata ? JSON.stringify(entry.metadata) : ''}

@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import asyncio
-import os
 import socket
 import time
 from datetime import datetime, timedelta, timezone
@@ -123,8 +122,12 @@ async def deep_health_report() -> dict[str, Any]:
             {
                 "RAZORPAY_KEY_ID": settings.RAZORPAY_KEY_ID,
                 "RAZORPAY_KEY_SECRET": settings.RAZORPAY_KEY_SECRET,
+                "RAZORPAY_WEBHOOK_SECRET": settings.RAZORPAY_WEBHOOK_SECRET,
             },
         ),
+        # SMTP_SERVER/SMTP_PORT have non-empty class defaults (smtp.gmail.com,
+        # 587), so they're never a useful "configured?" signal on their own —
+        # SMTP_USER/SMTP_PASSWORD (both default "") are the real indicator.
         "smtp": _check_group_config(
             "SMTP",
             {
@@ -153,17 +156,29 @@ def _check_s3_config() -> CheckResult:
         "S3_BUCKET_NAME": settings.S3_BUCKET_NAME,
         "AWS_REGION": settings.AWS_REGION,
     }
-    return _check_group_config("S3", required)
+    result = _check_group_config("S3", required)
+    result["details"] = {
+        "bucket": settings.S3_BUCKET_NAME or None,
+        "region": settings.AWS_REGION or None,
+    }
+    return result
 
 
 def _check_google_calendar_config() -> CheckResult:
-    if settings.GOOGLE_SERVICE_ACCOUNT_JSON:
-        return {"status": "ok", "message": "Google service account JSON configured"}
     try:
-        settings.google_service_account_info
-        return {"status": "ok", "message": "Google service account file available"}
+        info = settings.google_service_account_info
     except Exception as exc:
         return {"status": "degraded", "message": str(exc)}
+    message = (
+        "Google service account JSON configured"
+        if settings.GOOGLE_SERVICE_ACCOUNT_JSON
+        else "Google service account file available"
+    )
+    return {
+        "status": "ok",
+        "message": message,
+        "details": {"service_account_email": info.get("client_email")},
+    }
 
 
 def _check_group_config(name: str, values: dict[str, Any]) -> CheckResult:
@@ -242,11 +257,11 @@ def _read_env_file(path: Path) -> dict[str, str]:
 
 
 def check_food_worker_config() -> CheckResult:
-    """food_worker (/opt/healthsync/food_worker) is a separate service with its own .env —
+    """food_worker (fastapi-backend/food_worker) is a separate service with its own .env —
     not part of fastapi-backend's Settings. This is presence-only, matching the existing
     OpenAI/Gemini/Razorpay checks above, since food_worker's keys aren't wired into this
     process's config (see Phase 2 for making them admin-editable)."""
-    env_path = Path(__file__).resolve().parents[3] / "food_worker" / ".env"
+    env_path = Path(__file__).resolve().parents[2] / "food_worker" / ".env"
     values = _read_env_file(env_path)
     missing = [k for k in ("OPENAI_API_KEY", "GEMINI_API_KEY") if not values.get(k)]
     if not env_path.exists():
@@ -262,15 +277,21 @@ def check_turn_config() -> CheckResult:
     runtime-fetched, admin-editable value instead of a baked-in build value)."""
     env_path = Path(__file__).resolve().parents[3] / "frontend" / ".env"
     values = _read_env_file(env_path)
+    details = {
+        "server_url": values.get("VITE_TURN_SERVER_URL") or None,
+        "username_set": bool(values.get("VITE_TURN_USERNAME")),
+        "credential_set": bool(values.get("VITE_TURN_CREDENTIAL")),
+    }
     missing = [k for k in ("VITE_TURN_SERVER_URL", "VITE_TURN_USERNAME", "VITE_TURN_CREDENTIAL") if not values.get(k)]
     if not env_path.exists():
-        return {"status": "degraded", "message": "frontend/.env not found"}
+        return {"status": "degraded", "message": "frontend/.env not found", "details": details}
     if missing:
         return {
             "status": "degraded",
             "message": f"TURN config missing: {', '.join(missing)} (falls back to public relay)",
+            "details": details,
         }
-    return {"status": "ok", "message": "TURN server configured"}
+    return {"status": "ok", "message": "TURN server configured", "details": details}
 
 
 def overall_status(checks: dict[str, CheckResult], required: tuple[str, ...]) -> str:

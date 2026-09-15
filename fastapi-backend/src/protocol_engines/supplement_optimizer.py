@@ -2,7 +2,6 @@
 # Deficiency-based supplement recommendations ONLY
 
 from .delegate import get_policy
-import logging
 
 def analyze_supplement_needs(enhanced_baseline):
     """
@@ -220,9 +219,6 @@ def apply_safety_checks(recommendations, patient_profile, medications):
     """
     Apply contraindication checks and safety limits
     """
-    config = get_policy("supplement_thresholds")
-    contraindications = config.get("contraindications", {})
-
     final_recommendations = {}
     warnings = []
 
@@ -238,20 +234,20 @@ def apply_safety_checks(recommendations, patient_profile, medications):
 
             # Check bleeding disorders
             if any('bleeding' in c.lower() for c in patient_contraindications):
-                warnings.append(f"⚠️ Omega-3 contraindicated due to bleeding disorder")
+                warnings.append("⚠️ Omega-3 contraindicated due to bleeding disorder")
                 is_safe = False
 
             # Check for warfarin
             for med in medications:
                 if 'warfarin' in med.get('name', '').lower():
-                    warnings.append(f"⚠️ Omega-3 with Warfarin: Monitor INR closely")
+                    warnings.append("⚠️ Omega-3 with Warfarin: Monitor INR closely")
 
         # Check for Vitamin D contraindications
         if 'vitamin d' in supp_name_lower:
             patient_contraindications = patient_profile.get("medical_history", {}).get("contraindications", [])
 
             if any('hypercalcemia' in c.lower() for c in patient_contraindications):
-                warnings.append(f"⚠️ Vitamin D contraindicated due to hypercalcemia")
+                warnings.append("⚠️ Vitamin D contraindicated due to hypercalcemia")
                 is_safe = False
 
         if is_safe:
@@ -275,7 +271,7 @@ def generate_supplement_schedule(supplement_recommendations, meal_schedule):
         "evening": []
     }
 
-    for key, supplement in supplement_recommendations.items():
+    for _key, supplement in supplement_recommendations.items():
         timing = supplement.get("timing", "with_breakfast")
 
         schedule_entry = {

@@ -120,15 +120,15 @@ export function ClinicalTargets({ patient, config }: ClinicalTargetsProps) {
       try {
         const data = await apiFetch<any>(apiUrl(BACKEND_API_URL, `/users/${patient.id}/targets`));
 
-        const p = data.clinical_phenotype || 'standard_adult';
-        const t = data.target_thresholds;
+        const p = data.clinicalPhenotype || 'standard_adult';
+        const t = data.targetThresholds;
         const preset = PHENOTYPES.find(x => x.id === p)?.defaults;
 
         setPhenotype(p);
-        setTir(t?.tir_target ?? preset?.tir ?? 70);
-        setTbr(t?.tbr_target ?? preset?.tbr ?? 4);
-        setCv(t?.cv_target ?? preset?.cv ?? 36);
-        setHba1c(t?.hba1c_target ?? preset?.hba1c ?? 7.0);
+        setTir(t?.tirTarget ?? preset?.tir ?? 70);
+        setTbr(t?.tbrTarget ?? preset?.tbr ?? 4);
+        setCv(t?.cvTarget ?? preset?.cv ?? 36);
+        setHba1c(t?.hba1cTarget ?? preset?.hba1c ?? 7.0);
       } catch {
         // fallback to ADA standard_adult defaults — already set by useState
       } finally {

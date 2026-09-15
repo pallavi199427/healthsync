@@ -20,8 +20,8 @@ _REQUIRED_FIELDS = ("client_email", "private_key")
 def _validate_service_account_json(raw: str) -> None:
     try:
         parsed = json.loads(raw)
-    except json.JSONDecodeError:
-        raise ValidationError("credential_json must be valid JSON")
+    except json.JSONDecodeError as e:
+        raise ValidationError("credential_json must be valid JSON") from e
 
     if not isinstance(parsed, dict):
         raise ValidationError("credential_json must be a JSON object")

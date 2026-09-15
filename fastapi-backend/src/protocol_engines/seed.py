@@ -10,21 +10,26 @@ def seed_from_baseline(hba1c_pct: float, tg_mg_dl: float, hdl_mg_dl: float, body
     band = None
     for row in get_band("tg_hdl_bands"):
         if ratio <= row["max_ratio"]:
-            band = row["label"]; break
+            band = row["label"]
+            break
 
     # GV band by HbA1c
     gv = None
     for row in get_curve("hba1c_to_gv_band"):
         if hba1c_pct <= row["max_hba1c"]:
-            gv = row; break
-    if gv is None: gv = get_curve("hba1c_to_gv_band")[-1]
+            gv = row
+            break
+    if gv is None:
+        gv = get_curve("hba1c_to_gv_band")[-1]
 
     # TTB tier
     ttb = None
     for row in get_curve("hba1c_to_ttb_min"):
         if hba1c_pct <= row["max_hba1c"]:
-            ttb = row["ttb_min"]; break
-    if ttb is None: ttb = get_curve("hba1c_to_ttb_min")[-1]["ttb_min"]
+            ttb = row["ttb_min"]
+            break
+    if ttb is None:
+        ttb = get_curve("hba1c_to_ttb_min")[-1]["ttb_min"]
 
     values = {
         "eag_mgdl": round(eag,1),

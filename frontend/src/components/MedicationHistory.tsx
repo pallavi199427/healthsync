@@ -12,17 +12,17 @@ interface MedicationHistoryProps {
 
 interface HistoryRecord {
   id: number;
-  medication_name: string;
+  medicationName: string;
   dosage: string;
   frequency: string;
-  medication_type: string;
-  start_date: string;
-  end_date: string | null;
+  medicationType: string;
+  startDate: string;
+  endDate: string | null;
   note: string | null;
-  action_type: string;
-  action_reason: string | null;
-  action_by: string;
-  action_at: string;
+  actionType: string;
+  actionReason: string | null;
+  actionBy: string;
+  actionAt: string;
   status: number;
 }
 
@@ -146,30 +146,30 @@ const MedicationHistory: React.FC<MedicationHistoryProps> = ({
                 <div key={record.id} className="history-record">
                   <div
                     className="history-icon"
-                    style={{ backgroundColor: getActionColor(record.action_type) }}
+                    style={{ backgroundColor: getActionColor(record.actionType) }}
                   >
-                    {getActionIcon(record.action_type)}
+                    {getActionIcon(record.actionType)}
                   </div>
                   <div className="history-details">
                     <div className="history-action">
-                      <span className="action-type">{record.action_type.toUpperCase()}</span>
-                      <span className="action-time">{formatDate(record.action_at)}</span>
+                      <span className="action-type">{record.actionType.toUpperCase()}</span>
+                      <span className="action-time">{formatDate(record.actionAt)}</span>
                     </div>
                     <div className="history-info">
-                      <p className="med-name">{record.medication_name}</p>
+                      <p className="med-name">{record.medicationName}</p>
                       <div className="med-details">
                         <span>Dosage: {record.dosage}</span>
                         <span>•</span>
                         <span>Frequency: {record.frequency}</span>
                         <span>•</span>
-                        <span>Type: {record.medication_type}</span>
+                        <span>Type: {record.medicationType}</span>
                       </div>
                       <div className="med-dates">
-                        <span>Start: {formatDate(record.start_date)}</span>
-                        {record.end_date && (
+                        <span>Start: {formatDate(record.startDate)}</span>
+                        {record.endDate && (
                           <>
                             <span>→</span>
-                            <span>End: {formatDate(record.end_date)}</span>
+                            <span>End: {formatDate(record.endDate)}</span>
                           </>
                         )}
                       </div>
@@ -178,12 +178,12 @@ const MedicationHistory: React.FC<MedicationHistoryProps> = ({
                           <strong>Note:</strong> {record.note}
                         </p>
                       )}
-                      {record.action_reason && (
+                      {record.actionReason && (
                         <p className="action-reason">
-                          <strong>Reason:</strong> {record.action_reason}
+                          <strong>Reason:</strong> {record.actionReason}
                         </p>
                       )}
-                      <p className="action-by">By: {record.action_by}</p>
+                      <p className="action-by">By: {record.actionBy}</p>
                     </div>
                   </div>
                 </div>

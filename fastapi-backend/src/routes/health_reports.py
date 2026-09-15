@@ -1,16 +1,13 @@
 from __future__ import annotations
 
-import json
 import logging
-import os
-from typing import Optional
 
 from fastapi import APIRouter, Depends
 
 from ..constants import api_path
 from ..compute.clinical_audit_engine import ClinicalAuditEngine
 from ..exceptions import ValidationError, InternalServerError
-from ..repositories import HealthRepository, NutritionRepository, UserRepository
+from ..repositories import HealthRepository, NutritionRepository
 from ..repositories import BodyMetricsRepository, DashboardRepository, QuestionnaireRepository
 from ..schemas.health import XMLManualReportBody
 from ..services.progress_service import ProgressService
@@ -67,7 +64,7 @@ async def get_user_progress(
             try:
                 patient_info = await dashboard_repo.get_patient_info(uid_int)
             except Exception:
-                pass
+                logger.exception("Failed to fetch patient info for progress fallback (user_id=%s)", user_id)
 
         name = (patient_info or {}).get("display_name") or "Patient"
         created_at = (patient_info or {}).get("created_at")
@@ -77,7 +74,7 @@ async def get_user_progress(
                 cd = created_at.date() if hasattr(created_at, "date") else datetime.fromisoformat(str(created_at)).date()
                 program_day = (date.today() - cd).days + 1
             except Exception:
-                pass
+                logger.exception("Failed to compute program_day for progress fallback (user_id=%s)", user_id)
 
         return {
             "no_data": True,
@@ -88,8 +85,8 @@ async def get_user_progress(
                 "phase_description": None,
             },
         }
-    except Exception:
-        raise InternalServerError("Failed to fetch user progress")
+    except Exception as e:
+        raise InternalServerError("Failed to fetch user progress") from e
 
 
 @router.post("/report/{user_id}/xml")
@@ -110,8 +107,8 @@ async def save_manual_xml_report(
     uid = int(user_id) if user_id.isdigit() else user_id
     try:
         report_date = _date.fromisoformat(body.report_date)
-    except ValueError:
-        raise ValidationError("report_date must be YYYY-MM-DD")
+    except ValueError as e:
+        raise ValidationError("report_date must be YYYY-MM-DD") from e
 
     result_id = await health_repo.save_raw_report_xml(uid, body.xml_data, report_date)
     analysis_result = await run_analysis_pipeline(body.xml_data, uid)
@@ -147,8 +144,8 @@ async def get_user_reports(
                 for r in reports
             ],
         }
-    except Exception:
-        raise InternalServerError("Failed to fetch user reports")
+    except Exception as e:
+        raise InternalServerError("Failed to fetch user reports") from e
 
 
 @router.get("/users/{user_id}/clinical-audit")

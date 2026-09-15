@@ -17,7 +17,7 @@ class CreateUserBody(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     id: Optional[str] = Field(None, min_length=1, max_length=200)
-    externalId: Optional[str] = Field(None, min_length=1, max_length=200)
+    external_id: Optional[str] = Field(None, min_length=1, max_length=200)
 
 
 class ProfileUpsertBody(BaseModel):
@@ -62,7 +62,7 @@ class UpdatePatientTargetsBody(BaseModel):
     Update clinical phenotypes and targets (Super Admin Only).
     """
     model_config = ConfigDict(extra="forbid")
-    
+
     clinical_phenotype: Optional[str] = Field(None, max_length=50)
     target_thresholds: Optional[dict] = Field(None, description="Granular numeric targets for the UI AI")
     audit_reason: Optional[str] = Field(None, max_length=500)
