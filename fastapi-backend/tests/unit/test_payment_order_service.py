@@ -108,11 +108,11 @@ async def test_create_order_calls_razorpay_and_records_payment():
     service = PaymentOrderService(repo, conn=None, razorpay_client=razorpay_client, razorpay_key_secret="secret")
 
     response = await service.create_order(
-        CreateOrderRequest(userId="132", planId="9", amount=1, notes={"source": "android"})
+        CreateOrderRequest(user_id="132", plan_id="9", amount=1, notes={"source": "android"})
     )
 
     assert response.success is True
-    assert response.orderId == "order_test_123"
+    assert response.order_id == "order_test_123"
     assert response.amount == 499900
     assert response.planDetails["id"] == "3"
     assert response.planDetails["userPlanId"] == "9"
@@ -136,10 +136,10 @@ async def test_create_order_returns_failure_for_invalid_identifiers():
         razorpay_key_secret="secret",
     )
 
-    response = await service.create_order(CreateOrderRequest(userId="bad", planId="9", amount=4999))
+    response = await service.create_order(CreateOrderRequest(user_id="bad", plan_id="9", amount=4999))
 
     assert response.success is False
-    assert response.orderId == ""
+    assert response.order_id == ""
 
 
 @pytest.mark.asyncio
@@ -148,10 +148,10 @@ async def test_create_order_returns_failure_when_user_plan_missing():
     repo.user_plan = None
     service = PaymentOrderService(repo, conn=None, razorpay_client=FakeRazorpayGateway(), razorpay_key_secret="secret")
 
-    response = await service.create_order(CreateOrderRequest(userId="132", planId="9", amount=4999))
+    response = await service.create_order(CreateOrderRequest(user_id="132", plan_id="9", amount=4999))
 
     assert response.success is False
-    assert response.orderId == ""
+    assert response.order_id == ""
 
 
 @pytest.mark.asyncio
@@ -160,10 +160,10 @@ async def test_create_order_returns_failure_when_user_plan_belongs_to_different_
     repo.user_plan["user_id"] = 999
     service = PaymentOrderService(repo, conn=None, razorpay_client=FakeRazorpayGateway(), razorpay_key_secret="secret")
 
-    response = await service.create_order(CreateOrderRequest(userId="132", planId="9", amount=4999))
+    response = await service.create_order(CreateOrderRequest(user_id="132", plan_id="9", amount=4999))
 
     assert response.success is False
-    assert response.orderId == ""
+    assert response.order_id == ""
 
 
 @pytest.mark.asyncio
@@ -172,10 +172,10 @@ async def test_create_order_returns_failure_when_user_plan_not_pending_payment()
     repo.user_plan["user_plan_status"] = "active"
     service = PaymentOrderService(repo, conn=None, razorpay_client=FakeRazorpayGateway(), razorpay_key_secret="secret")
 
-    response = await service.create_order(CreateOrderRequest(userId="132", planId="9", amount=4999))
+    response = await service.create_order(CreateOrderRequest(user_id="132", plan_id="9", amount=4999))
 
     assert response.success is False
-    assert response.orderId == ""
+    assert response.order_id == ""
 
 
 @pytest.mark.asyncio
@@ -185,10 +185,10 @@ async def test_verify_payment_rejects_bad_signature():
     with pytest.raises(ValidationError, match="Signature verification failed"):
         await service.verify_payment(
             VerifyPaymentRequest(
-                orderId="order_test_123",
-                paymentId="pay_test_123",
+                order_id="order_test_123",
+                payment_id="pay_test_123",
                 signature="bad",
-                userId="132",
+                user_id="132",
             )
         )
 
@@ -202,10 +202,10 @@ async def test_verify_payment_raises_when_payment_row_missing():
     with pytest.raises(NotFoundError, match="Payment not found"):
         await service.verify_payment(
             VerifyPaymentRequest(
-                orderId="order_test_123",
-                paymentId="pay_test_123",
+                order_id="order_test_123",
+                payment_id="pay_test_123",
                 signature=_signature("secret", "order_test_123", "pay_test_123"),
-                userId="132",
+                user_id="132",
             )
         )
 
@@ -219,10 +219,10 @@ async def test_verify_payment_raises_when_payment_belongs_to_different_user():
     with pytest.raises(AuthorizationError, match="Payment does not belong"):
         await service.verify_payment(
             VerifyPaymentRequest(
-                orderId="order_test_123",
-                paymentId="pay_test_123",
+                order_id="order_test_123",
+                payment_id="pay_test_123",
                 signature=_signature("secret", "order_test_123", "pay_test_123"),
-                userId="132",
+                user_id="132",
             )
         )
 
@@ -236,10 +236,10 @@ async def test_verify_payment_raises_when_invoice_user_missing():
     with pytest.raises(NotFoundError, match="User not found"):
         await service.verify_payment(
             VerifyPaymentRequest(
-                orderId="order_test_123",
-                paymentId="pay_test_123",
+                order_id="order_test_123",
+                payment_id="pay_test_123",
                 signature=_signature("secret", "order_test_123", "pay_test_123"),
-                userId="132",
+                user_id="132",
             )
         )
 
@@ -262,10 +262,10 @@ async def test_verify_payment_raises_when_user_plan_missing_after_capture(monkey
     with pytest.raises(NotFoundError, match="User plan not found"):
         await service.verify_payment(
             VerifyPaymentRequest(
-                orderId="order_test_123",
-                paymentId="pay_test_123",
+                order_id="order_test_123",
+                payment_id="pay_test_123",
                 signature=_signature("secret", "order_test_123", "pay_test_123"),
-                userId="132",
+                user_id="132",
             )
         )
 
@@ -293,10 +293,10 @@ async def test_verify_payment_updates_payment_and_activates_plan(monkeypatch):
 
     response = await service.verify_payment(
         VerifyPaymentRequest(
-            orderId="order_test_123",
-            paymentId="pay_test_123",
+            order_id="order_test_123",
+            payment_id="pay_test_123",
             signature=_signature("secret", "order_test_123", "pay_test_123"),
-            userId="132",
+            user_id="132",
         )
     )
 
@@ -330,10 +330,10 @@ async def test_verify_payment_still_succeeds_when_email_fails(monkeypatch):
 
     response = await service.verify_payment(
         VerifyPaymentRequest(
-            orderId="order_test_123",
-            paymentId="pay_test_123",
+            order_id="order_test_123",
+            payment_id="pay_test_123",
             signature=_signature("secret", "order_test_123", "pay_test_123"),
-            userId="132",
+            user_id="132",
         )
     )
 

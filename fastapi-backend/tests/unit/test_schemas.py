@@ -81,7 +81,7 @@ def test_profile_height_weight_bounds():
 def test_create_user_body_optional_fields():
     u = CreateUserBody()
     assert u.id is None
-    assert u.externalId is None
+    assert u.external_id is None
 
 
 # ── DeviceUpsertBody ─────────────────────────────────────────────────

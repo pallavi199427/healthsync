@@ -8,7 +8,7 @@ from httpx import ASGITransport, AsyncClient
 from src.app import create_app
 from src.cognito_auth import Actor
 from src.db import get_db
-from src.routes.deps import get_actor
+from src.routes.deps import get_actor, get_dashboard_repo
 
 
 @pytest.fixture
@@ -54,12 +54,24 @@ async def test_patient_cannot_export_another_patients_data(export_client):
 
 
 @pytest.mark.asyncio
-async def test_staff_can_export_any_patients_data(export_client):
+async def test_assigned_doctor_can_export_their_patients_data(export_client):
+    """require_patient_access allows an assigned doctor, not any staff (see deps.py)."""
     export_client.dependency_overrides[get_actor] = lambda: Actor(kind="staff", id="7", role="doctor")
+    export_client.dependency_overrides[get_dashboard_repo] = lambda: AsyncMock(
+        get_assignment=AsyncMock(return_value={"assigned_doctor_id": 7, "assigned_dha_id": None})
+    )
     async with await _client(export_client) as client:
         resp = await client.get("/v1/users/99/data-export")
     assert resp.status_code == 200
     assert resp.json()["exportedBy"] == "staff:7:doctor"
+
+
+@pytest.mark.asyncio
+async def test_unassigned_staff_cannot_export_patients_data(export_client):
+    export_client.dependency_overrides[get_actor] = lambda: Actor(kind="staff", id="7", role="doctor")
+    async with await _client(export_client) as client:
+        resp = await client.get("/v1/users/99/data-export")
+    assert resp.status_code == 403
 
 
 @pytest.mark.asyncio
