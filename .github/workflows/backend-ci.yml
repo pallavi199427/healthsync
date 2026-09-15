@@ -23,6 +23,19 @@ jobs:
       DATABASE_URL: postgresql://ci_placeholder:ci_placeholder@localhost:5432/ci_placeholder
       JWT_SECRET: ci_placeholder_jwt_secret_not_used_in_production
       APP_ENCRYPTION_KEY: sYKc25oixtwTlWFG93FmGtDlNi-yanI4UsfD4Yp09ZM=
+    # Some integration tests (email verification flow) need a real Redis
+    # connection. GHA service containers on ubuntu-latest runners are
+    # reachable via localhost, matching Settings.REDIS_URL's default.
+    services:
+      redis:
+        image: redis:7
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
     steps:
       - uses: actions/checkout@v4
         with:
